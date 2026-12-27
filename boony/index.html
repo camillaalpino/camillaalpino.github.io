@@ -511,7 +511,7 @@ function vShop(){const L=list(),all=L.flatMap(x=>x[1]),n=all.filter(x=>done[x[0]
   <p class="ft">Prezzi medi indicativi, calcolati solo sulle quantità usate: alla cassa puoi spendere di più, perché si comprano confezioni intere. Sale, spezie, erbe, aglio e limone non sono conteggiati.</p>`}
 function vPref(){const R=answers(S);
   return `<div class="hd1"><h1 id="h" tabindex="-1">Preferenze</h1></div><div class="set">${TOPIC.map((t,i)=>`<button class="opt" id="ed${i}" data-a="edit" data-v="${i}" style="--tint:var(--g)"><i class="t">${ic(STEP[i][0])}</i><span><b>${t}</b><small class="soft">${R[i]}</small></span>${ic('back').replace('class="ic"','class="ic" style="transform:scaleX(-1)"')}</button>`).join('')}</div>
-  <p class="ft">Le ricette bloccate restano quando aggiorni il menù, se rispettano ancora le tue preferenze.</p>`}
+  <p class="ft">Le ricette bloccate restano quando aggiorni il menù, se rispettano ancora le tue preferenze.<br>Versione 4, palette bosco e pistacchio.</p>`}
 
 function open(i){const m=plan.meals[i],r=T[m.t],v=val(m),n=plan.s.people,D=$('dlg');D.style.setProperty('--tint',CK[m.k]);
   D.innerHTML=`<div class="dt">${ic(kind(m))}<div><small>${DAYS[m.day]}, ${MEAL[m.k][0].toLowerCase()}</small><h2 id="dlgt">${title(m)}</h2><p class="n">${r.t} minuti, ${eur(v[3]*n)}, ${n==1?'1 porzione':n+' porzioni'}</p></div></div><button class="rnd x" data-a="close" aria-label="Chiudi">${ic('x')}</button>
