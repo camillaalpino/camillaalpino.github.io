@@ -11,12 +11,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:only light;
 --bg:light-dark(#f8f7ee,#0d1912);--card:light-dark(#fff,#182a20);--ink:light-dark(#15261c,#f2f5ea);--soft:light-dark(#576559,#b2c1b5);
 --line:light-dark(#e4e4d6,#2d4336);--edge:light-dark(#798476,#82988a);--brand:light-dark(#1b6b3e,#d6ea87);--onbrand:light-dark(#fff,#143c27);--sel:light-dark(#edf5d0,#29452f);--deep:#143c27;--lime:#d6ea87;
 --c:#fde693;--g:#d1e9ab;--p:#ffc1a1;--s:#fdbdca;--d:#d8c7f9;--on:#15261c;
 --mp:light-dark(#143c27,#f2f5ea);--mc:#459f5d;--mf:#bfd459;--eye0:#f2744c;--bad:light-dark(#b0381c,#ff9f85)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -511,7 +510,7 @@ function vShop(){const L=list(),all=L.flatMap(x=>x[1]),n=all.filter(x=>done[x[0]
   <p class="ft">Prezzi medi indicativi, calcolati solo sulle quantità usate: alla cassa puoi spendere di più, perché si comprano confezioni intere. Sale, spezie, erbe, aglio e limone non sono conteggiati.</p>`}
 function vPref(){const R=answers(S);
   return `<div class="hd1"><h1 id="h" tabindex="-1">Preferenze</h1></div><div class="set">${TOPIC.map((t,i)=>`<button class="opt" id="ed${i}" data-a="edit" data-v="${i}" style="--tint:var(--g)"><i class="t">${ic(STEP[i][0])}</i><span><b>${t}</b><small class="soft">${R[i]}</small></span>${ic('back').replace('class="ic"','class="ic" style="transform:scaleX(-1)"')}</button>`).join('')}</div>
-  <p class="ft">Le ricette bloccate restano quando aggiorni il menù, se rispettano ancora le tue preferenze.<br>Versione 4, palette bosco e pistacchio.</p>`}
+  <p class="ft">Le ricette bloccate restano quando aggiorni il menù, se rispettano ancora le tue preferenze.<br>Versione 5, sempre chiara.</p>`}
 
 function open(i){const m=plan.meals[i],r=T[m.t],v=val(m),n=plan.s.people,D=$('dlg');D.style.setProperty('--tint',CK[m.k]);
   D.innerHTML=`<div class="dt">${ic(kind(m))}<div><small>${DAYS[m.day]}, ${MEAL[m.k][0].toLowerCase()}</small><h2 id="dlgt">${title(m)}</h2><p class="n">${r.t} minuti, ${eur(v[3]*n)}, ${n==1?'1 porzione':n+' porzioni'}</p></div></div><button class="rnd x" data-a="close" aria-label="Chiudi">${ic('x')}</button>
