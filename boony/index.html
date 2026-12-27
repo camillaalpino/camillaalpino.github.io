@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Boony</title>
-<meta name="claude:search" content="Boony, app in italiano per il piano alimentare settimanale (meal planner). Dopo la schermata di caricamento, cinque passaggi raccolgono dieta, allergie, pasti, calorie e macronutrienti, budget e tempo; poi l'app mostra il menù del giorno con le ricette, il piano della settimana e la lista della spesa. Stile da app di benessere, verde scuro e lime su fondo avorio, con card morbide e icone.">
+<meta name="claude:search" content="Boony, app in italiano per il piano alimentare settimanale (meal planner). Dopo la schermata di caricamento, cinque passaggi raccolgono dieta, allergie, pasti, calorie e macronutrienti, budget e tempo; poi l'app mostra il menù del giorno con le ricette, il piano della settimana e la lista della spesa. Stile da app di benessere, verde bosco e pistacchio su fondo avorio, con card morbide e icone.">
 <meta name="description" content="Boony: mangia bene, spendi il giusto. Piano alimentare, ricette e lista della spesa su misura.">
-<meta name="theme-color" content="#0d4f3c">
+<meta name="theme-color" content="#143c27">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#f8f5ee,#0c1c16);--card:light-dark(#fff,#162c24);--ink:light-dark(#14261e,#f3f6ee);--soft:light-dark(#5a635c,#aebdb3);
---line:light-dark(#e9e4d8,#2b463b);--edge:light-dark(#7f8b80,#7d9488);--brand:light-dark(#0d4f3c,#c9f26b);--onbrand:light-dark(#fff,#14261e);--sel:light-dark(#eefad0,#21443a);--deep:#0d4f3c;--lime:#c9f26b;
---c:#ffc7ae;--p:#ffe07d;--s:#bfe2f6;--d:#d8ccff;--on:#14261e;
---mp:light-dark(#0d4f3c,#f3f6ee);--mc:light-dark(#3f9e6e,#5dbb8a);--mf:light-dark(#bfe85f,#c9f26b);--eye0:#ff7a59;--bad:light-dark(#b3361a,#ff9d80)}
+--bg:light-dark(#f8f7ee,#0d1912);--card:light-dark(#fff,#182a20);--ink:light-dark(#15261c,#f2f5ea);--soft:light-dark(#576559,#b2c1b5);
+--line:light-dark(#e4e4d6,#2d4336);--edge:light-dark(#798476,#82988a);--brand:light-dark(#1b6b3e,#d6ea87);--onbrand:light-dark(#fff,#143c27);--sel:light-dark(#edf5d0,#29452f);--deep:#143c27;--lime:#d6ea87;
+--c:#fde693;--g:#d1e9ab;--p:#ffc1a1;--s:#fdbdca;--d:#d8c7f9;--on:#15261c;
+--mp:light-dark(#143c27,#f2f5ea);--mc:#459f5d;--mf:#bfd459;--eye0:#f2744c;--bad:light-dark(#b0381c,#ff9f85)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%}
@@ -39,7 +39,7 @@ svg{display:block}.ic{width:24px;height:24px;fill:none;stroke:currentColor;strok
 #splash .logo{font-size:clamp(86px,24vw,190px);--eye:#fff}
 #splash .logo i{animation:hop 1.1s .15s cubic-bezier(.3,1.7,.5,1) both}#splash .logo i+i{animation-delay:.3s}
 #splash .logo i::after{animation:look 1.5s .9s both}
-#splash .sm{width:clamp(74px,20vw,160px);margin-top:4px;fill:none;stroke:#ff7a59;stroke-width:11;stroke-linecap:round;stroke-dasharray:130;animation:draw .7s .75s both}
+#splash .sm{width:clamp(74px,20vw,160px);margin-top:4px;fill:none;stroke:#f2744c;stroke-width:11;stroke-linecap:round;stroke-dasharray:130;animation:draw .7s .75s both}
 #splash p{color:#fff;font-size:clamp(20px,5.4vw,30px);font-weight:500;margin-top:20px;animation:up .6s .95s both}
 #splash .ld{width:150px;height:6px;border-radius:9px;background:#ffffff2b;margin-top:44px;overflow:hidden}
 #splash .ld b{display:block;height:100%;background:var(--lime);border-radius:9px;transform-origin:0 0;animation:load 2.1s .1s both}
@@ -129,7 +129,7 @@ main{padding:34px max(4vw,18px) 60px;max-width:1120px;width:100%}
 .shop{columns:2 330px;column-gap:14px}.shop section{break-inside:avoid;background:var(--card);border-radius:24px;padding:18px 20px 8px;margin-bottom:14px}
 .shop label{display:flex;align-items:center;gap:13px;min-height:50px;cursor:pointer}.shop label+label{border-top:1px solid var(--line)}
 .shop input{appearance:none;width:26px;height:26px;border-radius:9px;box-shadow:inset 0 0 0 2px var(--edge);margin:0;flex:none;cursor:pointer}
-.shop input:checked{box-shadow:none;background:var(--deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9f26b' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E")}
+.shop input:checked{box-shadow:none;background:var(--deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d6ea87' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E")}
 .shop span{flex:1}.shop b{font-weight:600;white-space:nowrap}.shop em{font-style:normal;color:var(--soft);font-size:15px;width:58px;text-align:right}
 .shop label:has(:checked) span{text-decoration:line-through;color:var(--soft)}
 .set{display:grid;gap:10px}
@@ -150,6 +150,7 @@ nav button{flex-direction:column;justify-content:center;gap:2px;font-size:13px;p
 @media(max-width:560px){.days{gap:5px}.days button{min-height:58px;border-radius:16px;font-size:15px}.days small{font-size:13px}.wd{display:none}.pr{grid-auto-flow:row;grid-template-columns:1fr}.pr>*{flex-direction:row;align-items:center;gap:12px;min-height:60px;padding:10px}.tot{padding:16px}.tot .big{font-size:28px}.lg{display:grid;grid-template-columns:1.25fr 1fr .8fr;gap:8px}.lg span{flex-wrap:wrap;gap:0 6px}.lg b{flex-basis:100%}.meta{column-gap:8px;white-space:nowrap}.low{column-gap:4px}.sw{padding:0 10px}
 dialog{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:24px 28px 0 0;max-height:92dvh}.dt{padding:22px 68px 20px 20px;gap:16px}.dt>svg{width:68px;height:68px;flex:none}.db{grid-template-columns:1fr;gap:24px;padding:22px 20px}.box{padding:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.dish,.opt .t,.cell[data-on],.db ol li::before,.dt>svg{color:oklch(from var(--tint) .37 .095 h)}
 </style>
 </head>
 <body>
@@ -444,7 +445,7 @@ const goalIx=()=>PRE.findIndex(p=>p[1].join()==S.mac.join()),plural=(k,n)=>n+' '
 const countTxt=s=>{const n=counts(s);return ['c','p','d','s'].filter(k=>n[k]).map(k=>plural(k,n[k])).join(', ')||'Nessun pasto scelto'};
 const fill=e=>e.style.setProperty('--x',(e.value-e.min)/(e.max-e.min)*100+'%');
 const stp=(id,v,a,b,l)=>`<div class="stp" role="group" aria-label="${l}"><button class="rnd" id="${id}-" data-a="${id}" data-v="-1" ${v<=a?'disabled':''} aria-label="Meno">${ic('meno')}</button><output class="n">${v}</output><button class="rnd" id="${id}+" data-a="${id}" data-v="1" ${v>=b?'disabled':''} aria-label="Più">${ic('piu')}</button></div>`;
-const opt=(a,i,on,icn,t,d,tint)=>`<button class="opt" role="radio" id="${a}${i}" data-a="${a}" data-v="${i}" aria-checked="${on}" style="--tint:${CK[tint]}"><i class="t">${ic(icn)}</i><span><b>${t}</b><small class="soft">${d}</small></span><i class="ck">${ic('ok')}</i></button>`;
+const opt=(a,i,on,icn,t,d,tint)=>`<button class="opt" role="radio" id="${a}${i}" data-a="${a}" data-v="${i}" aria-checked="${on}" style="--tint:var(--g)"><i class="t">${ic(icn)}</i><span><b>${t}</b><small class="soft">${d}</small></span><i class="ck">${ic('ok')}</i></button>`;
 const chip=(a,v,t,on)=>`<button class="chip" id="${a}-${v}" data-a="${a}" data-v="${v}" aria-pressed="${on}">${t}</button>`;
 const BODY=[
 ()=>`<div class="opts" role="radiogroup" aria-label="Dieta">${DIET.map((d,i)=>opt('diet',i,S.diet==d[0],DL[i][0],d[1],DL[i][1],DL[i][2])).join('')}</div>`,
@@ -509,7 +510,7 @@ function vShop(){const L=list(),all=L.flatMap(x=>x[1]),n=all.filter(x=>done[x[0]
   <div class="shop">${L.map(([a,r])=>`<section><h2>${a}</h2>${r.map(([id,g,e])=>`<label><input type="checkbox" id="k-${id}" data-k="${id}" ${done[id]?'checked':''}><span>${cap(bare(id))}</span><b class="n">${qty(id,g)}</b><em class="n">${eur(e)}</em></label>`).join('')}</section>`).join('')}</div>
   <p class="ft">Prezzi medi indicativi, calcolati solo sulle quantità usate: alla cassa puoi spendere di più, perché si comprano confezioni intere. Sale, spezie, erbe, aglio e limone non sono conteggiati.</p>`}
 function vPref(){const R=answers(S);
-  return `<div class="hd1"><h1 id="h" tabindex="-1">Preferenze</h1></div><div class="set">${TOPIC.map((t,i)=>`<button class="opt" id="ed${i}" data-a="edit" data-v="${i}" style="--tint:${CK[['c','d','s','p','c'][i]]}"><i class="t">${ic(STEP[i][0])}</i><span><b>${t}</b><small class="soft">${R[i]}</small></span>${ic('back').replace('class="ic"','class="ic" style="transform:scaleX(-1)"')}</button>`).join('')}</div>
+  return `<div class="hd1"><h1 id="h" tabindex="-1">Preferenze</h1></div><div class="set">${TOPIC.map((t,i)=>`<button class="opt" id="ed${i}" data-a="edit" data-v="${i}" style="--tint:var(--g)"><i class="t">${ic(STEP[i][0])}</i><span><b>${t}</b><small class="soft">${R[i]}</small></span>${ic('back').replace('class="ic"','class="ic" style="transform:scaleX(-1)"')}</button>`).join('')}</div>
   <p class="ft">Le ricette bloccate restano quando aggiorni il menù, se rispettano ancora le tue preferenze.</p>`}
 
 function open(i){const m=plan.meals[i],r=T[m.t],v=val(m),n=plan.s.people,D=$('dlg');D.style.setProperty('--tint',CK[m.k]);
