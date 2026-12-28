@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Boony</title>
+<meta name="description" content="Boony: mangia bene, spendi il giusto. Menù della settimana, ricette e lista della spesa su misura.">
+<!-- nessuna risorsa esterna: tutto arriva da questa cartella -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#143c27">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Boony">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone/icona.svg" type="image/svg+xml">
+<link rel="icon" href="icone/icona-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icone/apple-touch-icon.png">
+<link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/boony.css">
+</head>
+<body>
+<div id="splash" role="status" aria-label="Boony si sta caricando"><span class="logo" aria-hidden="true">b<i></i><i></i>ny</span><svg class="sm" viewBox="0 0 120 40" aria-hidden="true"><path d="M8 8Q60 52 112 8"/></svg><p>Mangia bene, spendi il giusto.</p><div class="ld"><b></b></div></div>
+<script src="js/subito.js"></script>
+<noscript><p style="padding:24px">Per usare Boony attiva JavaScript nel browser.</p></noscript>
+<div id="app" style="min-height:100%"></div>
+<dialog id="dlg" aria-labelledby="dlgt"></dialog>
+<div id="toast" role="status" hidden></div>
+<!-- database e motore, poi dati, schermate e comandi: l'ordine conta -->
+<script src="js/ingredienti.js"></script>
+<script src="js/ricette.js"></script>
+<script src="js/motore.js"></script>
+<script src="js/testi.js"></script>
+<script src="js/archivio.js"></script>
+<script src="js/dispensa.js"></script>
+<script src="js/calcolo.js"></script>
+<script src="js/disegni.js"></script>
+<script src="js/schermate.js"></script>
+<script src="js/spesa.js"></script>
+<script src="js/schede.js"></script>
+<script src="js/pagine.js"></script>
+<script src="js/azioni.js"></script>
+<script src="js/pwa.js"></script>
+<script src="js/avvio.js"></script>
+</body>
+</html>
