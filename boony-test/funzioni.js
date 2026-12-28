@@ -59,7 +59,7 @@ const PROVE = {
       await p.inputValue('#bud')
     );
     await t('#next');
-    ok('calorie: passo dedicato subito dopo il budget', await p.isVisible('#conta1'));
+    ok('calorie: passo dedicato subito dopo il budget', await p.isVisible('#kcal'));
     await t('#next');
     await t('#g-0c');
     ok('pasto tolto', (await p.evaluate(() => S.grid[0].c)) == 0);

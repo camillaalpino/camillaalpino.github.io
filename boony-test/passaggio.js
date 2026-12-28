@@ -39,8 +39,12 @@ const path = require('path');
     await tocca(p, '#sw1');
     await p.waitForSelector('#sc0');
     await tocca(p, '#sc0');
+    ok('menù vecchio com’era, calorie pronte per il prossimo', await p.evaluate(n => (plan.s.nut === true) == n && S.nut === true, !!o.nut));
     ok('cambio ricetta sul menù vecchio', await p.evaluate(() => plan.meals.length == 28 || plan.meals.length > 0));
   }
+  await p.evaluate(() => build());
+  await p.waitForSelector('#vm', { timeout: 60000 });
+  ok('menù nuovo con calorie', await p.evaluate(() => plan.s.nut));
   ok('nessun errore JavaScript ' + p.err.filter(x => !/Playwright/.test(x)), !p.err.filter(x => !/Playwright/.test(x)).length);
   console.log(`#passaggio: ${si} superate, ${no} non superate`);
   await b.close();

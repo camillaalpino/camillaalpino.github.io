@@ -47,6 +47,7 @@ const A = [
   ['budget elevato (300 €)', { budget: 300 }],
   ['tempo 10 minuti', { time: 10 }],
   ['tempo 45 minuti', { time: 45 }],
+  ['menù vecchi a porzioni comuni', { nut: false }],
   ['calorie attive, 1500', { nut: true, kcal: 1500, mac: [30, 40, 30] }],
   [
     'calorie attive, 3000, giorni parziali',

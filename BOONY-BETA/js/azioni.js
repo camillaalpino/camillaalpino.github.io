@@ -300,8 +300,6 @@ const DO = {
     const [k, i] = v.split(',');
     S[LIBERE[k]] = S[LIBERE[k]].filter((_, j) => j != i);
   },
-  por: v => (S.por = v),
-  conta: v => (S.nut = v == 1),
   gset: v => {
     const f = feriali(),
       s = spMax() || 1;

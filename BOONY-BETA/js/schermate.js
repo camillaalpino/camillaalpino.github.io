@@ -18,13 +18,13 @@ const GO = [
 const STEP = [
   ['gente', 'Per chi cucini?', 'Preparo le dosi giuste e i sette giorni a partire da quando vuoi.'],
   ['soldi', 'Quanto vuoi spendere?', 'Per tutta la spesa della settimana.'],
-  ['goal', 'Vuoi seguire le calorie?', 'Se sì, scelgo ricette e dosi sui tuoi numeri.'],
+  ['goal', 'Quante calorie al giorno?', 'Scelgo ricette e dosi sui tuoi numeri.'],
   ['cal', 'Quali pasti vuoi organizzare?', 'Accendi quelli che cucini, spegni quelli in cui mangi fuori.'],
   ['tutto', 'Come mangi?', 'Scegli lo stile più vicino al tuo.'],
   ['tempo', 'Quanto tempo hai per cucinare?', 'È il massimo per ogni pasto, non una media.']
 ];
 const SD = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'],
-  TOPIC = ['Persone e data di inizio', 'Budget', 'Calorie e porzioni', 'Pasti della settimana', 'Come mangi', 'Tempo e avanzi'],
+  TOPIC = ['Persone e data di inizio', 'Budget', 'Calorie e nutrienti', 'Pasti della settimana', 'Come mangi', 'Tempo e avanzi'],
   SIDE = [
     'Sei domande e il menù è pronto.',
     'Un menù che sta nel portafoglio.',
@@ -53,15 +53,14 @@ const countTxt = s => {
   },
   pieno = g => g.c || g.p || g.d || g.s;
 const evitati = s => [...ALL.filter(a => s.all.includes(a[0])).map(a => a[1]), ...(s.ev || []).map(x => cap(bare(x))), ...(s.lib || []).map(cap)],
-  sgraditi = s => [...s.no.map(bare), ...(s.lno || [])],
-  taglia = s => s.por || 'normali';
+  sgraditi = s => [...s.no.map(bare), ...(s.lno || [])];
 const answers = s => {
   const g = PRE.findIndex(p => p[1].join() == s.mac.join()),
     e = evitati(s);
   return [
     `${uno(s.people, 'persona', 'persone')}, dal ${gm(s.start)}`,
     `${int(s.budget)} € a settimana`,
-    libero(s) ? `Senza calorie, porzioni ${taglia(s)}` : `${int(s.kcal)} kcal al giorno a persona, ${g < 0 ? 'macro personali' : PRE[g][0].toLowerCase()}`,
+    `${int(s.kcal)} kcal al giorno a persona, ${g < 0 ? 'macro personali' : PRE[g][0].toLowerCase()}`,
     countTxt(s),
     [
       DIET.find(d => d[0] == s.diet)[1],
@@ -183,15 +182,8 @@ const BODY = [
   () => `<div class="box" style="margin:0"><label for="bud" class="soft">Budget della settimana${S.people > 1 ? `, per ${S.people} persone` : ''}</label><div class="inp" style="margin-top:6px"><input class="huge n" id="bud" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="${num(S.budget)}"><span class="huge">€</span></div><input type="range" id="budr" min="10" max="${Math.max(200, S.people * 120)}" step="5" value="${S.budget}" aria-label="Budget della settimana"></div>
   <div class="due" id="bd"></div>
   <div class="box"><h2>Cosa comprende</h2><ul class="cosa"><li>${ic('cart')}<span>Tutta la spesa alla cassa per i pasti che scegli, per ${S.people == 1 ? 'una persona' : S.people + ' persone'}.</span></li><li>${ic('box')}<span>Le confezioni si pagano intere: se usi mezzo pacco di riso, lo conto tutto.</span></li><li>${ic('ok')}<span>Quello che hai già in casa non pesa: lo segni nella tua dispensa.</span></li></ul><p class="soft">I prezzi sono medie indicative: potrai correggerli con quelli del tuo supermercato.</p></div>`,
-  () => `<div class="opts" role="radiogroup" aria-label="Calorie">${opt('conta', 0, libero(S), 'tutto', 'No, porzioni comuni', 'Le dosi abituali delle ricette')}${opt('conta', 1, !libero(S), 'goal', 'Sì, seguo le calorie', 'Scegli calorie, proteine, carboidrati e grassi')}</div>
-  ${
-    libero(S)
-      ? `<div class="box"><h2>Porzioni</h2><div class="tre" role="group" aria-label="Porzioni">${Object.keys(PORZIONI)
-          .map(p => chip('por', p, cap(p), taglia(S) == p))
-          .join('')}</div><p class="soft">Dosi comuni delle ricette, senza contare le calorie.</p></div>`
-      : `<div class="box"><div class="kc"><label for="kcal" class="soft">Calorie al giorno, a persona</label><div class="inp"><input class="huge n" id="kcal" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="${S.kcal}"><span class="soft">kcal</span></div><input type="range" id="kcalr" min="1200" max="4500" step="50" value="${S.kcal}" aria-label="Calorie al giorno">${STIME}<p class="soft">È un valore da cui partire, non un consiglio: quello giusto per te lo stabilisce un medico o un nutrizionista.</p></div>
-  <div class="opts" role="radiogroup" aria-label="Equilibrio dei nutrienti">${PRE.map((p, i) => opt('goal', i, goalIx() == i, GO[i][0], p[0], GO[i][1])).join('')}</div><div class="macs">${MAC.map((m, j) => `<div><div class="ln"><label for="mg${j}">${m[0]}</label><span class="grm"><input class="n" id="mg${j}" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done"><span>g</span><output class="n soft" id="mo${j}"></output></span></div><input type="range" id="mac${j}" min="${m[3]}" max="${m[4]}" step="0.1" value="${S.mac[j]}" aria-label="${m[0]}, percentuale delle calorie" style="--hue:var(${HUE[j]})"></div>`).join('')}</div><p class="soft">Scrivi i grammi al giorno a persona o sposta il cursore: gli altri due si adattano per arrivare al 100% delle calorie.</p></div>`
-  }`,
+  () => `<div class="box" style="margin:0"><div class="kc"><label for="kcal" class="soft">Calorie al giorno, a persona</label><div class="inp"><input class="huge n" id="kcal" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="${S.kcal}"><span class="soft">kcal</span></div><input type="range" id="kcalr" min="1200" max="4500" step="50" value="${S.kcal}" aria-label="Calorie al giorno"><p class="soft">Stime indicative, non un consiglio: il valore giusto per te lo stabilisce un medico o un nutrizionista.</p></div>
+  <div class="opts" role="radiogroup" aria-label="Equilibrio dei nutrienti">${PRE.map((p, i) => opt('goal', i, goalIx() == i, GO[i][0], p[0], GO[i][1])).join('')}</div><div class="macs">${MAC.map((m, j) => `<div><div class="ln"><label for="mg${j}">${m[0]}</label><span class="grm"><input class="n" id="mg${j}" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done"><span>g</span><output class="n soft" id="mo${j}"></output></span></div><input type="range" id="mac${j}" min="${m[3]}" max="${m[4]}" step="0.1" value="${S.mac[j]}" aria-label="${m[0]}, percentuale delle calorie" style="--hue:var(${HUE[j]})"></div>`).join('')}</div><p class="soft">Scrivi i grammi al giorno a persona o sposta il cursore: gli altri due si adattano per arrivare al 100% delle calorie.</p></div>`,
   () => {
     const r = pers ? -1 : rapIx(),
       f = feriali(),
@@ -555,7 +547,7 @@ function vPlan() {
     .join('')}</div></section>`
     )
     .join('')}
-  <p class="ft">${t.std ? 'Le quantità sono porzioni comuni delle ricette. Se vuoi seguire calorie e nutrienti, attivali in Preferenze.' : 'P proteine, C carboidrati, G grassi. Valori medi sul peso indicato nella ricetta.'}</p>${STIME}`;
+  <p class="ft">${t.std ? 'Le quantità sono porzioni comuni delle ricette. Il prossimo menù seguirà le calorie scelte in Preferenze.' : 'P proteine, C carboidrati, G grassi. Valori medi sul peso indicato nella ricetta.'}</p>${STIME}`;
 }
 /* voce di Preferenze che apre una pagina */
 const voce = ([pagina, icona, titolo, stato]) =>

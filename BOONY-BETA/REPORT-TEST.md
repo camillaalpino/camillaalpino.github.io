@@ -8,13 +8,14 @@ Boony Beta 1.1.1, 28 dicembre 2026. Prove eseguite con Node e Chromium (Playwrig
 | Scenario restrittivo, 4 menù | Tempo, varietà ed esclusioni rispettati; budget di 60 € non raggiungibile |
 | Regole nuove (varietà, tempo, filtri, due giri di spesa, parole escluse) | Circa 37.000 controlli, nessun guasto |
 | Percorso completo a 360, 390, 430 e 1280 px | 38 controlli superati su 38 in ogni formato |
-| Dati salvati con la Beta 1.0 | 21 controlli superati su 21 |
-| Simulazioni del motore | 160, nessun errore |
+| Dati salvati con la Beta 1.0 | 24 controlli superati su 24 |
+| Simulazioni del motore | 165, nessun errore |
 | Esclusioni, una per una | 168 controlli, nessun ingrediente vietato |
 | Testi e dosi delle ricette | 1264 combinazioni di 72 modelli, nessun problema |
 | Percorsi d'uso, dati, offline, tastiera | 73 controlli superati su 73 |
 | Azioni casuali sull'app | 390 azioni in 3 sessioni, nessun errore |
-| Impaginazione e accessibilità | 185 schermate (37 in 5 formati), nessun problema |
+| Impaginazione e accessibilità | 180 schermate (36 in 5 formati), nessun problema |
+| Avviso “obiettivo non raggiunto” con 2000 kcal bilanciate | 3 menù su 40 in 5 configurazioni comuni |
 | Richieste ad altri siti | Nessuna |
 
 ## 0. Scenario del brief
@@ -44,38 +45,39 @@ Verificati: quantità acquistate sufficienti, nessuna confezione di troppo, disp
 
 | Configurazione | Simulazioni | Spesa (€) | Budget (€) | Oltre budget | Avanzi usati nei controlli | Calcolo (ms) | Note | Errori |
 |---|---|---|---|---|---|---|---|---|
-| standard | 5 | 46–53 | 60 | 0 | 45 | 614–679 |  | 0 |
-| senza pesce | 5 | 48–52 | 60 | 0 | 45 | 628–855 |  | 0 |
-| senza uova | 5 | 45–54 | 60 | 0 | 15 | 522–781 |  | 0 |
-| vegana, senza glutine e soia | 5 | 59–61 | 80 | 0 | 15 | 495–662 |  | 0 |
-| solo pranzi e cene | 5 | 32–39 | 45 | 0 | 45 | 218–239 |  | 0 |
-| 8 persone | 5 | 302–327 | 380 | 0 | 45 | 554–815 |  | 0 |
-| tempo 45 minuti | 5 | 44–53 | 60 | 0 | 45 | 560–695 |  | 0 |
-| dispensa piena | 5 | 0–0 | 60 | 0 | 45 | 639–1033 |  | 0 |
-| vegetariana | 5 | 47–53 | 60 | 0 | 45 | 551–895 |  | 0 |
-| senza glutine | 5 | 53–61 | 75 | 0 | 45 | 614–799 |  | 0 |
-| senza frutta a guscio e arachidi | 5 | 45–51 | 60 | 0 | 45 | 575–1044 |  | 0 |
-| solo pranzi | 5 | 11–19 | 30 | 0 | 0 | 117–189 |  | 0 |
-| giorni scelti | 5 | 25–28 | 60 | 0 | 10 | 240–258 |  | 0 |
-| budget molto ridotto (15 €) | 5 | 30–38 | 15 | 5 | 45 | 1844–2198 |  | 0 |
-| calorie attive, 1500 | 5 | 58–60 | 60 | 0 | 45 | 531–650 |  | 0 |
-| ricette bloccate | 5 | 46–52 | 60 | 0 | 45 | 541–664 |  | 0 |
-| vegana | 5 | 47–56 | 60 | 0 | 15 | 552–784 |  | 0 |
-| senza lattosio | 5 | 49–58 | 60 | 0 | 45 | 548–690 |  | 0 |
-| esclusioni multiple | 5 | 57–64 | 80 | 0 | 15 | 667–1074 |  | 0 |
-| solo cene | 5 | 22–24 | 30 | 0 | 0 | 137–233 |  | 0 |
-| 2 persone | 5 | 80–97 | 110 | 0 | 45 | 527–700 |  | 0 |
-| budget elevato (300 €) | 5 | 49–57 | 300 | 0 | 45 | 541–631 |  | 0 |
-| calorie attive, 3000, giorni parziali | 5 | 65–67 | 90 | 0 | 45 | 467–692 |  | 0 |
-| ricette escluse | 5 | 50–53 | 60 | 0 | 45 | 515–773 |  | 0 |
-| senza carne | 5 | 50–55 | 60 | 0 | 45 | 543–896 |  | 0 |
-| senza glutine e senza pesce | 5 | 56–64 | 75 | 0 | 45 | 659–858 |  | 0 |
-| tutte le famiglie escluse | 5 | 54–57 | 80 | 0 | 15 | 715–1165 |  | 0 |
-| solo colazioni | 5 | 11–15 | 15 | 0 | 0 | 74–122 |  | 0 |
-| 4 persone | 5 | 158–174 | 200 | 0 | 45 | 543–572 |  | 0 |
-| tempo 10 minuti | 5 | 53–58 | 60 | 0 | 0 | 506–730 |  | 0 |
-| dispensa in parte piena | 5 | 47–54 | 60 | 0 | 45 | 521–799 |  | 0 |
-| prezzi e confezioni personali | 5 | 51–55 | 60 | 0 | 45 | 557–721 |  | 0 |
+| standard | 5 | 58–60 | 60 | 0 | 45 | 540–675 |  | 0 |
+| senza pesce | 5 | 56–60 | 60 | 0 | 45 | 507–633 |  | 0 |
+| senza uova | 5 | 51–58 | 60 | 0 | 15 | 527–700 |  | 0 |
+| vegana, senza glutine e soia | 5 | 63–71 | 80 | 0 | 15 | 508–536 |  | 0 |
+| solo pranzi e cene | 5 | 36–42 | 45 | 0 | 45 | 208–258 |  | 0 |
+| 8 persone | 5 | 347–369 | 380 | 0 | 45 | 538–580 |  | 0 |
+| tempo 45 minuti | 5 | 50–55 | 60 | 0 | 45 | 540–602 |  | 0 |
+| dispensa in parte piena | 5 | 56–60 | 60 | 0 | 45 | 549–647 |  | 0 |
+| prezzi e confezioni personali | 5 | 57–60 | 60 | 0 | 45 | 513–617 |  | 0 |
+| vegetariana | 5 | 57–60 | 60 | 0 | 45 | 534–618 |  | 0 |
+| senza glutine | 5 | 70–71 | 75 | 0 | 45 | 531–549 |  | 0 |
+| senza frutta a guscio e arachidi | 5 | 52–59 | 60 | 0 | 45 | 510–530 |  | 0 |
+| solo pranzi | 5 | 16–24 | 30 | 0 | 0 | 95–121 |  | 0 |
+| giorni scelti | 5 | 34–37 | 60 | 0 | 10 | 239–286 |  | 0 |
+| budget molto ridotto (15 €) | 5 | 38–41 | 15 | 5 | 45 | 1880–1923 |  | 0 |
+| menù vecchi a porzioni comuni | 5 | 50–59 | 60 | 0 | 45 | 526–867 |  | 0 |
+| dispensa piena | 5 | 0–0 | 60 | 0 | 45 | 628–745 |  | 0 |
+| vegana | 5 | 56–59 | 60 | 0 | 15 | 524–620 |  | 0 |
+| senza lattosio | 5 | 55–58 | 60 | 0 | 45 | 502–563 |  | 0 |
+| esclusioni multiple | 5 | 65–73 | 80 | 0 | 15 | 526–541 |  | 0 |
+| solo cene | 5 | 28–29 | 30 | 0 | 0 | 117–151 |  | 0 |
+| 2 persone | 5 | 100–104 | 110 | 0 | 45 | 535–589 |  | 0 |
+| budget elevato (300 €) | 5 | 69–72 | 300 | 0 | 45 | 543–677 |  | 0 |
+| calorie attive, 1500 | 5 | 57–60 | 60 | 0 | 45 | 511–556 |  | 0 |
+| ricette bloccate | 5 | 53–59 | 60 | 0 | 45 | 516–678 |  | 0 |
+| senza carne | 5 | 57–60 | 60 | 0 | 45 | 529–637 |  | 0 |
+| senza glutine e senza pesce | 5 | 62–73 | 75 | 0 | 45 | 534–557 |  | 0 |
+| tutte le famiglie escluse | 5 | 64–69 | 80 | 0 | 15 | 502–545 |  | 0 |
+| solo colazioni | 5 | 14–15 | 15 | 0 | 0 | 63–77 |  | 0 |
+| 4 persone | 5 | 184–189 | 200 | 0 | 45 | 523–620 |  | 0 |
+| tempo 10 minuti | 5 | 57–60 | 60 | 0 | 0 | 498–534 |  | 0 |
+| calorie attive, 3000, giorni parziali | 5 | 63–66 | 90 | 0 | 45 | 443–504 |  | 0 |
+| ricette escluse | 5 | 56–59 | 60 | 0 | 45 | 512–827 |  | 0 |
 
 Con 15 € per una settimana completa il budget non si può rispettare: Boony crea il menù meno caro che trova e mostra di quanto supera. “Tutte le famiglie escluse” trova soluzioni perché resta una parte degli ingredienti: non significa che siano sicuri per chi ha allergie.
 
@@ -169,7 +171,7 @@ Provati in una sottocartella `/boony/`.
 
 ## 6. Schermate
 
-Formati 320×568, 360×740, 390×844, 430×932 e 1280×800. In 37 schermate per formato: scorrimento orizzontale, testo tagliato o sotto i 12 px, pulsanti fuori schermo, sovrapposti, senza nome o più piccoli di 44 px, comandi coperti dalla barra, controllo automatico axe-core (WCAG 2.1 A e AA e buone pratiche).
+Formati 320×568, 360×740, 390×844, 430×932 e 1280×800. In 36 schermate per formato: scorrimento orizzontale, testo tagliato o sotto i 12 px, pulsanti fuori schermo, sovrapposti, senza nome o più piccoli di 44 px, comandi coperti dalla barra, controllo automatico axe-core (WCAG 2.1 A e AA e buone pratiche).
 
 Eccezione: con schermi più stretti di 360 px i pulsanti dei giorni sono larghi circa 37 px, perché sette devono stare in una riga. L'altezza resta sopra i 44 px.
 

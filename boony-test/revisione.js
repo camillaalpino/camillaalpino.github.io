@@ -49,7 +49,7 @@ Boony Beta 1.1.1. Documento generato dai dati dell'app.
 | Scatolame | Legumi, tonno e sgombro sono calcolati sul peso sgocciolato | Verificare che i valori si riferiscano allo sgocciolato e che il formato di vendita sia quello netto |
 | Crudo e cotto | Pasta, riso, cereali, carne e pesce sono a crudo | La perdita di peso in cottura non è mostrata: valutare se aggiungerla |
 | Sale | Non quantificato (q.b.) | Valutare un'avvertenza per chi deve limitarlo |
-| Porzioni | Tre misure: ridotta 0,85, normale 1, abbondante 1,2 volte le dosi base | Coerenza con i LARN e le porzioni standard italiane |
+| Porzioni | Calcolate sulle calorie scelte, entro i limiti di ogni ingrediente | Coerenza con i LARN e le porzioni standard italiane |
 | Calorie scelte dalla persona | Da 1200 a 4500 al giorno, proteine, carboidrati e grassi modificabili entro limiti fissi | Se i limiti siano adatti, e per chi l'app vada sconsigliata (gravidanza, minori, disturbi alimentari, patologie) |
 | Equilibrio settimanale | Boony varia le ricette ma non garantisce frequenze di consumo | Frequenze di pesce, legumi, carne, uova, frutta e verdura |
 | Diete vegane e molte esclusioni | Nessun controllo su vitamina B12, ferro, calcio, iodio, omega 3 | Se serva un avviso dedicato |

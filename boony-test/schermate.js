@@ -130,10 +130,6 @@ const coperto = () => {
         draw();
       });
     }
-    if (x == 'calorie') {
-      await ck('porzioni');
-      await t('#conta1');
-    }
     await ck(x);
     await t('#next');
   }

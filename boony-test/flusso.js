@@ -17,7 +17,6 @@ const [, , w = 390, h = 844] = process.argv;
   await p.fill('#bud', '80');
   await p.keyboard.press('Enter');
   await t('#next');
-  await t('#conta1');
   await t('#goal1');
   ok('grammi di partenza', (await p.inputValue('#mg0')) == '150' && (await p.textContent('#mo0')) == '30%');
   await p.fill('#mg0', '140');

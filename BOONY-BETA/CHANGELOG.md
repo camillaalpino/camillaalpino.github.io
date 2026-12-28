@@ -2,7 +2,8 @@
 
 ## Boony Beta 1.1.1
 
-- Calorie, macro e porzioni hanno un passo dedicato subito dopo il budget, e una voce propria in Preferenze. Le domande diventano sei.
+- Calorie e nutrienti hanno un passo dedicato subito dopo il budget, e una voce propria in Preferenze. Le domande diventano sei.
+- Tolte le porzioni comuni (piccole, normali, abbondanti): ogni menù nuovo segue le calorie, 2000 al giorno se non le cambi. Un menù già salvato resta com'era.
 
 ## Boony Beta 1.1 - correzioni prima della beta chiusa
 

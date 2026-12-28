@@ -29,7 +29,7 @@ const inizioS = () => ({
   home: ['olio'],
   price: {},
   ev: [],
-  nut: false,
+  nut: true /* falso solo nei menù salvati prima della 1.1.1, fatti a porzioni comuni */,
   por: 'normali',
   when: 'oggi',
   start: oggi(),
@@ -253,11 +253,13 @@ function pulisci(o) {
     r.S.start = oggi();
     if (oggetto(p)) {
       r.S.start = piu(oggi(), -gs(oggi()));
-      r.S.nut = r.S.bt = true;
+      r.S.bt = true;
       r.S.when = 'data';
       if (oggetto(p.s)) p = { ...p, s: { ...p.s, start: r.S.start } };
     }
   }
+  /* le calorie sono sempre attive per i menù nuovi; quello salvato resta com'era */
+  r.S.nut = true;
   r.plan = p ? pulisciPlan(p) : null;
   r.disp = filtra(o.disp, pulisciLotto);
   const g = oggetto(o.giu) ? o.giu : {};
