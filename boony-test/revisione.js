@@ -35,7 +35,7 @@ const nonRiusati = T.map((r, t) => [r, t])
 const kcal = id => 4 * I[id][1] + 4 * I[id][2] + 9 * I[id][3];
 const testo = `# Revisione nutrizionale e di sicurezza alimentare
 
-Boony Beta 1.1.1. Documento generato dai dati dell'app.
+Boony Beta 1.1.2. Documento generato dai dati dell'app.
 
 **Nessun valore di questo documento è stato validato da un professionista.** Valori, dosi, allergeni e indicazioni di conservazione vanno rivisti prima di qualsiasi uso oltre il test con persone informate.
 

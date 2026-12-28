@@ -17,6 +17,7 @@ const GO = [
 ];
 const STEP = [
   ['gente', 'Per chi cucini?', 'Preparo le dosi giuste e i sette giorni a partire da quando vuoi.'],
+  ['no', 'Hai allergie o intolleranze?', 'Lascio questi ingredienti fuori da ogni ricetta.'],
   ['soldi', 'Quanto vuoi spendere?', 'Per tutta la spesa della settimana.'],
   ['goal', 'Quante calorie al giorno?', 'Scelgo ricette e dosi sui tuoi numeri.'],
   ['cal', 'Quali pasti vuoi organizzare?', 'Accendi quelli che cucini, spegni quelli in cui mangi fuori.'],
@@ -24,17 +25,17 @@ const STEP = [
   ['tempo', 'Quanto tempo hai per cucinare?', 'È il massimo per ogni pasto, non una media.']
 ];
 const SD = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'],
-  TOPIC = ['Persone e data di inizio', 'Budget', 'Calorie e nutrienti', 'Pasti della settimana', 'Come mangi', 'Tempo e avanzi'],
+  TOPIC = ['Persone e data di inizio', 'Allergie e intolleranze', 'Budget', 'Calorie e nutrienti', 'Pasti della settimana', 'Come mangi', 'Tempo e avanzi'],
   SIDE = [
-    'Sei domande e il menù è pronto.',
+    'Sette domande e il menù è pronto.',
+    'Prima di tutto, quello che non puoi mangiare.',
     'Un menù che sta nel portafoglio.',
     'I numeri li scegli tu, le dosi le faccio io.',
     'Pranzi fuori il venerdì? Spegnilo e basta.',
     'Quello che non vuoi mangiare resta fuori.',
     'Meno tempo ai fornelli, stessa cura.'
   ];
-let more = false,
-  cercato = { ev: '', no: '' },
+let cercato = { ev: '', no: '' },
   back = null,
   pers = false,
   lavoro = false,
@@ -59,12 +60,12 @@ const answers = s => {
     e = evitati(s);
   return [
     `${uno(s.people, 'persona', 'persone')}, dal ${gm(s.start)}`,
+    e.length ? 'Evito: ' + e.join(', ').toLowerCase() : 'Nessuna indicata',
     `${int(s.budget)} € a settimana`,
     `${int(s.kcal)} kcal al giorno a persona, ${g < 0 ? 'macro personali' : PRE[g][0].toLowerCase()}`,
     countTxt(s),
     [
       DIET.find(d => d[0] == s.diet)[1],
-      e.length && 'evito: ' + e.join(', ').toLowerCase(),
       sgraditi(s).length && 'non mi piace: ' + sgraditi(s).join(', ')
     ]
       .filter(Boolean)
@@ -89,7 +90,7 @@ const cerca = (k, l) =>
 const PRUDENZA =
   'Boony esclude gli ingredienti indicati in base alle informazioni disponibili. Non può verificare tracce, contaminazioni o composizione dei singoli prodotti. Controlla sempre le etichette.';
 const ALERT = `<div class="alr" role="note"><b>Allergie e intolleranze</b><p>${PRUDENZA}</p><p>Se hai un’allergia, la celiachia o un’altra patologia diagnosticata, non basarti solo su Boony: chiedi al tuo medico.</p></div>`;
-const NOTA = `<p class="alr nota">${PRUDENZA}</p>`;
+const nota = s => `<div class="alr nota"><b>${ic('no')}Evito: ${esc(evitati(s).join(', '))}</b><p>${PRUDENZA}</p></div>`;
 const STIME = '<p class="stime">I valori nutrizionali sono stime indicative. Boony non sostituisce il parere di un medico o di un nutrizionista.</p>';
 /* ingredienti del menù che possono contenere una famiglia esclusa: la risposta è solo sull'etichetta */
 const nomiFamiglie = f => f.map(x => FAMIGLIA[x]).join(', ');
@@ -179,6 +180,9 @@ const BODY = [
   <label class="dat" data-on="${!q}"><b>${q ? 'Scegli una data' : SD[gs(S.start)] + ' ' + gm(S.start)}</b><small>${q ? 'Dal calendario' : 'Tocca per cambiare'}</small><input type="date" id="dal" min="${t}" value="${S.start}" aria-label="Scegli la data di inizio"></label></div>
   <p class="hint">${ic('cal')}<span>Sette giorni, ${periodo(S.start)}.</span></p>`;
   },
+  () => `<div class="box alle" style="margin:0"><h2>Tocca tutto quello che devi evitare</h2><div class="chips">${ALL.map(a => chip('all', a[0], a[1], S.all.includes(a[0]))).join('')}</div>${(L => (L.length ? `<p class="soft">Nessun ingrediente di Boony risulta contenere ${L.map(x => FAMIGLIA[x]).join(', ')}: le ricette non cambiano, ti segnalo solo i prodotti da controllare.</p>` : ''))(S.all.filter(senzaEffetto))}</div>
+  <div class="box"><h2>Un altro ingrediente</h2>${cerca('ev', 'Cerca un ingrediente da evitare')}<p class="soft">Non lo trovi? Scrivilo e aggiungilo: scarto le ricette che lo nominano, anche spezie, erbe, aglio e limone. Il sale è sempre a piacere.</p></div>
+  ${ALERT}`,
   () => `<div class="box" style="margin:0"><label for="bud" class="soft">Budget della settimana${S.people > 1 ? `, per ${S.people} persone` : ''}</label><div class="inp" style="margin-top:6px"><input class="huge n" id="bud" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="${num(S.budget)}"><span class="huge">€</span></div><input type="range" id="budr" min="10" max="${Math.max(200, S.people * 120)}" step="5" value="${S.budget}" aria-label="Budget della settimana"></div>
   <div class="due" id="bd"></div>
   <div class="box"><h2>Cosa comprende</h2><ul class="cosa"><li>${ic('cart')}<span>Tutta la spesa alla cassa per i pasti che scegli, per ${S.people == 1 ? 'una persona' : S.people + ' persone'}.</span></li><li>${ic('box')}<span>Le confezioni si pagano intere: se usi mezzo pacco di riso, lo conto tutto.</span></li><li>${ic('ok')}<span>Quello che hai già in casa non pesa: lo segni nella tua dispensa.</span></li></ul><p class="soft">I prezzi sono medie indicative: potrai correggerli con quelli del tuo supermercato.</p></div>`,
@@ -207,20 +211,8 @@ const BODY = [
   <div class="box ln"><div><h2>Spuntini al giorno</h2><small class="soft">Fino a due</small></div>${stp('sp', spMax(), 0, 2, 'Spuntini al giorno')}</div>`;
   },
   () => {
-    const top = ['glutine', 'lattosio', 'uova', 'noci', 'arachidi', 'pesce'],
-      e = evitati(S);
     return `<div class="opts" role="radiogroup" aria-label="Dieta">${DIET.map((d, i) => opt('diet', i, S.diet == d[0], DL[i][0], d[1], DL[i][1])).join('')}</div>
-  ${apri(
-    'x-ev',
-    'Ingredienti da evitare',
-    e.length ? esc(e.join(', ')) : 'Intolleranze ed esclusioni alimentari',
-    `${ALERT}<p class="soft lab">Famiglie di ingredienti</p><div class="chips">${ALL.filter(a => more || top.includes(a[0]) || S.all.includes(a[0]))
-      .map(a => chip('all', a[0], a[1], S.all.includes(a[0])))
-      .join(
-        ''
-      )}${more ? '' : '<button class="chip" id="more" data-a="more">' + ic('piu') + 'Mostra tutte</button>'}</div>${(L => (L.length ? `<p class="soft">Nessun ingrediente di Boony risulta contenere ${L.map(x => FAMIGLIA[x]).join(', ')}: le ricette non cambiano, ti segnalo solo i prodotti da controllare.</p>` : ''))(S.all.filter(senzaEffetto))}<p class="soft lab">Un ingrediente preciso</p>${cerca('ev', 'Cerca un ingrediente da evitare')}<p class="soft">Non lo trovi? Scrivilo e aggiungilo: scarto le ricette che lo nominano, anche spezie, erbe, aglio e limone. Il sale è sempre a piacere.</p>`
-  )}
-  ${apri('x-no', 'Ingredienti che non mi piacciono', sgraditi(S).length ? esc(sgraditi(S).map(cap).join(', ')) : 'Solo questione di gusti', `<p class="soft">Li lascio fuori dalle ricette. Per allergie e intolleranze usa la sezione sopra.</p>${cerca('no', 'Cerca un ingrediente che non ti piace')}`)}`;
+  ${apri('x-no', 'Ingredienti che non mi piacciono', sgraditi(S).length ? esc(sgraditi(S).map(cap).join(', ')) : 'Solo questione di gusti', `<p class="soft">Li lascio fuori dalle ricette. Allergie e intolleranze hanno un passo a parte.</p>${cerca('no', 'Cerca un ingrediente che non ti piace')}`)}`;
   },
   () => {
     const n = coppie(),
@@ -237,7 +229,7 @@ const NAV = [
   ['spesa', 'cart', 'Spesa'],
   ['preferenze', 'pref', 'Preferenze']
 ];
-/* step: -1 benvenuto, 0-5 domande, 'pronto' riepilogo, null app */
+/* step: -1 benvenuto, 0-6 domande, 'pronto' riepilogo, null app */
 let view = 'oggi',
   step = 0,
   day = 0,
@@ -300,16 +292,14 @@ function draw(focus) {
     const h = STEP[step],
       n = Object.values(counts(S)).some(x => x);
     app.innerHTML = `<div class="flow"><aside class="side">${LOGO}<ol id="sd"></ol><p>${SIDE[step]}</p></aside><main class="q"><div class="top"><button class="rnd" id="bk" data-a="back" aria-label="${edit ? 'Annulla' : 'Indietro'}">${ic(edit ? 'x' : 'back')}</button><div class="prog" ${edit ? 'hidden' : ''} role="progressbar" aria-label="Avanzamento" aria-valuemin="1" aria-valuemax="${STEP.length}" aria-valuenow="${step + 1}">${STEP.map((_, i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('')}</div>${edit ? '' : `<small class="soft n">${step + 1} di ${STEP.length}</small>`}</div>
-    <div class="${focus ? 'entra' : ''}"><h1 tabindex="-1" id="h">${h[1]}</h1><p class="sub">${h[2]}</p>${BODY[step]()}</div><div class="foot">${step == 3 ? `<p role="status">${countTxt(S)}</p>` : ''}<button class="btn" id="next" data-a="next" ${n ? '' : step == 3 || edit ? 'disabled' : ''}>${edit ? 'Aggiorna il menù' : step == 5 ? 'Crea il mio menù' : 'Avanti'}</button></div></main></div>`;
+    <div class="${focus ? 'entra' : ''}"><h1 tabindex="-1" id="h">${h[1]}</h1><p class="sub">${h[2]}</p>${BODY[step]()}</div><div class="foot">${step == 4 ? `<p role="status">${countTxt(S)}</p>` : ''}<button class="btn" id="next" data-a="next" ${n ? '' : step == 4 || edit ? 'disabled' : ''}>${edit ? 'Aggiorna il menù' : step == 6 ? 'Crea il mio menù' : step == 1 && !evitati(S).length ? 'Nessuna, avanti' : 'Avanti'}</button></div></main></div>`;
     live();
-    if (step == 4) {
-      hits('ev');
-      hits('no');
-    }
+    if (step == 1) hits('ev');
+    if (step == 5) hits('no');
   } else {
     app.innerHTML = telaio(
       plan.miss && view != 'preferenze'
-        ? `<h1 id="h" tabindex="-1">Qui non ci riesco</h1><p class="note" style="margin:16px 0">Con le tue scelte non trovo ricette per: ${plan.miss.map(k => MEAL[k][1].toLowerCase()).join(', ')}. Le esclusioni restano valide: non le ignoro per riempire il menù. Puoi togliere quei pasti dalla settimana, oppure rivedere i gusti${GIU.vie.length ? ' e le ricette escluse' : ''}.</p><button class="btn" style="width:100%" id="mpasti" data-a="edit" data-v="3">Cambia i pasti</button><button class="btn sec" style="width:100%;margin-top:8px" data-a="edit" data-v="4">Rivedi come mangi</button>${GIU.vie.length ? '<button class="btn sec" style="width:100%;margin-top:8px" data-a="pag" data-v="preferite">Ricette escluse</button>' : ''}`
+        ? `<h1 id="h" tabindex="-1">Qui non ci riesco</h1><p class="note" style="margin:16px 0">Con le tue scelte non trovo ricette per: ${plan.miss.map(k => MEAL[k][1].toLowerCase()).join(', ')}. Le esclusioni restano valide: non le ignoro per riempire il menù. Puoi togliere quei pasti dalla settimana, oppure rivedere i gusti${GIU.vie.length ? ' e le ricette escluse' : ''}.</p><button class="btn" style="width:100%" id="mpasti" data-a="edit" data-v="4">Cambia i pasti</button><button class="btn sec" style="width:100%;margin-top:8px" data-a="edit" data-v="5">Rivedi come mangi</button>${GIU.vie.length ? '<button class="btn sec" style="width:100%;margin-top:8px" data-a="pag" data-v="preferite">Ricette escluse</button>' : ''}`
         : { oggi: vDay, piano: vPlan, spesa: vShop, preferenze: vPref }[view](),
       focus
     );
@@ -451,7 +441,7 @@ function vPronto() {
   return `<main class="pronto entra"><div class="ph"><svg viewBox="0 0 120 74" aria-hidden="true"><g fill="none" stroke="#1b6b3e" stroke-width="8"><circle cx="38" cy="24" r="16"/><circle cx="82" cy="24" r="16"/></g><g class="occhi" fill="#f2744c"><circle cx="38" cy="24" r="8"/><circle cx="82" cy="24" r="8"/></g><path d="M34 54Q60 78 86 54" fill="none" stroke="#f2744c" stroke-width="7" stroke-linecap="round"/></svg><h1 id="h" tabindex="-1">La tua settimana è pronta!</h1><p class="soft">${cap(periodo(s.start))}</p></div>
   <section class="conto"><small>Costo stimato della spesa, ${s.people == 1 ? 'per una persona' : `in totale per ${s.people} persone`}</small><b class="n">${eur(t.cost)}</b><span>su ${s.budget.toLocaleString('it-IT')} € di budget</span>${barraBudget(t.cost, s.budget)}<em class="${d < -0.005 ? 'no' : ''}">${oltre(d)}</em></section>
   <ul class="fatti"><li>${ic('tutto')}<b class="n">${n}</b><small>${sp ? `pasti, ${uno(sp, 'spuntino compreso', 'spuntini compresi')}` : n == 1 ? 'pasto' : 'pasti'}</small></li><li>${ic('gente')}<b class="n">${s.people}</b><small>${s.people == 1 ? 'persona' : 'persone'}</small></li><li>${ic('tempo')}<b class="n">${t.max} min</b><small>il pasto più lungo da cucinare</small></li><li>${ic('box')}<b class="n">${av}</b><small>${av == 1 ? 'pranzo già pronto' : 'pranzi già pronti'} grazie agli avanzi</small></li></ul>
-  ${warn(t, 1)}${notaEtichette(s)}${evitati(s).length ? NOTA : ''}${us.length ? `<div class="note usati"><p><b>Dalla tua dispensa:</b> ${us.map(x => `${bare(x.id)} ${gr(x.id, Math.round(x.have))}`).join(', ')}.</p>${nu.length ? `<p>Non ho trovato posto per: ${[...new Set(nu.map(x => bare(x.id)))].join(', ')}.</p>` : ''}</div>` : ''}${h.length ? `<p class="soft casa">Sempre in casa, quindi non contato: ${h.join(', ')}.</p>` : ''}
+  ${warn(t, 1)}${notaEtichette(s)}${evitati(s).length ? nota(s) : ''}${us.length ? `<div class="note usati"><p><b>Dalla tua dispensa:</b> ${us.map(x => `${bare(x.id)} ${gr(x.id, Math.round(x.have))}`).join(', ')}.</p>${nu.length ? `<p>Non ho trovato posto per: ${[...new Set(nu.map(x => bare(x.id)))].join(', ')}.</p>` : ''}</div>` : ''}${h.length ? `<p class="soft casa">Sempre in casa, quindi non contato: ${h.join(', ')}.</p>` : ''}
   <div class="foot"><button class="btn" id="vm" data-a="vedi" data-v="oggi">Scopri il menù</button><button class="btn sec" id="vs" data-a="vedi" data-v="spesa">Vai alla spesa</button></div></main>`;
 }
 
@@ -478,7 +468,7 @@ const acts = (m, i) => {
 function vDay() {
   const t = stats();
   if (!t.act.length)
-    return `<div class="tl"><h1 id="h" tabindex="-1">Nessun pasto</h1>${LOGO}</div><p class="note" style="margin-bottom:14px">Questa settimana mangi sempre fuori. Buon appetito!</p><button class="btn" data-a="edit" data-v="3">Organizza i pasti</button>`;
+    return `<div class="tl"><h1 id="h" tabindex="-1">Nessun pasto</h1>${LOGO}</div><p class="note" style="margin-bottom:14px">Questa settimana mangi sempre fuori. Buon appetito!</p><button class="btn" data-a="edit" data-v="4">Organizza i pasti</button>`;
   if (!t.D[day].i.length && !(plan.fuori || []).some(x => x.day == day)) day = t.act[0].d;
   const o = t.D[day],
     s = plan.s,
@@ -495,7 +485,7 @@ function vDay() {
   }).join('')}</div>
   ${plan.meals.some(m => fuoriRegola(m)) ? `<div class="note"><p><b>Il menù contiene ingredienti che ora escludi:</b> ${[...new Set(plan.meals.filter(fuoriRegola).map(title))].join(', ')}.</p><button class="btn" id="sistema" data-a="sistema">Sostituiscili</button></div>` : ''}
   <div class="riga n"><span>${ic('tempo')}<b>${o.c} min</b> in tutto il giorno</span><span>${ic('ok')}<b>${fatti} di ${o.i.length}</b> ${o.i.length == 1 ? 'mangiato' : 'mangiati'}</span></div>
-  ${evitati(s).length ? NOTA : ''}
+  ${evitati(s).length ? nota(s) : ''}
   <div class="meals">${o.i
     .map(i => {
       const m = plan.meals[i],

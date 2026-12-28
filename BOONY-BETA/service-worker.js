@@ -1,7 +1,7 @@
 /* Boony senza rete.
    A ogni pubblicazione cambia VERSIONE: i telefoni scaricano i file nuovi tutti insieme e tolgono quelli vecchi.
    I dati della persona non stanno qui: sono in localStorage e non vengono toccati. */
-const VERSIONE = 'beta-1.1.1';
+const VERSIONE = 'beta-1.1.2';
 const PREFISSO = 'boony-file-';
 const DEPOSITO = PREFISSO + VERSIONE;
 const FILE = [

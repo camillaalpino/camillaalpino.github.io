@@ -1,6 +1,6 @@
 # Revisione nutrizionale e di sicurezza alimentare
 
-Boony Beta 1.1.1. Documento generato dai dati dell'app.
+Boony Beta 1.1.2. Documento generato dai dati dell'app.
 
 **Nessun valore di questo documento è stato validato da un professionista.** Valori, dosi, allergeni e indicazioni di conservazione vanno rivisti prima di qualsiasi uso oltre il test con persone informate.
 

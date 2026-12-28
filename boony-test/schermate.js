@@ -119,14 +119,20 @@ const coperto = () => {
   };
   await ck('benvenuto');
   await t('#next');
-  for (const x of ['persone', 'budget', 'calorie', 'pasti', 'dieta', 'tempo']) {
-    if (x == 'dieta') {
+  for (const x of ['persone', 'allergie', 'budget', 'calorie', 'pasti', 'dieta', 'tempo']) {
+    if (x == 'allergie') {
+      await ck('allergie-nessuna');
       await p.evaluate(() => {
         S.all = ['latte', 'sedano'];
+        S.ev = ['fung'];
+        S.lib = ['coriandolo'];
+        draw();
+      });
+    }
+    if (x == 'dieta') {
+      await p.evaluate(() => {
         S.diet = 'veg';
-        aperti.add('x-ev');
         aperti.add('x-no');
-        more = true;
         draw();
       });
     }

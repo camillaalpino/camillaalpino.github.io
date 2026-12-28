@@ -4,7 +4,7 @@
      boony-copia        l'ultima copia che si è aperta senza problemi (serve se i dati si rovinano)
      boony-danneggiato  dati illeggibili messi da parte, solo se è successo
    Tutto ciò che entra (memoria del telefono o file importato) passa da pulisci(): tipi, limiti e riferimenti. */
-const VERSIONE = 'Boony Beta 1.1.1';
+const VERSIONE = 'Boony Beta 1.1.2';
 const DATI = 11; /* versione del formato dei dati: aumenta solo se cambia la struttura */
 const CHIAVE = 'boony',
   COPIA = 'boony-copia',

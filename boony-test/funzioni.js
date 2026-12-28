@@ -51,6 +51,8 @@ const PROVE = {
     await t('[aria-label="Aumenta persone"], #piu-people, .stp button:last-of-type');
     ok('persone: 2', (await p.evaluate(() => S.people)) == 2);
     await t('#next');
+    ok('allergie: secondo passo, tutte in vista', (await p.isVisible('#all-solfiti')) && (await p.textContent('#next')) == 'Nessuna, avanti');
+    await t('#next');
     await p.fill('#bud', '95,50');
     await p.press('#bud', 'Enter');
     ok(
@@ -152,7 +154,7 @@ const PROVE = {
     const f = fs.readFileSync(await d.path(), 'utf8');
     ok(
       'file esportato: nome e formato',
-      /^boony-dati-\d{4}-\d\d-\d\d\.json$/.test(d.suggestedFilename()) && JSON.parse(f).versione == 'Boony Beta 1.1.1'
+      /^boony-dati-\d{4}-\d\d-\d\d\.json$/.test(d.suggestedFilename()) && JSON.parse(f).versione == 'Boony Beta 1.1.2'
     );
     await t('#cancella');
     await t('#dlg .btn:first-of-type');
@@ -386,18 +388,18 @@ const PROVE = {
     s.dir = D;
     await p.context().setOffline(false);
     const f = path.join(D, 'service-worker.js');
-    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('beta-1.1.1', 'beta-1.1.2'));
+    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('beta-1.1.2', 'beta-1.1.3'));
     const g = path.join(D, 'js/archivio.js');
-    fs.writeFileSync(g, fs.readFileSync(g, 'utf8').replace('Boony Beta 1.1.1', 'Boony Beta 1.1.2'));
+    fs.writeFileSync(g, fs.readFileSync(g, 'utf8').replace('Boony Beta 1.1.2', 'Boony Beta 1.1.3'));
     await p.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update()));
     await p.waitForFunction(() => !$('toast').hidden && /nuova versione/.test($('toast').textContent));
-    ok('aggiornamento: avviso, versione ferma finché non si tocca', (await p.evaluate(() => VERSIONE)) == 'Boony Beta 1.1.1');
+    ok('aggiornamento: avviso, versione ferma finché non si tocca', (await p.evaluate(() => VERSIONE)) == 'Boony Beta 1.1.2');
     await Promise.all([p.waitForNavigation(), tocca(p, '#toast button')]);
     await p.waitForSelector('#splash', { state: 'detached' });
-    ok('aggiornamento: nuova versione e dati intatti', (await p.evaluate(() => VERSIONE)) == 'Boony Beta 1.1.2' && (await stato(p)) == dopo);
-    ok('aggiornamento: tolti i file vecchi', (await p.evaluate(() => caches.keys())).join() == 'boony-file-beta-1.1.2');
+    ok('aggiornamento: nuova versione e dati intatti', (await p.evaluate(() => VERSIONE)) == 'Boony Beta 1.1.3' && (await stato(p)) == dopo);
+    ok('aggiornamento: tolti i file vecchi', (await p.evaluate(() => caches.keys())).join() == 'boony-file-beta-1.1.3');
     /* pubblicazione incompleta */
-    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('beta-1.1.2', 'beta-1.1.3').replace("'./',", "'./', 'manca.js',"));
+    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('beta-1.1.3', 'beta-1.1.4').replace("'./',", "'./', 'manca.js',"));
     await p.evaluate(() =>
       navigator.serviceWorker
         .getRegistration()
@@ -408,7 +410,7 @@ const PROVE = {
     await p.context().setOffline(true);
     await p.reload();
     await p.waitForSelector('#splash', { state: 'detached' });
-    ok('pubblicazione incompleta: resta la versione buona', (await p.evaluate(() => VERSIONE)) == 'Boony Beta 1.1.2');
+    ok('pubblicazione incompleta: resta la versione buona', (await p.evaluate(() => VERSIONE)) == 'Boony Beta 1.1.3');
     puliti(p, 'pwa');
     s.close();
     fs.rmSync(D, { recursive: true });
@@ -460,7 +462,7 @@ const PROVE = {
       const d = await p.context().newCDPSession(p);
       await d.send('Emulation.setCPUThrottlingRate', { rate: 6 });
       const r = await p.evaluate(async () => {
-        step = 5;
+        step = 6;
         let u = performance.now(),
           m = 0,
           via = 1;
@@ -483,7 +485,7 @@ const PROVE = {
     p = await apri(b, s);
     await p.evaluate(async () => {
       S.no = Object.keys(I).filter(x => !['ban', 'mela'].includes(x));
-      step = 5;
+      step = 6;
       await build();
     });
     ok(
@@ -491,7 +493,7 @@ const PROVE = {
       (await p.evaluate(() => !!plan.miss && S.no.length > 70)) && (await p.isVisible('text=Qui non ci riesco'))
     );
     await tocca(p, '#mpasti');
-    ok('configurazione impossibile: si può correggere', (await p.evaluate(() => step)) == 3);
+    ok('configurazione impossibile: si può correggere', (await p.evaluate(() => step)) == 4);
     puliti(p, 'impossibile');
     await p.context().close();
     /* budget troppo basso */
@@ -499,7 +501,7 @@ const PROVE = {
     await p.evaluate(async () => {
       S.budget = 10;
       S.bt = true;
-      step = 5;
+      step = 6;
       await build();
     });
     ok('budget troppo basso: dichiarato', /oltre il budget/.test(await p.textContent('#app')));
@@ -518,7 +520,7 @@ const PROVE = {
   }
 };
 const crea2 = async p => {
-  for (let i = 0; i < 6; i++) await tocca(p, '#next');
+  for (let i = 0; i < 7; i++) await tocca(p, '#next');
   await p.waitForSelector('#vm');
 };
 (async () => {

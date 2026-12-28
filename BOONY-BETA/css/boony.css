@@ -2203,6 +2203,23 @@ body.scuro {
   display: inline;
   font-size: 15px;
 }
+.alr.nota b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+}
+.alr.nota b svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.alr.nota p {
+  font-size: 14px;
+}
+.alle h2 {
+  margin-bottom: 14px;
+}
 .tl h1 {
   font-size: 34px;
 }
@@ -3562,4 +3579,7 @@ article.alt > *,
 /* passo delle calorie: prima la scelta, poi i numeri */
 .q .kc + .opts {
   margin-top: 16px;
+}
+.box .srch {
+  background: var(--bg);
 }

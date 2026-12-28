@@ -1,5 +1,10 @@
 # Cronologia
 
+## Boony Beta 1.1.2
+
+- Allergie e intolleranze hanno un passo dedicato, il secondo, con tutte le famiglie in vista. Le domande diventano sette.
+- Quello che eviti è scritto in evidenza nel riepilogo, in Giorno e nelle Preferenze.
+
 ## Boony Beta 1.1.1
 
 - Calorie e nutrienti hanno un passo dedicato subito dopo il budget, e una voce propria in Preferenze. Le domande diventano sei.

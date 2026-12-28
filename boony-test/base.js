@@ -83,6 +83,6 @@ exports.chromium = chromium;
 exports.crea = async p => {
   const t = x => exports.tocca(p, x);
   await t('#next');
-  for (let i = 0; i < 6; i++) await t('#next');
+  for (let i = 0; i < 7; i++) await t('#next');
   await p.waitForSelector('#vm', { timeout: 30000 });
 };

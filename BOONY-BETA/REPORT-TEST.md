@@ -1,6 +1,6 @@
 # Report dei test
 
-Boony Beta 1.1.1, 28 dicembre 2026. Prove eseguite con Node e Chromium (Playwright), emulando schermi da telefono. **Nessuna prova è stata fatta su un telefono vero o su Safari.**
+Boony Beta 1.1.2, 28 dicembre 2026. Prove eseguite con Node e Chromium (Playwright), emulando schermi da telefono. **Nessuna prova è stata fatta su un telefono vero o su Safari.**
 
 | Prova | Risultato |
 |---|---|
@@ -12,9 +12,9 @@ Boony Beta 1.1.1, 28 dicembre 2026. Prove eseguite con Node e Chromium (Playwrig
 | Simulazioni del motore | 165, nessun errore |
 | Esclusioni, una per una | 168 controlli, nessun ingrediente vietato |
 | Testi e dosi delle ricette | 1264 combinazioni di 72 modelli, nessun problema |
-| Percorsi d'uso, dati, offline, tastiera | 73 controlli superati su 73 |
+| Percorsi d'uso, dati, offline, tastiera | 74 controlli superati su 74 |
 | Azioni casuali sull'app | 390 azioni in 3 sessioni, nessun errore |
-| Impaginazione e accessibilità | 180 schermate (36 in 5 formati), nessun problema |
+| Impaginazione e accessibilità | 190 schermate (38 in 5 formati), nessun problema |
 | Avviso “obiettivo non raggiunto” con 2000 kcal bilanciate | 3 menù su 40 in 5 configurazioni comuni |
 | Richieste ad altri siti | Nessuna |
 
@@ -171,7 +171,7 @@ Provati in una sottocartella `/boony/`.
 
 ## 6. Schermate
 
-Formati 320×568, 360×740, 390×844, 430×932 e 1280×800. In 36 schermate per formato: scorrimento orizzontale, testo tagliato o sotto i 12 px, pulsanti fuori schermo, sovrapposti, senza nome o più piccoli di 44 px, comandi coperti dalla barra, controllo automatico axe-core (WCAG 2.1 A e AA e buone pratiche).
+Formati 320×568, 360×740, 390×844, 430×932 e 1280×800. In 38 schermate per formato: scorrimento orizzontale, testo tagliato o sotto i 12 px, pulsanti fuori schermo, sovrapposti, senza nome o più piccoli di 44 px, comandi coperti dalla barra, controllo automatico axe-core (WCAG 2.1 A e AA e buone pratiche).
 
 Eccezione: con schermi più stretti di 360 px i pulsanti dei giorni sono larghi circa 37 px, perché sette devono stare in una riga. L'altezza resta sopra i 44 px.
 

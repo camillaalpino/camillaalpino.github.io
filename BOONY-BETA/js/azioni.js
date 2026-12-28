@@ -154,7 +154,6 @@ async function build(o = {}) {
   pers = false;
   pag = null;
   aperti.clear();
-  more = false;
   cercato = { ev: '', no: '' };
   if (!resta) {
     day = oggiIx();
@@ -265,7 +264,6 @@ const DO = {
   usa: () => (S.usa = !S.usa),
   diet: v => (S.diet = DIET[v][0]),
   all: v => (S.all = tog(S.all, v)),
-  more: () => (more = true),
   ev: v => {
     S.ev = [...S.ev, v];
     cercato.ev = '';
@@ -385,8 +383,8 @@ document.addEventListener('click', e => {
     return draw(1);
   }
   if (a == 'next') {
-    if (edit) return nuovaSett({ pasti: step == 3 });
-    if (step == 5) return build();
+    if (edit) return nuovaSett({ pasti: step == 4 });
+    if (step == 6) return build();
     step++;
     save();
     return draw(1);
@@ -407,10 +405,7 @@ document.addEventListener('click', e => {
     back = JSON.parse(JSON.stringify(S));
     edit = true;
     step = +v;
-    if (v == 4) {
-      if (evitati(S).length) aperti.add('x-ev');
-      if (sgraditi(S).length) aperti.add('x-no');
-    }
+    if (v == 5 && sgraditi(S).length) aperti.add('x-no');
     return draw(1);
   }
   if (a == 'vedi') {

@@ -137,7 +137,7 @@ function chiediCancella() {
       () => {
         cancellaTutto();
         PILA.length = 0;
-        bloccato = edit = pers = more = false;
+        bloccato = edit = pers = false;
         back = pag = null;
         aperti.clear();
         cercato = { ev: '', no: '' };

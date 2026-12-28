@@ -1,4 +1,4 @@
-# Boony Beta 1.1.1
+# Boony Beta 1.1.2
 
 App per telefono che prepara menù della settimana, ricette e lista della spesa in base al budget. Funziona senza account, senza database esterni e senza servizi a pagamento.
 
@@ -27,7 +27,7 @@ Tutti i percorsi sono relativi, quindi l'app funziona in qualsiasi cartella. Il 
 ## Aggiornare
 
 1. Modifica i file.
-2. In `service-worker.js` cambia `VERSIONE` (per esempio `beta-1.1.2`). **Se lo dimentichi, i telefoni continuano a usare la versione vecchia.**
+2. In `service-worker.js` cambia `VERSIONE` (per esempio `beta-1.1.3`). **Se lo dimentichi, i telefoni continuano a usare la versione vecchia.**
 3. Se hai aggiunto un file, inseriscilo nell'elenco `FILE` dello stesso documento.
 4. Carica prima tutti gli altri file e per ultimo `service-worker.js`.
 
