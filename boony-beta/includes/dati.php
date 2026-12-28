@@ -98,6 +98,7 @@ function boony_beta_predefinite() {
 		'assistenza'       => get_option( 'admin_email' ),
 		'mittente'         => 'Boony',
 		'privacy_url'      => '',
+		'termini_url'      => '',
 		'privacy_versione' => '1.0',
 	);
 }

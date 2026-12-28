@@ -76,7 +76,7 @@ boony_beta_azione( 'capacita', function () {
 } );
 boony_beta_azione( 'impostazioni', function () {
 	$o = wp_parse_args( (array) get_option( 'boony_beta', array() ), boony_beta_predefinite() );
-	foreach ( array( 'landing', 'app', 'privacy_url' ) as $k ) {
+	foreach ( array( 'landing', 'app', 'privacy_url', 'termini_url' ) as $k ) {
 		$o[ $k ] = esc_url_raw( boony_beta_post( $k ), array( 'https', 'http' ) );
 	}
 	if ( ! $o['landing'] || ! $o['app'] ) {
@@ -163,7 +163,7 @@ function boony_beta_pannello() {
 		wp_die( 'Non hai i permessi per vedere questa pagina.', 403 );
 	}
 	global $wpdb;
-	$schede = array( 'riepilogo' => 'Riepilogo', 'iscritti' => 'Iscritti', 'statistiche' => 'Statistiche', 'email' => 'Email', 'impostazioni' => 'Impostazioni' );
+	$schede = array( 'riepilogo' => 'Riepilogo', 'iscritti' => 'Iscritti', 'statistiche' => 'Statistiche', 'email' => 'Email', 'landing' => 'Landing', 'impostazioni' => 'Impostazioni' );
 	$ora    = isset( $_GET['scheda'] ) && is_string( $_GET['scheda'] ) && isset( $schede[ $_GET['scheda'] ] ) ? $_GET['scheda'] : 'riepilogo'; // phpcs:ignore
 	$errori = (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . boony_beta_tab( 'email' ) . " WHERE esito = 'errore'" );
 	echo '<div class="wrap bba"><h1>Boony Beta</h1>';
@@ -336,6 +336,7 @@ function boony_beta_scheda_impostazioni() {
 		'assistenza'       => array( 'Email di assistenza', 'email', 'Compare nelle email e riceve le risposte.' ),
 		'mittente'         => array( 'Nome del mittente', 'text', '' ),
 		'privacy_url'      => array( 'Indirizzo dell’informativa', 'url', 'Se è vuoto si usa la pagina privacy di WordPress.' ),
+		'termini_url'      => array( 'Indirizzo dei termini di utilizzo', 'url', 'Se è vuoto il collegamento non compare nel footer.' ),
 		'privacy_versione' => array( 'Versione dell’informativa', 'text', 'Cambiala ogni volta che modifichi il testo: viene salvata insieme al consenso.' ),
 	) as $k => $x ) {
 		$h .= '<tr><th scope="row"><label for="bba-' . $k . '">' . esc_html( $x[0] ) . '</label></th><td><input class="regular-text" id="bba-' . $k . '" name="' . $k . '" type="' . $x[1] . '" value="' . esc_attr( boony_beta_opz( $k ) ) . '"><p class="description">' . esc_html( $x[2] ) . '</p></td></tr>';

@@ -2,18 +2,18 @@
 /**
  * Plugin Name: Boony Beta
  * Description: Iscrizioni alla beta di Boony: posti disponibili, lista d’attesa, email e pannello di gestione. Shortcode: [boony_beta] per il modulo, [boony_posti] per i posti rimasti.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Text Domain: boony-beta
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'BOONY_BETA_VERSIONE', '1.0.0' );
+define( 'BOONY_BETA_VERSIONE', '1.1.0' );
 define( 'BOONY_BETA_FILE', __FILE__ );
 define( 'BOONY_BETA_DIR', plugin_dir_path( __FILE__ ) );
 
-foreach ( array( 'dati', 'iscrizioni', 'email', 'rest', 'pagina', 'gestisci', 'privacy', 'admin' ) as $f ) {
+foreach ( array( 'dati', 'iscrizioni', 'email', 'rest', 'pagina', 'gestisci', 'privacy', 'admin', 'landing' ) as $f ) {
 	require_once BOONY_BETA_DIR . 'includes/' . $f . '.php';
 }
 
