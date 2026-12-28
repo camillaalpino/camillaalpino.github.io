@@ -18,15 +18,17 @@ const GO = [
 const STEP = [
   ['gente', 'Per chi cucini?', 'Preparo le dosi giuste e i sette giorni a partire da quando vuoi.'],
   ['soldi', 'Quanto vuoi spendere?', 'Per tutta la spesa della settimana.'],
+  ['goal', 'Vuoi seguire le calorie?', 'Se sì, scelgo ricette e dosi sui tuoi numeri.'],
   ['cal', 'Quali pasti vuoi organizzare?', 'Accendi quelli che cucini, spegni quelli in cui mangi fuori.'],
   ['tutto', 'Come mangi?', 'Scegli lo stile più vicino al tuo.'],
   ['tempo', 'Quanto tempo hai per cucinare?', 'È il massimo per ogni pasto, non una media.']
 ];
 const SD = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'],
-  TOPIC = ['Persone e data di inizio', 'Budget', 'Pasti della settimana', 'Come mangi', 'Tempo, avanzi e porzioni'],
+  TOPIC = ['Persone e data di inizio', 'Budget', 'Calorie e porzioni', 'Pasti della settimana', 'Come mangi', 'Tempo e avanzi'],
   SIDE = [
-    'Cinque domande e il menù è pronto.',
+    'Sei domande e il menù è pronto.',
     'Un menù che sta nel portafoglio.',
+    'I numeri li scegli tu, le dosi le faccio io.',
     'Pranzi fuori il venerdì? Spegnilo e basta.',
     'Quello che non vuoi mangiare resta fuori.',
     'Meno tempo ai fornelli, stessa cura.'
@@ -59,6 +61,7 @@ const answers = s => {
   return [
     `${uno(s.people, 'persona', 'persone')}, dal ${gm(s.start)}`,
     `${int(s.budget)} € a settimana`,
+    libero(s) ? `Senza calorie, porzioni ${taglia(s)}` : `${int(s.kcal)} kcal al giorno a persona, ${g < 0 ? 'macro personali' : PRE[g][0].toLowerCase()}`,
     countTxt(s),
     [
       DIET.find(d => d[0] == s.diet)[1],
@@ -67,7 +70,7 @@ const answers = s => {
     ]
       .filter(Boolean)
       .join('; '),
-    `massimo ${s.time} minuti a pasto${s.batch ? (s.prep ? ', meal prep intenso' : ', con avanzi') : ''}, ${libero(s) ? 'porzioni ' + taglia(s) : `${int(s.kcal)} kcal, ${g < 0 ? 'macro personali' : PRE[g][0].toLowerCase()}`}`
+    `Massimo ${s.time} minuti a pasto${s.batch ? (s.prep ? ', meal prep intenso' : ', con avanzi') : ''}`
   ];
 };
 const fill = e => e.style.setProperty('--x', ((e.value - e.min) / (e.max - e.min)) * 100 + '%');
@@ -180,6 +183,15 @@ const BODY = [
   () => `<div class="box" style="margin:0"><label for="bud" class="soft">Budget della settimana${S.people > 1 ? `, per ${S.people} persone` : ''}</label><div class="inp" style="margin-top:6px"><input class="huge n" id="bud" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="${num(S.budget)}"><span class="huge">€</span></div><input type="range" id="budr" min="10" max="${Math.max(200, S.people * 120)}" step="5" value="${S.budget}" aria-label="Budget della settimana"></div>
   <div class="due" id="bd"></div>
   <div class="box"><h2>Cosa comprende</h2><ul class="cosa"><li>${ic('cart')}<span>Tutta la spesa alla cassa per i pasti che scegli, per ${S.people == 1 ? 'una persona' : S.people + ' persone'}.</span></li><li>${ic('box')}<span>Le confezioni si pagano intere: se usi mezzo pacco di riso, lo conto tutto.</span></li><li>${ic('ok')}<span>Quello che hai già in casa non pesa: lo segni nella tua dispensa.</span></li></ul><p class="soft">I prezzi sono medie indicative: potrai correggerli con quelli del tuo supermercato.</p></div>`,
+  () => `<div class="opts" role="radiogroup" aria-label="Calorie">${opt('conta', 0, libero(S), 'tutto', 'No, porzioni comuni', 'Le dosi abituali delle ricette')}${opt('conta', 1, !libero(S), 'goal', 'Sì, seguo le calorie', 'Scegli calorie, proteine, carboidrati e grassi')}</div>
+  ${
+    libero(S)
+      ? `<div class="box"><h2>Porzioni</h2><div class="tre" role="group" aria-label="Porzioni">${Object.keys(PORZIONI)
+          .map(p => chip('por', p, cap(p), taglia(S) == p))
+          .join('')}</div><p class="soft">Dosi comuni delle ricette, senza contare le calorie.</p></div>`
+      : `<div class="box"><div class="kc"><label for="kcal" class="soft">Calorie al giorno, a persona</label><div class="inp"><input class="huge n" id="kcal" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="${S.kcal}"><span class="soft">kcal</span></div><input type="range" id="kcalr" min="1200" max="4500" step="50" value="${S.kcal}" aria-label="Calorie al giorno">${STIME}<p class="soft">È un valore da cui partire, non un consiglio: quello giusto per te lo stabilisce un medico o un nutrizionista.</p></div>
+  <div class="opts" role="radiogroup" aria-label="Equilibrio dei nutrienti">${PRE.map((p, i) => opt('goal', i, goalIx() == i, GO[i][0], p[0], GO[i][1])).join('')}</div><div class="macs">${MAC.map((m, j) => `<div><div class="ln"><label for="mg${j}">${m[0]}</label><span class="grm"><input class="n" id="mg${j}" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done"><span>g</span><output class="n soft" id="mo${j}"></output></span></div><input type="range" id="mac${j}" min="${m[3]}" max="${m[4]}" step="0.1" value="${S.mac[j]}" aria-label="${m[0]}, percentuale delle calorie" style="--hue:var(${HUE[j]})"></div>`).join('')}</div><p class="soft">Scrivi i grammi al giorno a persona o sposta il cursore: gli altri due si adattano per arrivare al 100% delle calorie.</p></div>`
+  }`,
   () => {
     const r = pers ? -1 : rapIx(),
       f = feriali(),
@@ -224,25 +236,7 @@ const BODY = [
     return `<div class="tempi" role="group" aria-label="Tempo massimo per pasto">${[10, 15, 20, 30, 45].map(t => `<button class="chip" id="time-${t}" data-a="time" data-v="${t}" aria-pressed="${S.time == t}"><b>${t}</b><small>min</small></button>`).join('')}</div>
   <p class="hint">${ic('tempo')}<span>Ogni ricetta resta entro ${S.time} minuti. Se per variare ne serve una più lunga, te lo segnalo sul pasto.</span></p>
   <div class="box">${tgl('batch', S.batch, 'Cucino una volta, mangio due', 'La cena in più diventa il pranzo di domani')}<div class="passa" ${S.batch ? '' : 'hidden'}><div>${ic('d')}<b>Lunedì sera</b><small>Cucini il doppio</small></div>${ic('back')}<div>${ic('box')}<b>Martedì a pranzo</b><small>È già pronto</small></div></div>${S.batch ? `${tgl('prep', S.prep, 'Meal prep intenso', 'Più avanzi e lo stesso piatto anche molte volte')}<p class="${n && (!mb || mb > S.time) ? 'alr nota' : 'soft'}">${n && !mb ? 'Con quello che escludi non trovo cene adatte al giorno dopo: per ora non avrà effetto.' : n && mb > S.time ? `Entro ${S.time} minuti non ci sono abbastanza cene che restano buone fino a domani: ne servono almeno ${mb}.` : n ? (S.prep ? '' : 'Lo stesso piatto torna al massimo in tre pasti a settimana. ') + 'Succede solo con ricette che il giorno dopo restano buone, mai con pesce, tofu o insalate fredde. Le dosi e la spesa sono già calcolate.' : 'Con i pasti che hai scelto non c’è mai una cena seguita da un pranzo: per ora non avrà effetto.'}</p>` : ''}</div>
-  <div class="box">${tgl('usa', S.usa, 'Usa quello che ho già in casa', 'Prima ciò che scade o è già aperto')}<button class="sw dis" id="vaidisp" data-a="pag" data-v="dispensa">${ic('disp')}${DISP.length ? `La mia dispensa: ${uno(DISP.length, 'prodotto', 'prodotti')}` : 'La dispensa è vuota: aggiungi'}</button></div>
-  ${
-    libero(S)
-      ? `<div class="box"><h2>Porzioni</h2><div class="tre" role="group" aria-label="Porzioni">${Object.keys(PORZIONI)
-          .map(p => chip('por', p, cap(p), taglia(S) == p))
-          .join('')}</div><p class="soft">Dosi comuni delle ricette, senza contare le calorie.</p></div>`
-      : ''
-  }
-  ${apri(
-    'x-nut',
-    'Vuoi personalizzare anche i valori nutrizionali?',
-    libero(S) ? 'Facoltativo' : `${int(S.kcal)} kcal al giorno a persona`,
-    `${tgl('nut', !libero(S), 'Uso calorie e macronutrienti', 'Le dosi seguono i tuoi numeri')}${
-      libero(S)
-        ? ''
-        : `<div class="kc"><label for="kcal" class="soft">Calorie al giorno, a persona</label><div class="inp"><input class="huge n" id="kcal" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="${S.kcal}"><span class="soft">kcal</span></div><input type="range" id="kcalr" min="1200" max="4500" step="50" value="${S.kcal}" aria-label="Calorie al giorno">${STIME}<p class="soft">È un valore da cui partire, non un consiglio: quello giusto per te lo stabilisce un medico o un nutrizionista.</p></div>
-  <div class="opts" role="radiogroup" aria-label="Equilibrio dei nutrienti">${PRE.map((p, i) => opt('goal', i, goalIx() == i, GO[i][0], p[0], GO[i][1])).join('')}</div><div class="macs">${MAC.map((m, j) => `<div><div class="ln"><label for="mg${j}">${m[0]}</label><span class="grm"><input class="n" id="mg${j}" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done"><span>g</span><output class="n soft" id="mo${j}"></output></span></div><input type="range" id="mac${j}" min="${m[3]}" max="${m[4]}" step="0.1" value="${S.mac[j]}" aria-label="${m[0]}, percentuale delle calorie" style="--hue:var(${HUE[j]})"></div>`).join('')}</div><p class="soft">Scrivi i grammi al giorno a persona o sposta il cursore: gli altri due si adattano per arrivare al 100% delle calorie.</p>`
-    }`
-  )}`;
+  <div class="box">${tgl('usa', S.usa, 'Usa quello che ho già in casa', 'Prima ciò che scade o è già aperto')}<button class="sw dis" id="vaidisp" data-a="pag" data-v="dispensa">${ic('disp')}${DISP.length ? `La mia dispensa: ${uno(DISP.length, 'prodotto', 'prodotti')}` : 'La dispensa è vuota: aggiungi'}</button></div>`;
   }
 ];
 const NAV = [
@@ -251,7 +245,7 @@ const NAV = [
   ['spesa', 'cart', 'Spesa'],
   ['preferenze', 'pref', 'Preferenze']
 ];
-/* step: -1 benvenuto, 0-4 domande, 'pronto' riepilogo, null app */
+/* step: -1 benvenuto, 0-5 domande, 'pronto' riepilogo, null app */
 let view = 'oggi',
   step = 0,
   day = 0,
@@ -313,17 +307,17 @@ function draw(focus) {
   else if (step != null) {
     const h = STEP[step],
       n = Object.values(counts(S)).some(x => x);
-    app.innerHTML = `<div class="flow"><aside class="side">${LOGO}<ol id="sd"></ol><p>${SIDE[step]}</p></aside><main class="q"><div class="top"><button class="rnd" id="bk" data-a="back" aria-label="${edit ? 'Annulla' : 'Indietro'}">${ic(edit ? 'x' : 'back')}</button><div class="prog" ${edit ? 'hidden' : ''} role="progressbar" aria-label="Avanzamento" aria-valuemin="1" aria-valuemax="5" aria-valuenow="${step + 1}">${STEP.map((_, i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('')}</div>${edit ? '' : `<small class="soft n">${step + 1} di 5</small>`}</div>
-    <div class="${focus ? 'entra' : ''}"><h1 tabindex="-1" id="h">${h[1]}</h1><p class="sub">${h[2]}</p>${BODY[step]()}</div><div class="foot">${step == 2 ? `<p role="status">${countTxt(S)}</p>` : ''}<button class="btn" id="next" data-a="next" ${n ? '' : step == 2 || edit ? 'disabled' : ''}>${edit ? 'Aggiorna il menù' : step == 4 ? 'Crea il mio menù' : 'Avanti'}</button></div></main></div>`;
+    app.innerHTML = `<div class="flow"><aside class="side">${LOGO}<ol id="sd"></ol><p>${SIDE[step]}</p></aside><main class="q"><div class="top"><button class="rnd" id="bk" data-a="back" aria-label="${edit ? 'Annulla' : 'Indietro'}">${ic(edit ? 'x' : 'back')}</button><div class="prog" ${edit ? 'hidden' : ''} role="progressbar" aria-label="Avanzamento" aria-valuemin="1" aria-valuemax="${STEP.length}" aria-valuenow="${step + 1}">${STEP.map((_, i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('')}</div>${edit ? '' : `<small class="soft n">${step + 1} di ${STEP.length}</small>`}</div>
+    <div class="${focus ? 'entra' : ''}"><h1 tabindex="-1" id="h">${h[1]}</h1><p class="sub">${h[2]}</p>${BODY[step]()}</div><div class="foot">${step == 3 ? `<p role="status">${countTxt(S)}</p>` : ''}<button class="btn" id="next" data-a="next" ${n ? '' : step == 3 || edit ? 'disabled' : ''}>${edit ? 'Aggiorna il menù' : step == 5 ? 'Crea il mio menù' : 'Avanti'}</button></div></main></div>`;
     live();
-    if (step == 3) {
+    if (step == 4) {
       hits('ev');
       hits('no');
     }
   } else {
     app.innerHTML = telaio(
       plan.miss && view != 'preferenze'
-        ? `<h1 id="h" tabindex="-1">Qui non ci riesco</h1><p class="note" style="margin:16px 0">Con le tue scelte non trovo ricette per: ${plan.miss.map(k => MEAL[k][1].toLowerCase()).join(', ')}. Le esclusioni restano valide: non le ignoro per riempire il menù. Puoi togliere quei pasti dalla settimana, oppure rivedere i gusti${GIU.vie.length ? ' e le ricette escluse' : ''}.</p><button class="btn" style="width:100%" id="mpasti" data-a="edit" data-v="2">Cambia i pasti</button><button class="btn sec" style="width:100%;margin-top:8px" data-a="edit" data-v="3">Rivedi come mangi</button>${GIU.vie.length ? '<button class="btn sec" style="width:100%;margin-top:8px" data-a="pag" data-v="preferite">Ricette escluse</button>' : ''}`
+        ? `<h1 id="h" tabindex="-1">Qui non ci riesco</h1><p class="note" style="margin:16px 0">Con le tue scelte non trovo ricette per: ${plan.miss.map(k => MEAL[k][1].toLowerCase()).join(', ')}. Le esclusioni restano valide: non le ignoro per riempire il menù. Puoi togliere quei pasti dalla settimana, oppure rivedere i gusti${GIU.vie.length ? ' e le ricette escluse' : ''}.</p><button class="btn" style="width:100%" id="mpasti" data-a="edit" data-v="3">Cambia i pasti</button><button class="btn sec" style="width:100%;margin-top:8px" data-a="edit" data-v="4">Rivedi come mangi</button>${GIU.vie.length ? '<button class="btn sec" style="width:100%;margin-top:8px" data-a="pag" data-v="preferite">Ricette escluse</button>' : ''}`
         : { oggi: vDay, piano: vPlan, spesa: vShop, preferenze: vPref }[view](),
       focus
     );
@@ -492,7 +486,7 @@ const acts = (m, i) => {
 function vDay() {
   const t = stats();
   if (!t.act.length)
-    return `<div class="tl"><h1 id="h" tabindex="-1">Nessun pasto</h1>${LOGO}</div><p class="note" style="margin-bottom:14px">Questa settimana mangi sempre fuori. Buon appetito!</p><button class="btn" data-a="edit" data-v="2">Organizza i pasti</button>`;
+    return `<div class="tl"><h1 id="h" tabindex="-1">Nessun pasto</h1>${LOGO}</div><p class="note" style="margin-bottom:14px">Questa settimana mangi sempre fuori. Buon appetito!</p><button class="btn" data-a="edit" data-v="3">Organizza i pasti</button>`;
   if (!t.D[day].i.length && !(plan.fuori || []).some(x => x.day == day)) day = t.act[0].d;
   const o = t.D[day],
     s = plan.s,

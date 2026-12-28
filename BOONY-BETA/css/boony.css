@@ -3559,3 +3559,7 @@ article.alt > *,
     padding: 2px 16px;
   }
 }
+/* passo delle calorie: prima la scelta, poi i numeri */
+.q .kc + .opts {
+  margin-top: 16px;
+}

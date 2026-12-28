@@ -1,5 +1,9 @@
 # Cronologia
 
+## Boony Beta 1.1.1
+
+- Calorie, macro e porzioni hanno un passo dedicato subito dopo il budget, e una voce propria in Preferenze. Le domande diventano sei.
+
 ## Boony Beta 1.1 - correzioni prima della beta chiusa
 
 **Fattibilità**

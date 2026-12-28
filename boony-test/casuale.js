@@ -87,7 +87,7 @@ const [, , seedN = '3', ops = '120'] = process.argv;
                 draw();
               }
             };
-            step = 4;
+            step = 5;
             await build();
             await attendi();
             chk();

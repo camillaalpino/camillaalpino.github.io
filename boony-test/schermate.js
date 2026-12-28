@@ -119,7 +119,7 @@ const coperto = () => {
   };
   await ck('benvenuto');
   await t('#next');
-  for (const x of ['persone', 'budget', 'pasti', 'dieta', 'tempo']) {
+  for (const x of ['persone', 'budget', 'calorie', 'pasti', 'dieta', 'tempo']) {
     if (x == 'dieta') {
       await p.evaluate(() => {
         S.all = ['latte', 'sedano'];
@@ -130,12 +130,10 @@ const coperto = () => {
         draw();
       });
     }
-    if (x == 'tempo')
-      await p.evaluate(() => {
-        S.nut = true;
-        aperti.add('x-nut');
-        draw();
-      });
+    if (x == 'calorie') {
+      await ck('porzioni');
+      await t('#conta1');
+    }
     await ck(x);
     await t('#next');
   }

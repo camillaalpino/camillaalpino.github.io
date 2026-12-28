@@ -301,7 +301,7 @@ const DO = {
     S[LIBERE[k]] = S[LIBERE[k]].filter((_, j) => j != i);
   },
   por: v => (S.por = v),
-  nut: () => (S.nut = !S.nut),
+  conta: v => (S.nut = v == 1),
   gset: v => {
     const f = feriali(),
       s = spMax() || 1;
@@ -387,8 +387,8 @@ document.addEventListener('click', e => {
     return draw(1);
   }
   if (a == 'next') {
-    if (edit) return nuovaSett({ pasti: step == 2 });
-    if (step == 4) return build();
+    if (edit) return nuovaSett({ pasti: step == 3 });
+    if (step == 5) return build();
     step++;
     save();
     return draw(1);
@@ -409,8 +409,7 @@ document.addEventListener('click', e => {
     back = JSON.parse(JSON.stringify(S));
     edit = true;
     step = +v;
-    if (v == 4 && !libero(S)) aperti.add('x-nut');
-    if (v == 3) {
+    if (v == 4) {
       if (evitati(S).length) aperti.add('x-ev');
       if (sgraditi(S).length) aperti.add('x-no');
     }

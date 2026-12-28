@@ -1,6 +1,6 @@
 # Report dei test
 
-Boony Beta 1.1, 28 dicembre 2026. Prove eseguite con Node e Chromium (Playwright), emulando schermi da telefono. **Nessuna prova è stata fatta su un telefono vero o su Safari.**
+Boony Beta 1.1.1, 28 dicembre 2026. Prove eseguite con Node e Chromium (Playwright), emulando schermi da telefono. **Nessuna prova è stata fatta su un telefono vero o su Safari.**
 
 | Prova | Risultato |
 |---|---|
@@ -12,9 +12,9 @@ Boony Beta 1.1, 28 dicembre 2026. Prove eseguite con Node e Chromium (Playwright
 | Simulazioni del motore | 160, nessun errore |
 | Esclusioni, una per una | 168 controlli, nessun ingrediente vietato |
 | Testi e dosi delle ricette | 1264 combinazioni di 72 modelli, nessun problema |
-| Percorsi d'uso, dati, offline, tastiera | 72 controlli superati su 72 |
+| Percorsi d'uso, dati, offline, tastiera | 73 controlli superati su 73 |
 | Azioni casuali sull'app | 390 azioni in 3 sessioni, nessun errore |
-| Impaginazione e accessibilità | 175 schermate (35 in 5 formati), nessun problema |
+| Impaginazione e accessibilità | 185 schermate (37 in 5 formati), nessun problema |
 | Richieste ad altri siti | Nessuna |
 
 ## 0. Scenario del brief
@@ -169,7 +169,7 @@ Provati in una sottocartella `/boony/`.
 
 ## 6. Schermate
 
-Formati 320×568, 360×740, 390×844, 430×932 e 1280×800. In 35 schermate per formato: scorrimento orizzontale, testo tagliato o sotto i 12 px, pulsanti fuori schermo, sovrapposti, senza nome o più piccoli di 44 px, comandi coperti dalla barra, controllo automatico axe-core (WCAG 2.1 A e AA e buone pratiche).
+Formati 320×568, 360×740, 390×844, 430×932 e 1280×800. In 37 schermate per formato: scorrimento orizzontale, testo tagliato o sotto i 12 px, pulsanti fuori schermo, sovrapposti, senza nome o più piccoli di 44 px, comandi coperti dalla barra, controllo automatico axe-core (WCAG 2.1 A e AA e buone pratiche).
 
 Eccezione: con schermi più stretti di 360 px i pulsanti dei giorni sono larghi circa 37 px, perché sette devono stare in una riga. L'altezza resta sopra i 44 px.
 
@@ -189,7 +189,7 @@ Eccezione: con schermi più stretti di 360 px i pulsanti dei giorni sono larghi 
 - iPhone e Safari: aspetto, installazione, offline, esportazione con il foglio Condividi.
 - Telefoni Android veri, installazione con un tocco, telefoni vecchi.
 - Lettori di schermo VoiceOver e TalkBack: il controllo automatico non li sostituisce.
-- La Beta 1.1 sul sito vero: online c’è la 1.0.
+- La Beta 1.1.1 sul sito vero: al momento di questo report online c’è la 1.1.
 - Uso quotidiano per più settimane e con persone reali.
 - Prezzi nei negozi, riuscita delle ricette in cucina, tempi di preparazione.
 

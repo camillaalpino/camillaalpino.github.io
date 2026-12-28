@@ -32,7 +32,7 @@ const path = require('path');
     await p.goto(s.base + '/boony/?b=' + Math.random());
     await p.waitForSelector('#splash', { state: 'detached' });
     const dopo = JSON.parse(await leggi());
-    ok('versioni diverse', prima[0] == 'Boony Beta 1.0' && dopo[0] == 'Boony Beta 1.1');
+    ok('versioni diverse', prima[0] == 'Boony Beta 1.0' && dopo[0] == 'Boony Beta 1.1.1');
     ['', 'menù', 'spesa presa', 'prodotti extra', 'budget', 'esclusi', 'allergie', 'macro', 'totale'].forEach((n, i) => i && ok(n + ' uguale', JSON.stringify(prima[i]) == JSON.stringify(dopo[i])));
     for (const v of ['oggi', 'piano', 'spesa', 'preferenze']) await tocca(p, '#nav-' + v);
     await tocca(p, '#nav-oggi');
