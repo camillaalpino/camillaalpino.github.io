@@ -1,0 +1,10 @@
+.bba-num{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+.bba-num div{background:#143c27;color:#fff;border-radius:14px;padding:18px 20px}
+.bba-num b{display:block;font-size:38px;line-height:1.1;color:#d6ea87}
+.bba-box{background:#fff;border:1px solid #dcdcde;border-radius:10px;padding:4px 20px 20px;margin:16px 0;max-width:900px}
+.bba-barre{width:100%;border-spacing:0 6px}.bba-barre th{text-align:left;width:38%;font-weight:500}.bba-barre td+td{width:52px;text-align:right}
+.bba-barre i{display:block;height:14px;min-width:2px;border-radius:7px;background:#1b6b3e}
+.bba-filtri{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.bba-tab{overflow-x:auto}.bba-tab table{min-width:900px}
+.bba-st{display:inline-block;padding:2px 10px;border-radius:9px;background:#e4e4d6;font-weight:600}
+.bba-st.reserved{background:#edf5d0}.bba-st.waitlist{background:#fde693}.bba-st.invited{background:#d8c7f9}.bba-st.active{background:#1b6b3e;color:#fff}
