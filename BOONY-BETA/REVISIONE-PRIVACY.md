@@ -1,6 +1,6 @@
 # Revisione privacy
 
-Boony Beta 1.0. Questo documento descrive come si comporta l'app e che cosa manca. **Non è un parere legale e non dichiara la conformità al GDPR.**
+Boony Beta 1.1. Questo documento descrive come si comporta l'app e che cosa manca. **Non è un parere legale e non dichiara la conformità al GDPR.**
 
 ## 1. Che cosa fa davvero l'app
 
@@ -10,7 +10,7 @@ Tutto è in `localStorage`, nel browser. Nessun cookie, `sessionStorage` o Index
 
 | Chiave | Contenuto | Quando sparisce |
 |---|---|---|
-| `boony` | Preferenze, dieta, esclusioni, calorie, menù, dispensa, spesa, prezzi, ricette preferite ed escluse, fino a 26 settimane passate, prodotti extra scritti a mano | Con “Cancella tutti i miei dati” o cancellando i dati del browser |
+| `boony` | Preferenze, dieta, esclusioni (anche scritte a mano), calorie, menù, dispensa, spesa, prezzi, ricette preferite ed escluse, fino a 26 settimane passate, prodotti extra scritti a mano | Con “Cancella tutti i miei dati” o cancellando i dati del browser |
 | `boony-copia` | Copia dell'ultima apertura riuscita | Come sopra, o se lo spazio finisce |
 | `boony-danneggiato` | Dati illeggibili messi da parte, solo se succede | Come sopra, o se lo spazio finisce |
 

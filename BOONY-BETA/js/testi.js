@@ -45,7 +45,10 @@ const di = id =>
     x => ({ 'il ': 'del ', 'lo ': 'dello ', 'la ': 'della ', 'i ': 'dei ', 'gli ': 'degli ', 'le ': 'delle ', 'l’': 'dell’' })[x]
   );
 const breve = x => x.replace(/ (surgelat|lessat)[oie]| al naturale| reggiano| extravergine d’oliva| parzialmente scremato/, '');
-const txt = (s, ids) => cap(s.replace(/\{([ad]?)(\d)\}/g, (_, a, k) => (a == 'a' ? breve(art(ids[k])) : a ? breve(di(ids[k])) : bare(ids[k]))));
+/* pane e pasta scritti per esteso in titoli e passaggi: se la versione usata è senza glutine, il testo lo dice */
+const preciso = (x, ids) =>
+  ['pane', 'pasta'].reduce((a, w) => (ids.includes(w + 'sg') ? a.replace(new RegExp(`\\b(${w})\\b(?! senza glutine)`, 'gi'), '$1 senza glutine') : a), x);
+const txt = (s, ids) => cap(preciso(s.replace(/\{([ad]?)(\d)\}/g, (_, a, k) => (a == 'a' ? breve(art(ids[k])) : a ? breve(di(ids[k])) : bare(ids[k]))), ids));
 const steps = m => {
   const x = T[m.t].s;
   const passi = (typeof x == 'function' ? x(m.ids) : x).filter(Boolean),
@@ -54,7 +57,7 @@ const steps = m => {
   if (b >= 0) passi.unshift(`Fai bollire {a${b}} per almeno 2 minuti, anche se la confezione non lo dice, e lascia raffreddare.`);
   return passi.map(z => txt(z, m.ids));
 };
-const title = m => cap(T[m.t].n.replace(/\{(\d)\}/g, (_, k) => short(m.ids[k]))),
+const title = m => cap(preciso(T[m.t].n.replace(/\{(\d)\}/g, (_, k) => short(m.ids[k])), m.ids)),
   kc = m => sum(val(m));
 const pack = (id, n) => {
   const [g, l] = K[id];
@@ -63,6 +66,28 @@ const pack = (id, n) => {
   if (n == 1) return '1 ' + l;
   const w = l in PLU ? l : l.split(' ')[0];
   return n + ' ' + l.replace(w, PLU[w] || w);
+};
+/* ---------- Esclusioni scritte a mano ----------
+   Valgono anche per ciò che non è in catalogo (spezie, erbe, aglio): una ricetta che nomina la parola nel titolo,
+   negli ingredienti o nei passaggi viene scartata. Singolare e plurale contano allo stesso modo. */
+const piano = x =>
+  x
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/’/g, "'")
+    .toLowerCase()
+    .trim();
+const radice = w => {
+  if (w.length < 4) return w;
+  const r = w.replace(/h?[aeiou]{1,2}$/, '');
+  return r.length < 3 ? w.replace(/[aeiou]$/, '') + '[aeiou]?' : r + 'h?[aeiou]{0,2}';
+};
+const parola = x => new RegExp('(^|[^a-z])' + piano(x).split(/[^a-z0-9]+/).filter(Boolean).map(radice).join("[^a-z0-9]+") + '(?![a-z])');
+const parole = s => [...(s.lib || []), ...(s.lno || [])].map(parola);
+const nomina = (m, R) => {
+  if (!R.length) return false;
+  const x = piano([title(m), T[m.t].q || '', ...m.ids.map(bare), ...steps(m)].join(' . '));
+  return R.some(r => r.test(x));
 };
 /* date: sempre AAAA-MM-GG nel fuso del telefono */
 const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];

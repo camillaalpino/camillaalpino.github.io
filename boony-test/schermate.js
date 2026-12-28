@@ -66,6 +66,8 @@ const coperto = () => {
   R.scrollTop = 1e6;
   const barra = (D.open ? D : document).querySelector(D.open ? '.piede' : 'nav,.foot');
   if (!barra) return '';
+  /* su schermi larghi il menù è di lato e non copre nulla */
+  if (barra.tagName == 'NAV' && barra.getBoundingClientRect().height > innerHeight / 2) return '';
   const e = [...(D.open ? D : document.getElementById('app')).querySelectorAll('button,p,input')]
     .filter(e => !barra.contains(e) && !e.closest('.x,nav,.side') && e.checkVisibility())
     .at(-1);
@@ -196,6 +198,49 @@ const coperto = () => {
     }
     await t('#esci');
   }
+  /* scenario del brief: budget superato, compromessi, pasti oltre il tempo, due giri di spesa */
+  await p.evaluate(() => {
+    DISP = [];
+    EXTRA = [];
+    GIU = { pref: [], giu: [], vie: [] };
+    Object.assign(S, { diet: 'tutto', people: 2, budget: 80, all: ['glutine', 'lattosio'], no: ['tonno', 'fung'], lib: ['coriandolo'], time: 15, nut: true, kcal: 2000, mac: [30, 40, 30] });
+    plan = null;
+    pag = null;
+    return build();
+  });
+  await p.waitForSelector('#ri-problemi-tieni', { timeout: 60000 });
+  await p.evaluate(() => {
+    aperti.add('x-tass');
+    $('x-tass').open = true;
+  });
+  await ck('riepilogo-compromessi');
+  await t('#vm');
+  await p.evaluate(() => {
+    plan.s.time = 5;
+    draw();
+  });
+  await ck('giorno-oltre-tempo');
+  await t('.tardi .sw');
+  await p.waitForSelector('#filtro-prot');
+  await p.waitForFunction(() => AL?.f == 'veloce');
+  await ck('piu-veloce');
+  await t('#filtro-prot');
+  await ck('piu-proteica');
+  await p.evaluate(() => {
+    $('dlg').close();
+    plan.s.time = 15;
+    apriRicetta(1);
+  });
+  await ck('ricetta-due-persone');
+  await p.evaluate(() => $('dlg').close());
+  await t('#nav-piano');
+  await ck('piano-problemi');
+  await t('#nav-spesa');
+  await ck('spesa-oltre-budget');
+  await t('#riduci');
+  await p.waitForSelector('#ri-costo-tieni', { timeout: 60000 });
+  await ck('riduci-costo');
+  await p.evaluate(() => $('dlg').close());
   await p.evaluate(() => chiediCancella());
   await ck('conferma');
   await p.evaluate(() => $('dlg').close());

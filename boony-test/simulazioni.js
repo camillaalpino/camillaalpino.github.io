@@ -146,7 +146,7 @@ A.forEach(([nome, o, x = {}], ai) => {
           if (!G.raffredda || !G.frigo || !G.trasporto || !G.scalda) e('conservazione mancante ' + t);
           avanzi++;
         }
-        if (m.k != 's' && m.k != 'c' && m.from == null && E.time(m.t, m.ids) > s.time * 2.2 && s.time >= 15) e(`tempo ${E.time(m.t, m.ids)} in ${t}`);
+        if (m.from == null && E.time(m.t, m.ids) > s.time && s.time >= 15) e(`tempo ${E.time(m.t, m.ids)} in ${t}`);
       });
       /* i pasti fuori piano non spostano calorie su quelli pianificati */
       const pieno = E.slots({ ...s, grid: g(1, 1, 1, 1) });

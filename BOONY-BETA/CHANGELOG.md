@@ -1,5 +1,29 @@
 # Cronologia
 
+## Boony Beta 1.1 - correzioni prima della beta chiusa
+
+**Fattibilità**
+- Se budget, proteine, calorie o tempo non stanno insieme, l'app lo dice e propone compromessi già calcolati, da applicare con un tocco e annullare.
+- “Riduci costo” quando la spesa supera il budget.
+- Più economica, più proteica e più veloce mostrano solo ricette davvero migliori, o dicono che non ce ne sono.
+
+**Varietà e tempo**
+- Stessa cena al massimo 2 volte, stesso avanzo al massimo 2, colazioni e spuntini al massimo 2. “Meal prep intenso” toglie il limite.
+- Il tempo è il massimo di ogni pasto. Un pasto più lungo è segnalato, con un'alternativa più veloce.
+- Tempo iniziale 30 minuti. Cinque ricette nuove entro 15 minuti.
+
+**Allergeni**
+- Tre indicazioni distinte: escluso, sostituito, da controllare in etichetta con il motivo.
+- Tolte le segnalazioni inutili sui prodotti già senza lattosio o glutine.
+- Esclusioni scritte a mano e ricerca con sinonimi.
+
+**Quantità e spesa**
+- Ingredienti totali e dose a persona; valori e costi sempre a porzione o totali.
+- Compra subito e Compra a metà settimana, con consigli di conservazione.
+
+**Schermate**
+- Budget superato leggibile, obiettivi sotto e sopra scritti a parole, macro anche in grammi.
+
 ## Boony Beta 1.0 - fase 4
 
 **Allergie ed esclusioni**

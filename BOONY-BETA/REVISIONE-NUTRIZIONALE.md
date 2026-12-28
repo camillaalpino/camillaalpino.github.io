@@ -1,6 +1,6 @@
 # Revisione nutrizionale e di sicurezza alimentare
 
-Boony Beta 1.0. Documento generato dai dati dell'app.
+Boony Beta 1.1. Documento generato dai dati dell'app.
 
 **Nessun valore di questo documento è stato validato da un professionista.** Valori, dosi, allergeni e indicazioni di conservazione vanno rivisti prima di qualsiasi uso oltre il test con persone informate.
 
@@ -19,7 +19,7 @@ Boony Beta 1.0. Documento generato dai dati dell'app.
 | Equilibrio settimanale | Boony varia le ricette ma non garantisce frequenze di consumo | Frequenze di pesce, legumi, carne, uova, frutta e verdura |
 | Diete vegane e molte esclusioni | Nessun controllo su vitamina B12, ferro, calcio, iodio, omega 3 | Se serva un avviso dedicato |
 | Persone diverse in casa | Tutti ricevono la stessa porzione | Bambini e anziani non sono gestiti |
-| Condimenti a piacere | Sale, spezie, erbe, aglio, limone e caffè non entrano nei calcoli e non si possono escludere | Se vadano resi escludibili |
+| Condimenti a piacere | Sale, spezie, erbe, aglio, limone e caffè non entrano nei calcoli. Si possono escludere scrivendone il nome: le ricette che li citano vengono tolte | Se il controllo per nome basti |
 
 I conti sono stati verificati: a ogni modifica di dose, persone o ricetta le calorie vengono ricalcolate dalle quantità mostrate. Questo dimostra che il calcolo è coerente, non che i valori di partenza siano giusti.
 
@@ -166,7 +166,7 @@ Valori per 100 g, riferiti al peso indicato.
 | Edamame | soia | - | - |
 | Granulare di soia | soia | - | glutine |
 | Yogurt greco | proteine del latte, lattosio | - | - |
-| Yogurt greco senza lattosio | proteine del latte | - | lattosio |
+| Yogurt greco senza lattosio | proteine del latte | - | - |
 | Yogurt di soia | soia | - | frutta a guscio, glutine |
 | Yogurt di cocco | - | - | soia, proteine del latte, lattosio, frutta a guscio |
 | Ricotta | proteine del latte, lattosio | - | caglio animale |
@@ -174,10 +174,10 @@ Valori per 100 g, riferiti al peso indicato.
 | Mozzarella | proteine del latte, lattosio | - | caglio animale |
 | Feta | proteine del latte, lattosio | - | caglio animale |
 | Latte parzialmente scremato | proteine del latte, lattosio | - | - |
-| Latte senza lattosio | proteine del latte | - | lattosio |
+| Latte senza lattosio | proteine del latte | - | - |
 | Bevanda di soia | soia | - | glutine, frutta a guscio |
 | Bevanda di riso | - | - | glutine, frutta a guscio, soia |
-| Parmigiano reggiano | proteine del latte, caglio animale | - | lattosio |
+| Parmigiano reggiano | proteine del latte, caglio animale | - | - |
 | Formaggio stagionato a caglio vegetale | proteine del latte | - | lattosio, uova |
 | Lievito alimentare in scaglie | - | - | glutine |
 | Burro di arachidi | arachidi | - | frutta a guscio, soia, sesamo |
@@ -258,13 +258,43 @@ Regole applicate:
 
 ### Riuso automatico disattivato
 
-Insalate e piatti freddi, pesce e crostacei, tofu, tempeh, seitan, soia ed edamame: le indicazioni trovate non coprono con chiarezza questi casi. Le cene che si cucinano sempre al momento, per sicurezza o perché riscaldate rendono male, sono: Risotto con zucca e parmigiano; Gnocchi con pomodorini e mozzarella; Gnocchi al pomodoro; Insalata di riso basmati con tonno, pomodorini e cetrioli; Couscous con pollo, zucchine e pomodorini; Bowl di riso basmati con salmone, cavolo cappuccio viola e avocado; Insalatona con ceci, uova e olive; Insalata di pollo con pomodorini e parmigiano; Insalata di patate, uova e fagiolini; Caprese con pane; Bresaola con rucola, pomodorini e pane; Piadina con bresaola, rucola e pomodorini; Piadina con crema di ceci e peperoni; Panino con tonno, insalata mista e pomodorini; Panino con hummus di ceci e peperoni; Pollo in padella con broccoli e pane integrale; Merluzzo al pomodoro con olive; Uova al pomodoro con pane; Farinata in padella con cipolle, insalata mista e pomodorini; Scaloppine di fesa di tacchino al limone con patate; Merluzzo in umido con patate; Polenta morbida con manzo e funghi champignon; Riso saltato con gamberi, carote e mandorle.
+Insalate e piatti freddi, pesce e crostacei, tofu, tempeh, seitan, soia ed edamame: le indicazioni trovate non coprono con chiarezza questi casi. Le cene che si cucinano sempre al momento, per sicurezza o perché riscaldate rendono male, sono: Risotto con zucca e parmigiano; Gnocchi con pomodorini e mozzarella; Gnocchi al pomodoro; Insalata di riso basmati con tonno, pomodorini e cetrioli; Couscous con pollo, zucchine e pomodorini; Bowl di riso basmati con salmone, cavolo cappuccio viola e avocado; Insalatona con ceci, uova e olive; Insalata di pollo con pomodorini e parmigiano; Insalata di patate, uova e fagiolini; Caprese con pane; Bresaola con rucola, pomodorini e pane; Piadina con bresaola, rucola e pomodorini; Piadina con crema di ceci e peperoni; Panino con tonno, insalata mista e pomodorini; Panino con hummus di ceci e peperoni; Pollo in padella con broccoli e pane integrale; Merluzzo al pomodoro con olive; Uova al pomodoro con pane; Farinata in padella con cipolle, insalata mista e pomodorini; Scaloppine di fesa di tacchino al limone con patate; Merluzzo in umido con patate; Polenta morbida con manzo e funghi champignon; Riso saltato con gamberi, carote e mandorle; Straccetti di pollo con rucola e pomodorini; Pollo e ceci in insalata con pomodorini; Hamburger di manzo con insalata mista e pomodorini; Polenta veloce con manzo al pomodoro.
 
 Da valutare: piatti misti con uova, latticini e carne; ripieni; tempi per gravidanza, bambini piccoli, anziani e persone con difese basse, a cui l'app consiglia di cucinare al momento.
 
+### Freschi e due giri di spesa
+
+Un fresco usato oltre questi giorni dall'acquisto viene spostato in “Compra a metà settimana”. **Giorni scelti in modo prudente da conoscenze generali, non presi da una fonte verificata: da rivedere.**
+
+| Prodotto | Giorni | Indicazione mostrata |
+|---|---|---|
+| Petto di pollo | 2 | Nella parte più fredda del frigo, al massimo 2 giorni |
+| Fesa di tacchino | 2 | Nella parte più fredda del frigo, al massimo 2 giorni |
+| Macinato magro di manzo | 2 | Nella parte più fredda del frigo, al massimo 2 giorni |
+| Lonza di maiale | 2 | Nella parte più fredda del frigo, al massimo 2 giorni |
+| Filetto di salmone | 1 | In frigo, da cucinare entro il giorno dopo |
+| Insalata mista | 3 | Scegli la busta con la data più lontana. Aperta, finiscila in 1–2 giorni |
+| Rucola | 3 | Scegli la busta con la data più lontana. Aperta, finiscila in 1–2 giorni |
+| Spinaci | 3 | - |
+| Avocado | 3 | Compralo ancora sodo: matura fuori dal frigo in 2–3 giorni |
+| Funghi champignon | 3 | - |
+| Pane integrale | 3 | - |
+| Banane | 4 | - |
+| Fagiolini | 4 | - |
+| Pomodorini | 5 | - |
+| Zucchine | 5 | - |
+| Cetrioli | 5 | - |
+| Broccoli | 5 | - |
+| Latte parzialmente scremato | - | In frigo. Aperto, finiscilo in 3–4 giorni |
+| Latte senza lattosio | - | In frigo. Aperto, finiscilo in 3–4 giorni |
+| Yogurt greco | - | In frigo. Controlla che la data copra tutta la settimana |
+| Yogurt greco senza lattosio | - | In frigo. Controlla che la data copra tutta la settimana |
+
 ## 5. Ricette
 
-Un esempio per ognuno dei 67 modelli, con le dosi base di una porzione normale. Le varianti sono le combinazioni di ingredienti possibili nelle diete principali.
+I cinque modelli aggiunti nella Beta 1.1 (gli ultimi della tabella) servono a dare piatti proteici entro 15 minuti: vanno rivisti per primi, in particolare la cottura di carne e uova.
+
+Un esempio per ognuno dei 72 modelli, con le dosi base di una porzione normale. Le varianti sono le combinazioni di ingredienti possibili nelle diete principali.
 
 | Ricetta | Tipo | Pasti | Dosi base | kcal | Varianti | Avanzo automatico |
 |---|---|---|---|---|---|---|
@@ -335,6 +365,11 @@ Un esempio per ognuno dei 67 modelli, con le dosi base di una porzione normale. 
 | Riso saltato con gamberi, carote e mandorle | Piatto unico caldo | cena | gamberi surgelati 150 g, carote 160 g, riso basmati 80 g, olio extravergine d’oliva 10 g, mandorle 10 g | 604 | 40 | no |
 | Riso e lenticchie | Piatto unico caldo | cena | riso basmati 80 g, lenticchie lessate 160 g, carote 40 g, cipolle 30 g, passata di pomodoro 50 g, olio extravergine d’oliva 10 g, parmigiano reggiano 10 g | 615 | 3 | sì |
 | Minestrone con farro e fagioli cannellini | Zuppa | cena | fagioli cannellini 120 g, farro 50 g, carote 40 g, zucchine 100 g, patate 100 g, cipolle 30 g, passata di pomodoro 50 g, olio extravergine d’oliva 10 g, parmigiano reggiano 15 g | 569 | 14 | sì |
+| Straccetti di pollo con rucola e pomodorini | Secondo con contorno | pranzo, cena | petto di pollo 150 g, rucola 25 g, pomodorini 150 g, pane integrale 80 g, olio extravergine d’oliva 15 g | 517 | 36 | no |
+| Pollo e ceci in insalata con pomodorini | Insalata o piatto freddo | pranzo, cena | petto di pollo 100 g, ceci lessati 160 g, pomodorini 100 g, insalata mista 50 g, olio extravergine d’oliva 15 g | 480 | 18 | no |
+| Hamburger di manzo con insalata mista e pomodorini | Secondo con contorno | pranzo, cena | macinato magro di manzo 150 g, insalata mista 50 g, pomodorini 150 g, pane integrale 80 g, olio extravergine d’oliva 10 g | 536 | 8 | no |
+| Polenta veloce con manzo al pomodoro | Piatto unico caldo | cena | farina per polenta istantanea 60 g, macinato magro di manzo 100 g, passata di pomodoro 150 g, olio extravergine d’oliva 10 g, parmigiano reggiano 10 g | 529 | 7 | no |
+| Uova strapazzate con pane integrale e pomodorini | Colazione | colazione | uova 110 g, pane integrale 60 g, pomodorini 100 g, olio extravergine d’oliva 5 g | 357 | 6 | no |
 
 Peso totale ammesso per porzione: colazione 150-600 g; spuntino 60-400 g; primo 200-620 g; insalata o piatto freddo 200-700 g; panino o piadina 220-560 g; secondo con contorno 280-850 g; zuppa 350-850 g; piatto unico caldo 280-700 g.
 

@@ -150,7 +150,7 @@ const PROVE = {
     const f = fs.readFileSync(await d.path(), 'utf8');
     ok(
       'file esportato: nome e formato',
-      /^boony-dati-\d{4}-\d\d-\d\d\.json$/.test(d.suggestedFilename()) && JSON.parse(f).versione == 'Boony Beta 1.0'
+      /^boony-dati-\d{4}-\d\d-\d\d\.json$/.test(d.suggestedFilename()) && JSON.parse(f).versione == 'Boony Beta 1.1'
     );
     await t('#cancella');
     await t('#dlg .btn:first-of-type');
@@ -384,18 +384,18 @@ const PROVE = {
     s.dir = D;
     await p.context().setOffline(false);
     const f = path.join(D, 'service-worker.js');
-    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('beta-1.0.0', 'beta-1.0.1'));
+    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('beta-1.1.0', 'beta-1.1.1'));
     const g = path.join(D, 'js/archivio.js');
-    fs.writeFileSync(g, fs.readFileSync(g, 'utf8').replace('Boony Beta 1.0', 'Boony Beta 1.0.1'));
+    fs.writeFileSync(g, fs.readFileSync(g, 'utf8').replace('Boony Beta 1.1', 'Boony Beta 1.1.1'));
     await p.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update()));
     await p.waitForFunction(() => !$('toast').hidden && /nuova versione/.test($('toast').textContent));
-    ok('aggiornamento: avviso, versione ferma finché non si tocca', (await p.evaluate(() => VERSIONE)) == 'Boony Beta 1.0');
+    ok('aggiornamento: avviso, versione ferma finché non si tocca', (await p.evaluate(() => VERSIONE)) == 'Boony Beta 1.1');
     await Promise.all([p.waitForNavigation(), tocca(p, '#toast button')]);
     await p.waitForSelector('#splash', { state: 'detached' });
-    ok('aggiornamento: nuova versione e dati intatti', (await p.evaluate(() => VERSIONE)) == 'Boony Beta 1.0.1' && (await stato(p)) == dopo);
-    ok('aggiornamento: tolti i file vecchi', (await p.evaluate(() => caches.keys())).join() == 'boony-file-beta-1.0.1');
+    ok('aggiornamento: nuova versione e dati intatti', (await p.evaluate(() => VERSIONE)) == 'Boony Beta 1.1.1' && (await stato(p)) == dopo);
+    ok('aggiornamento: tolti i file vecchi', (await p.evaluate(() => caches.keys())).join() == 'boony-file-beta-1.1.1');
     /* pubblicazione incompleta */
-    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('beta-1.0.1', 'beta-1.0.2').replace("'./',", "'./', 'manca.js',"));
+    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('beta-1.1.1', 'beta-1.1.2').replace("'./',", "'./', 'manca.js',"));
     await p.evaluate(() =>
       navigator.serviceWorker
         .getRegistration()
@@ -406,7 +406,7 @@ const PROVE = {
     await p.context().setOffline(true);
     await p.reload();
     await p.waitForSelector('#splash', { state: 'detached' });
-    ok('pubblicazione incompleta: resta la versione buona', (await p.evaluate(() => VERSIONE)) == 'Boony Beta 1.0.1');
+    ok('pubblicazione incompleta: resta la versione buona', (await p.evaluate(() => VERSIONE)) == 'Boony Beta 1.1.1');
     puliti(p, 'pwa');
     s.close();
     fs.rmSync(D, { recursive: true });

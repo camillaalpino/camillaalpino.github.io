@@ -35,7 +35,7 @@ const nonRiusati = T.map((r, t) => [r, t])
 const kcal = id => 4 * I[id][1] + 4 * I[id][2] + 9 * I[id][3];
 const testo = `# Revisione nutrizionale e di sicurezza alimentare
 
-Boony Beta 1.0. Documento generato dai dati dell'app.
+Boony Beta 1.1. Documento generato dai dati dell'app.
 
 **Nessun valore di questo documento è stato validato da un professionista.** Valori, dosi, allergeni e indicazioni di conservazione vanno rivisti prima di qualsiasi uso oltre il test con persone informate.
 
@@ -54,7 +54,7 @@ Boony Beta 1.0. Documento generato dai dati dell'app.
 | Equilibrio settimanale | Boony varia le ricette ma non garantisce frequenze di consumo | Frequenze di pesce, legumi, carne, uova, frutta e verdura |
 | Diete vegane e molte esclusioni | Nessun controllo su vitamina B12, ferro, calcio, iodio, omega 3 | Se serva un avviso dedicato |
 | Persone diverse in casa | Tutti ricevono la stessa porzione | Bambini e anziani non sono gestiti |
-| Condimenti a piacere | Sale, spezie, erbe, aglio, limone e caffè non entrano nei calcoli e non si possono escludere | Se vadano resi escludibili |
+| Condimenti a piacere | Sale, spezie, erbe, aglio, limone e caffè non entrano nei calcoli. Si possono escludere scrivendone il nome: le ricette che li citano vengono tolte | Se il controllo per nome basti |
 
 I conti sono stati verificati: a ogni modifica di dose, persone o ricetta le calorie vengono ricalcolate dalle quantità mostrate. Questo dimostra che il calcolo è coerente, non che i valori di partenza siano giusti.
 
@@ -125,7 +125,17 @@ Insalate e piatti freddi, pesce e crostacei, tofu, tempeh, seitan, soia ed edama
 
 Da valutare: piatti misti con uova, latticini e carne; ripieni; tempi per gravidanza, bambini piccoli, anziani e persone con difese basse, a cui l'app consiglia di cucinare al momento.
 
+### Freschi e due giri di spesa
+
+Un fresco usato oltre questi giorni dall'acquisto viene spostato in “Compra a metà settimana”. **Giorni scelti in modo prudente da conoscenze generali, non presi da una fonte verificata: da rivedere.**
+
+| Prodotto | Giorni | Indicazione mostrata |
+|---|---|---|
+${[...new Set([...Object.keys(E.VITA), ...Object.keys(E.CONSERVA)])].map(id => `| ${n(id)} | ${E.VITA[id] || '-'} | ${E.CONSERVA[id] || '-'} |`).join('\n')}
+
 ## 5. Ricette
+
+I cinque modelli aggiunti nella Beta 1.1 (gli ultimi della tabella) servono a dare piatti proteici entro 15 minuti: vanno rivisti per primi, in particolare la cottura di carne e uova.
 
 Un esempio per ognuno dei ${T.length} modelli, con le dosi base di una porzione normale. Le varianti sono le combinazioni di ingredienti possibili nelle diete principali.
 

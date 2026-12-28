@@ -107,11 +107,12 @@ let AL = null;
 const FN = [
   ['tutte', 'Consigliate'],
   ['eco', 'Più economica'],
+  ['prot', 'Più proteica'],
   ['veloce', 'Più veloce'],
   ['casa', 'Usa la dispensa'],
   ['pref', 'Preferite']
 ];
-const delta = d => (Math.abs(d) < 0.005 ? 'Spesa invariata' : (d > 0 ? '+' : '−') + eur(Math.abs(d)) + ' sulla spesa');
+const delta = d => (Math.abs(d) < 0.005 ? 'Spesa invariata' : (d > 0 ? '+' : '−') + eur(Math.abs(d)) + ' sulla spesa totale');
 async function altre(i, f) {
   if (!AL || AL.i != i || !f) {
     const giro = (AL = { i, f: 'tutte', O: null });
@@ -127,12 +128,12 @@ async function altre(i, f) {
     L = tre(AL.O, AL.f),
     nut = !libero(plan.s);
   AL.L = L;
-  foglio(`<div><small class="soft">${nome(m.day)}, ${MEAL[m.k][0].toLowerCase()}</small><h2 id="dlgt">Cambia ricetta</h2><p class="soft">Ora hai: ${title(m)}.${m.to != null ? ` Cambia anche il pranzo di ${dn(plan.meals[m.to])}.` : m.from != null ? ` Non sarà più l’avanzo di ${dn(plan.meals[m.from])} sera.` : ''}</p></div>
+  foglio(`<div><small class="soft">${nome(m.day)}, ${MEAL[m.k][0].toLowerCase()}</small><h2 id="dlgt">Cambia ricetta</h2><p class="soft">Ora hai: ${title(m)}, ${tm(m)} min, ${int(val(m)[0] / 4)} g di proteine a porzione.${m.to != null ? ` Cambia anche il pranzo di ${dn(plan.meals[m.to])}.` : m.from != null ? ` Non sarà più l’avanzo di ${dn(plan.meals[m.from])} sera.` : ''}</p></div>
   <div class="chips filt" role="group" aria-label="Filtri">${FN.map(x => chip('filtro', x[0], x[1], AL.f == x[0])).join('')}</div>
   ${
     L.map(
       (x, n) =>
-        `<article class="alt" style="--tint:${CK[m.k]}"><div class="dish">${arte({ ...x.m, k: m.k }, 0)}</div><div><h3>${title(x.m)}${x.pref ? ` <span class="pf">${ic('cuore')}</span>` : ''}</h3><p class="meta n"><span>${x.tm} min</span>${nut ? `<span>${int(kc(x.m))} kcal</span>` : ''}</p><p class="dl n ${x.d < -0.005 ? 'giu' : ''}">${delta(x.d)}</p></div><p class="ing">${x.m.ids
+        `<article class="alt" style="--tint:${CK[m.k]}"><div class="dish">${arte({ ...x.m, k: m.k }, 0)}</div><div><h3>${title(x.m)}${x.pref ? ` <span class="pf">${ic('cuore')}</span>` : ''}</h3><p class="dati n">${x.tm} min. A porzione ${int(x.pro)} g di proteine${nut ? ` e ${int(kc(x.m))} kcal` : ''}</p><p class="dl n ${x.d < -0.005 ? 'giu' : ''}">${AL.f == 'prot' ? `+${int(x.dp)} g di proteine. ` : AL.f == 'veloce' ? `${uno(-x.dt, 'minuto', 'minuti')} in meno. ` : ''}${delta(x.d)}</p></div><p class="ing">${x.m.ids
           .filter(z => z != 'olio')
           .slice(0, 5)
           .map(short)
@@ -140,7 +141,7 @@ async function altre(i, f) {
             ', '
           )}${x.casa.length ? `<b>${ic('disp')}Hai già: ${x.casa.map(short).join(', ')}</b>` : ''}</p><button class="btn" id="sc${n}" data-a="scegli" data-v="${n}" aria-label="Scegli ${title(x.m)}">Scegli</button></article>`
     ).join('') ||
-    `<p class="note">${AL.f == 'pref' ? 'Nessuna preferita adatta a questo pasto. Tocca il cuore sulle ricette che ti piacciono.' : AL.f == 'casa' ? 'Nessuna ricetta adatta usa quello che resta in dispensa.' : 'Con i tuoi vincoli non trovo alternative.'}</p>`
+    `<p class="note">${AL.f == 'pref' ? 'Nessuna preferita adatta a questo pasto. Tocca il cuore sulle ricette che ti piacciono.' : AL.f == 'casa' ? 'Nessuna ricetta adatta usa quello che resta in dispensa.' : { eco: 'Con i vincoli attuali non esiste una ricetta che faccia spendere meno di questa.', prot: 'Con i vincoli attuali non esiste una ricetta più proteica di questa.', veloce: 'Con i vincoli attuali non esiste una ricetta più veloce di questa.' }[AL.f] || 'Con i vincoli attuali non trovo alternative.'}</p>`
   }
   ${L.length && L.length < 3 ? `<p class="soft">Con questo filtro ${L.length == 1 ? 'ne trovo solo una' : 'ne trovo solo due'}.</p>` : ''}`);
 }
@@ -234,7 +235,7 @@ function sett(u) {
       })
       .join('')
   )}
-  ${apri('x-wp', 'Preferenze usate', uno(s.people, 'persona', 'persone'), `<p class="gg">${[DIET.find(d => d[0] == s.diet)[1], `${s.time} minuti in media`, s.nut ? `${int(s.kcal)} kcal al giorno` : 'porzioni ' + (s.por || 'normali'), evitati(s).length && 'evitati: ' + evitati(s).join(', ').toLowerCase(), s.no.length && 'non graditi: ' + s.no.map(bare).join(', ')].filter(Boolean).join('<br>')}</p>`)}
+  ${apri('x-wp', 'Preferenze usate', uno(s.people, 'persona', 'persone'), `<p class="gg">${[DIET.find(d => d[0] == s.diet)[1], `tempo indicato ${s.time} minuti`, s.nut ? `${int(s.kcal)} kcal al giorno` : 'porzioni ' + (s.por || 'normali'), evitati(s).length && 'evitati: ' + evitati(s).join(', ').toLowerCase(), sgraditi(s).length && 'non graditi: ' + esc(sgraditi(s).join(', '))].filter(Boolean).join('<br>')}</p>`)}
   <button class="btn sec" data-a="wvia" data-v="${u}">Elimina dallo storico</button>`);
 }
 /* quali giorni rifare */
@@ -287,16 +288,20 @@ function apriRicetta(i) {
     C = m.cot ? null : conti().cov[i],
     tot = m.ids.map((_, k) => (m.g[k] + (to ? to.g[k] : 0)) * n);
   const ingrediente = (id, k) => {
-    const dubbio = daVerificare(id, ban);
-    return `<li><span>${cap(bare(id))}${PESO[id] ? ` <small class="soft">${PESO[id]}</small>` : ''}${C && C[id] > 0.001 ? ` <small class="ce">${C[id] > 0.999 ? 'già in casa' : 'in parte in casa'}</small>` : ''}${dubbio.length ? `<small class="eti">Leggi l’etichetta: ${nomiFamiglie(dubbio)}</small>` : ''}</span><b>${qty(id, tot[k])}</b></li>`;
+    const dubbio = daVerificare(id, ban),
+      z = sostituto(m, k);
+    return `<li><span>${cap(bare(id))}${PESO[id] ? ` <small class="soft">${PESO[id]}</small>` : ''}${C && C[id] > 0.001 ? ` <small class="ce">${C[id] > 0.999 ? 'già in casa' : 'in parte in casa'}</small>` : ''}${z ? `<small class="eti sost">${segnoSost(z)}</small>` : ''}${dubbio.length ? `<small class="eti">${segnoVer(dubbio)}</small>` : ''}</span><b>${qty(id, tot[k])}${volte > 1 ? `<small>a persona${to ? ' e pasto' : ''}: ${gr(id, m.g[k])}</small>` : ''}</b></li>`;
   };
+  const volte = n * (to ? 2 : 1),
+    perChi = n == 1 ? 'una persona' : n + ' persone',
+    euro = m.ids.reduce((a, id, k) => a + (price(id, S) / cf(id)) * m.g[k], 0);
   const dosi = to ? `dosi per 2 pasti${n > 1 ? ' e ' + n + ' persone' : ''}` : n == 1 ? '1 porzione' : n + ' porzioni';
   const valori = libero(s)
-    ? ''
-    : `<p class="soft n">Stima a porzione: ${int(kc(m))} kcal, ${MAC.map((q, j) => `${int(v[j] / q[1])} g ${q[0].toLowerCase()}`).join(', ')}.</p>${STIME}`;
+    ? `<p class="soft n">A porzione: circa ${eur(euro)} di ingredienti usati.</p>`
+    : `<p class="soft n">A porzione: ${int(kc(m))} kcal, ${MAC.map((q, j) => `${int(v[j] / q[1])} g ${q[0].toLowerCase()}`).join(', ')}, circa ${eur(euro)} di ingredienti usati.</p>${STIME}`;
   D.style.setProperty('--tint', CK[m.k]);
-  D.innerHTML = `<div class="dt">${arte(m, fr)}<div><small>${nome(m.day)}, ${MEAL[m.k][0].toLowerCase()}</small><h2 id="dlgt" tabindex="-1" autofocus>${title(m)}</h2><p class="n">${tm(m)} minuti, ${dosi}</p></div></div>${cu(m, 'd')}<button class="rnd x" data-a="close" aria-label="Chiudi">${ic('x')}</button>
-  <div class="db"><div>${to ? `<p class="how">Prepari anche il pranzo di ${dn(to)}: a fine cottura dividi in due parti uguali e metti da parte ${n > 1 ? 'la metà' : 'una porzione'}.</p>` : ''}<h2>${fr ? 'Nella tua porzione' : 'Ingredienti'}</h2><ul class="n">${m.ids.map(ingrediente).join('')}${r.q && !fr ? `<li><span>${cap(r.q)}</span><b>q.b.</b></li>` : ''}</ul>${valori}<p class="soft">Per allergie e intolleranze controlla sempre le etichette.</p></div>
+  D.innerHTML = `<div class="dt">${arte(m, fr)}<div><small>${nome(m.day)}, ${MEAL[m.k][0].toLowerCase()}</small><h2 id="dlgt" tabindex="-1" autofocus>${title(m)}</h2><p class="n">${tm(m)} minuti${fr ? ' per scaldare' : ''}, ${dosi}</p></div></div>${cu(m, 'd')}<button class="rnd x" data-a="close" aria-label="Chiudi">${ic('x')}</button>
+  <div class="db"><div>${to ? `<p class="how">Prepari anche il pranzo di ${dn(to)}: a fine cottura dividi in due parti uguali e metti da parte ${n > 1 ? 'la metà' : 'una porzione'}.</p>` : ''}<h2>Ingredienti totali per ${perChi}${to ? ' e 2 pasti' : ''}</h2><ul class="n">${m.ids.map(ingrediente).join('')}${r.q && !fr ? `<li><span>${cap(r.q)}</span><b>q.b.</b></li>` : ''}</ul>${valori}<p class="soft">Per allergie e intolleranze controlla sempre le etichette.</p></div>
   <div><h2>Preparazione</h2>${fr ? conserva(m, 1) : `<ol>${steps(m).map(riga).join('')}</ol>${to ? conserva(m) : ''}`}</div>${imprevisti(m, i)}</div>
   <div class="act piede">${acts(m, i).replace(/id="/g, 'id="d')}<button class="sw ${m.lock ? 'on' : ''}" id="dlk${i}" data-a="lock" data-v="${i}" aria-pressed="${!!m.lock}">${ic(m.lock ? 'pin' : 'pinno')}${m.lock ? 'Bloccata' : 'Blocca'}</button></div>`;
   if (!D.open) D.showModal();

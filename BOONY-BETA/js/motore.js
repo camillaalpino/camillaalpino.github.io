@@ -75,6 +75,28 @@ const FAM = {
   acero: 'miele'
 };
 const chiave = m => T[m.t].n + '|' + m.ids.map(x => FAM[x] || x).join('.');
+/* il piatto come lo legge chi lo mangia: stessa ricetta e stessi ingredienti nel nome */
+const piatto = m => (m.pk ??= m.t + '|' + [...T[m.t].n.matchAll(/\{(\d)\}/g)].map(x => m.ids[x[1]]).join('.'));
+/* varietà: lo stesso piatto al massimo a due cene e in tre pasti in tutto, avanzi compresi; due volte tra colazioni e tra spuntini.
+   Con "Meal prep intenso" i limiti non valgono. I tetti salgono solo se le ricette permesse non bastano a riempire i pasti. */
+const TETTI = { cene: 2, piatto: 3, c: 2, s: 2 };
+let TT = TETTI;
+const distinti = P => new Set(P.map(piatto)).size;
+function tetti(s, P, n) {
+  const q = (k, base) => Math.max(base, P[k].length ? Math.ceil(n[k] / distinti(P[k])) : 0);
+  return s.prep
+    ? { cene: 99, piatto: 99, c: 3, s: 3 }
+    : { cene: q('d', 2), piatto: Math.max(3, Math.ceil((n.p + n.d) / (distinti([...P.p, ...P.d]) || 1))), c: q('c', 2), s: q('s', 2) };
+}
+/* quante volte i tetti sono superati */
+function eccessi(L, M) {
+  const o = {};
+  L.forEach((x, i) => {
+    const k = piatto(M[i]);
+    for (const z of x.k == 'd' ? ['cene', 'piatto'] : x.k == 'p' ? ['piatto'] : [x.k]) o[z + k] = [z, (o[z + k]?.[1] || 0) + 1];
+  });
+  return Object.values(o).reduce((a, [z, n]) => a + Math.max(0, n - TT[z]), 0);
+}
 /* lotti: [{id,g,d: ultimo giorno utile nel periodo,w: quanto conviene finirlo}], già in ordine di utilizzo */
 let CX = { lo: [], vive: [], speso: 0, rec: {}, pref: new Set(), giu: new Set(), cot: [] };
 function contesto(s, cot) {
@@ -120,6 +142,7 @@ function pools(s) {
     P = { c: [], p: [], d: [], s: [], b: [] },
     green = /^veg/.test(s.diet),
     casa = new Set((s.lotti || []).map(x => x.id)),
+    mano = parole(s),
     vie = new Set(s.vie);
   T.forEach((r, t) => {
     if (r.v && !green && !ban.has('uova') && !ban.has('latte')) return;
@@ -135,18 +158,31 @@ function pools(s) {
       combos = combos.flatMap(c => o.filter(x => !c.includes(x)).map(x => [...c, x]));
     }
     if (r.ok) combos = combos.filter(r.ok);
+    if (mano.length) combos = combos.filter(ids => !nomina({ t, ids }, mano));
     if (vie.size) combos = combos.filter(ids => !vie.has(chiave({ t, ids })));
     for (const k of r.m) for (const ids of combos) P[k].push({ t, ids });
     /* cene da cucinare doppie: solo dove il pranzo dagli avanzi ha indicazioni affidabili */
     if (/d/.test(r.m)) for (const ids of combos) if (riusabile(t, ids)) P.b.push({ t, ids });
   });
-  for (const k in P)
-    if (k != 's' && P[k].length) {
-      const f = x => time(x.t, x.ids),
-        q = P[k].filter(x => f(x) <= s.time * (k == 'b' ? 2.2 : 1.5));
-      const fast = Math.min(...P[k].map(f));
-      P[k] = q.length || k == 'b' ? q : P[k].filter(x => f(x) <= fast + 5);
+  /* il tempo è un massimo per pasto. Solo se le ricette entro il limite sono troppo poche per una settimana varia
+     entrano le più veloci tra le altre: il punteggio le evita e la schermata le segnala */
+  const n = counts(s);
+  for (const k in P) {
+    if (!P[k].length) continue;
+    const f = x => time(x.t, x.ids),
+      dentro = P[k].filter(x => f(x) <= s.time);
+    if (k == 'b') {
+      P.b = dentro;
+      continue;
     }
+    const servono = Math.min(distinti(P[k]), Math.ceil(n[k] / 2) + (n[k] > 2 ? 1 : 0));
+    let q = dentro;
+    for (const t of [...new Set(P[k].map(f))].filter(t => t > s.time).sort((a, b) => a - b)) {
+      if (q.length && distinti(q) >= servono) break;
+      q = P[k].filter(x => f(x) <= t);
+    }
+    P[k] = q;
+  }
   return P;
 }
 /* valori di una porzione: [kcal proteine, kcal carboidrati, kcal grassi] */
@@ -249,7 +285,7 @@ function fit(c, goal, capId, cap) {
     for (let j = 0; j < 3; j++) v[j] += bd * N[bk][j];
     e = be;
   }
-  return { t: c.t, ids: c.ids, g, z: c.z };
+  return { t: c.t, ids: c.ids, g, z: c.z, pk: c.pk };
 }
 function slots(s) {
   const L = [];
@@ -269,9 +305,7 @@ const IDS = Object.keys(I),
 const FRESH = IDS.map(id => (I[id][5] < 3 && PESO[id] != 'da surgelato') || id == 'pane' || id == 'panesg');
 /* pr: prezzo di una confezione (0 se è già in casa); lk: indice della cena da cui viene l'avanzo, o -1 */
 function score(L, M, s, pr, lk) {
-  let e = 0,
-    mins = 0,
-    nt = 0;
+  let e = 0;
   const std = libero(s),
     used = {},
     comb = {},
@@ -301,9 +335,9 @@ function score(L, M, s, pr, lk) {
         }
         e += 60 * Math.max(0, Math.abs(sum(w) / G - 1) - 0.05) ** 2;
       }
-      if (L[i].k != 's') {
-        mins += av ? 5 : time(m.t, m.ids);
-        nt++;
+      if (!av) {
+        const x = time(m.t, m.ids) - s.time;
+        if (x > 0) e += 4 + 0.6 * x;
       }
       for (let k = 0; k < m.ids.length; k++) {
         if (!CX.cot[i]) {
@@ -346,11 +380,15 @@ function score(L, M, s, pr, lk) {
     const G = sum(g) || 1;
     e += 600 * ((V - G) / G) ** 2;
     for (let j = 0; j < 3; j++) e += 250 * ((v[j] - g[j]) / G) ** 2;
+    /* le proteine che mancano pesano di più di quelle in eccesso */
+    const mp = Math.max(0, g[0] - v[0]) / g[0];
+    e += (s.pri == 'prot' ? 90 : s.pri == 'costo' ? 6 : 20) * mp * mp;
   }
+  e += 60 * eccessi(L, M);
   for (const k in used) {
     const sm = !/[pd]/.test(T[k].m),
       n = used[k] - (sm ? 2 : 1);
-    if (n > 0) e += (sm ? 0.3 : 1.2) * n ** 1.6;
+    if (n > 0) e += (s.prep ? 0.3 : sm ? 0.6 : 1.2) * n ** 1.6;
   }
   for (const k in comb) {
     const n = comb[k] - (k[0] == 'x' ? 3 : 1);
@@ -369,9 +407,7 @@ function score(L, M, s, pr, lk) {
     }
   const o = cost / s.budget - 1;
   e += (3 * cost + 8 * waste) / s.budget;
-  if (o > 0) e += 5 + 120 * o + 150 * o * o;
-  const q = nt ? mins / nt / s.time - 1 : 0;
-  if (q > 0) e += 100 * q + 5;
+  if (o > 0) e += s.pri == 'costo' || std ? 5 + 400 * o + 300 * o * o : 5 + 120 * o + 150 * o * o;
   return e;
 }
 const prices = s => IDS.map(id => (s.home?.includes(id) ? 0 : price(id, s)));
@@ -541,6 +577,7 @@ function* solveG(s, keep = []) {
     n0 = counts(s),
     miss = Object.keys(MEAL).filter(k => n0[k] && !P[k].length);
   if (miss.length) return { miss, v: VER };
+  TT = tetti(s, P, n0);
   const L = slots(s),
     ban = bans(s),
     pr = prices(s),
@@ -550,7 +587,7 @@ function* solveG(s, keep = []) {
   const kept = L.map(x => {
     const h = keep.find(
       m =>
-        !took.has(m) && m.day == x.day && m.k == x.k && (m.cot || (!(s.vie || []).includes(chiave(m)) && m.ids.every(id => okIng(id, ban, nope(s)))))
+        !took.has(m) && m.day == x.day && m.k == x.k && (m.cot || (!(s.vie || []).includes(chiave(m)) && m.ids.every(id => okIng(id, ban, nope(s))) && !nomina(m, parole(s))))
     );
     if (h) took.add(h);
     return h;
@@ -577,8 +614,14 @@ function* solveG(s, keep = []) {
     if (A && Z && A.to != null && Z.from != null && A.ids.join() == Z.ids.join() && A.g.join() == Z.g.join() && (A.cot || riusabile(A.t, A.ids)))
       join(x);
   }
+  /* avanzi a giorni alterni e ognuno di un piatto diverso; con il meal prep intenso ogni sera possibile */
+  let posti = s.prep ? 6 : distinti(P.b);
   if (s.batch && P.b.length)
-    for (const x of pairs) if (!kept[x[0]] && !kept[x[1]] && !busy.has(x[2] - 1) && !busy.has(x[2]) && !busy.has(x[2] + 1)) join(x);
+    for (const x of pairs)
+      if (posti > 0 && !kept[x[0]] && !kept[x[1]] && !busy.has(x[2]) && (s.prep || (!busy.has(x[2] - 1) && !busy.has(x[2] + 1)))) {
+        join(x);
+        posti--;
+      }
   /* se la soluzione supera il budget si riprova più volte e si tiene la migliore trovata (non è un minimo dimostrato) */
   const giro = function* (primo) {
     const g = attempt(s, P, L, kept, lk, to, pr);
@@ -628,14 +671,14 @@ function alternative({ s, plan, i }) {
     lk[i] = -1;
     to[old.from] = -1;
   }
+  TT = tetti(s, P, counts(s));
+  const x0 = eccessi(L, M),
+    p0 = val(old)[0] / 4,
+    t0 = old.from != null ? 5 : time(old.t, old.ids);
   const F = P[pair >= 0 ? 'b' : old.k],
     k0 = chiave(old);
   let Q = F.filter(c => c.t != old.t);
   if (Q.length < 3) Q = F.filter(c => chiave(c) != k0);
-  if (Q.length > 900) {
-    const f = Q.filter(c => CX.pref.has(chiave(c)));
-    Q = [...f, ...Array.from({ length: 900 }, () => Q[rnd(Q.length)])];
-  }
   /* ciò che resta in casa dopo gli altri pasti */
   const altri = M.map((m, j) => (j == i || j == pair ? { t: m.t, ids: [], g: [] } : m));
   manca(L, altri, s, lk);
@@ -651,6 +694,7 @@ function alternative({ s, plan, i }) {
     if (!okDose(m)) continue;
     M[i] = m;
     if (pair >= 0) M[pair] = m;
+    if (eccessi(L, M) > x0) continue; /* non propone un piatto già mangiato troppe volte */
     const e = score(L, M, s, pr, lk),
       casa = m.ids.filter(id => li[id] > 0);
     O.push({
@@ -658,6 +702,9 @@ function alternative({ s, plan, i }) {
       e,
       d: bill(L, M, s, pr, lk) - c0,
       tm: time(m.t, m.ids),
+      dt: time(m.t, m.ids) - t0,
+      pro: val(m)[0] / 4,
+      dp: val(m)[0] / 4 - p0,
       casa,
       uso: casa.reduce((a, id) => a + Math.min(1, li[id] / (m.g[m.ids.indexOf(id)] * per)) * (CX.lo[IX[id]].some(x => x.w >= 2) ? 3 : 1), 0),
       pref: CX.pref.has(chiave(m))
@@ -668,15 +715,18 @@ function alternative({ s, plan, i }) {
 const FILTRI = {
   tutte: (a, b) => a.e - b.e,
   eco: (a, b) => a.d - b.d || a.e - b.e,
+  prot: (a, b) => b.pro - a.pro || a.e - b.e,
   veloce: (a, b) => a.tm - b.tm || a.e - b.e,
   casa: (a, b) => b.uso - a.uso || a.e - b.e,
   pref: (a, b) => a.e - b.e
 };
+/* un filtro mostra solo ricette davvero migliori di quella attuale per quel criterio */
+const MEGLIO = { eco: x => x.d < -0.005, prot: x => x.dp >= 1, veloce: x => x.dt < 0, casa: x => x.casa.length > 0, pref: x => x.pref };
 /* le prime tre, di ricette diverse tra loro */
 function tre(O, f) {
   const v = new Set(),
     o = [];
-  for (const x of O.filter(x => (f == 'pref' ? x.pref : f == 'casa' ? x.casa.length : 1)).sort(FILTRI[f])) {
+  for (const x of O.filter(MEGLIO[f] || (() => true)).sort(FILTRI[f])) {
     if (v.has(x.m.t)) continue;
     v.add(x.m.t);
     o.push(x);
