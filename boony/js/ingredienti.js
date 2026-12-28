@@ -365,17 +365,14 @@ const DUBBI = {
     cann: 'solfiti',
     bor: 'solfiti',
     soiag: 'glutine',
-    yogsl: 'lattosio',
     yogsoia: 'noci glutine',
     yogcoc: 'soia latte noci',
     ricotta: 'caglio',
     fiocchi: 'caglio',
     mozz: 'caglio',
     feta: 'caglio',
-    lattesl: 'lattosio',
     bsoia: 'glutine noci',
     briso: 'glutine noci soia',
-    parm: 'lattosio',
     granav: 'lattosio uova',
     lievito: 'glutine',
     arach: 'noci soia sesamo',
@@ -396,8 +393,49 @@ for (const id in DUBBI.ver) DUBBI.ver[id] = DUBBI.ver[id].split(' ').flatMap(x =
 for (const id in DUBBI.no) DUBBI.no[id] = DUBBI.no[id].split(' ');
 /* come si chiamano le famiglie nelle indicazioni di controllo */
 const FAMIGLIA = { ...Object.fromEntries(ALL.map(a => [a[0], a[1].toLowerCase()])), carne: 'strutto', caglio: 'caglio animale' };
-/* condimenti a piacere delle ricette: non sono ingredienti gestiti, quindi non si possono escludere */
-const CONDIMENTI =
-  'sale pepe aglio limone lime basilico prezzemolo origano rosmarino alloro salvia menta cannella curcuma cumino paprika zenzero peperoncino caffè'.split(
-    ' '
-  );
+/* perché serve guardare l'etichetta: [ingredienti, famiglia, motivo]. Vale la prima riga che corrisponde */
+const MOTIVI = [
+  ['quinoa mais tort saraceno gallette fceci lent chia', 'glutine', 'non contiene glutine di suo, ma in lavorazione può toccare altri cereali: cerca la scritta «senza glutine»'],
+  ['granav', 'lattosio', 'con la stagionatura ne resta pochissimo, ma dipende dal formaggio'],
+  ['', 'solfiti', 'alcune marche li usano come conservante'],
+  ['noci mand arach szucca tahin chia cacao fond', '', 'spesso si confeziona dove si lavorano altri semi o frutta secca'],
+  ['', '', 'la ricetta cambia da una marca all’altra']
+];
+const motivo = (id, f) => MOTIVI.find(([a, b]) => (!a || a.split(' ').includes(id)) && (!b || b == f))[2];
+/* ---------- Freschi ----------
+   VITA: giorni in cui il prodotto, comprato oggi, si usa senza problemi. Oltre, conviene comprarlo a metà settimana.
+   Sono indicazioni prudenti e generiche: vale sempre la data sulla confezione. */
+const VITA = {
+  pollo: 2, tacch: 2, manzo: 2, maiale: 2, salmone: 1, insal: 3, rucola: 3, spin: 3, avoc: 3, fung: 3, pane: 3, ban: 4, fagiol: 4, pomo: 5, zucch: 5, cetr: 5, brocc: 5
+};
+const CRUDI = new Set(['pollo', 'tacch', 'manzo', 'maiale', 'salmone']);
+const CONSERVA = {
+  pollo: 'Nella parte più fredda del frigo, al massimo 2 giorni',
+  tacch: 'Nella parte più fredda del frigo, al massimo 2 giorni',
+  manzo: 'Nella parte più fredda del frigo, al massimo 2 giorni',
+  maiale: 'Nella parte più fredda del frigo, al massimo 2 giorni',
+  salmone: 'In frigo, da cucinare entro il giorno dopo',
+  insal: 'Scegli la busta con la data più lontana. Aperta, finiscila in 1–2 giorni',
+  rucola: 'Scegli la busta con la data più lontana. Aperta, finiscila in 1–2 giorni',
+  avoc: 'Compralo ancora sodo: matura fuori dal frigo in 2–3 giorni',
+  latte: 'In frigo. Aperto, finiscilo in 3–4 giorni',
+  lattesl: 'In frigo. Aperto, finiscilo in 3–4 giorni',
+  yog: 'In frigo. Controlla che la data copra tutta la settimana',
+  yogsl: 'In frigo. Controlla che la data copra tutta la settimana'
+};
+/* altri nomi con cui si cercano gli ingredienti e le famiglie */
+const SINONIMI = {
+  pasta: 'spaghetti penne fusilli maccheroni', pastaint: 'spaghetti penne', riso: 'risotto', carn: 'risotto arborio', cous: 'cuscus cous cous', mais: 'polenta granoturco',
+  pane: 'pagnotta toast', tort: 'tacos wrap', avena: 'oats porridge', fceci: 'farinata', patdol: 'patata americana batata', pollo: 'carne bianca', tacch: 'carne bianca',
+  manzo: 'carne rossa bovino vitello hamburger carne trita', maiale: 'suino carne rossa', bres: 'salumi affettati', merl: 'baccalà nasello pesce bianco', sgom: 'pesce azzurro',
+  gamb: 'gamberetti gamberoni scampi mazzancolle', uova: 'uovo albume tuorlo', ceci: 'legumi hummus', lent: 'legumi', cann: 'legumi', bor: 'legumi', edam: 'legumi soia fagioli di soia',
+  piselli: 'legumi', fagiol: 'legumi', soiag: 'legumi soia ristrutturato', parm: 'formaggio grana', granav: 'formaggio grana', ricotta: 'formaggio latticini', mozz: 'formaggio latticini',
+  feta: 'formaggio latticini', fiocchi: 'formaggio latticini', olio: 'olio di oliva', arach: 'noccioline', chia: 'semini', tahin: 'sesamo tahini', avoc: 'guacamole', fond: 'cioccolata',
+  marm: 'confettura', pomo: 'pomodori pomodoro datterini ciliegini', pass: 'pomodoro sugo salsa', insal: 'lattuga', pepe: 'peperone', fung: 'fungo porcini', cavolo: 'verza crauti', cip: 'cipollotto scalogno',
+  bosco: 'mirtilli lamponi more fragole ribes', aran: 'agrumi arancio', ban: 'banana', kiwi: 'kiwi'
+};
+const FAMIGLIE_SIN = {
+  glutine: 'glutine celiachia frumento grano orzo farro segale', lattosio: 'lattosio latticini', latte: 'latticini formaggi caseina proteine del latte', uova: 'uova uovo',
+  noci: 'frutta secca frutta a guscio nocciole pistacchi anacardi mandorle noci', arachidi: 'arachidi', soia: 'soia', pesce: 'pesce', crostacei: 'crostacei gamberi granchio aragosta',
+  molluschi: 'molluschi cozze vongole calamari polpo seppie', sesamo: 'sesamo', sedano: 'sedano', senape: 'senape', lupini: 'lupini', solfiti: 'solfiti'
+};

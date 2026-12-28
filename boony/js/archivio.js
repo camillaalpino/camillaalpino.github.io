@@ -4,7 +4,7 @@
      boony-copia        l'ultima copia che si è aperta senza problemi (serve se i dati si rovinano)
      boony-danneggiato  dati illeggibili messi da parte, solo se è successo
    Tutto ciò che entra (memoria del telefono o file importato) passa da pulisci(): tipi, limiti e riferimenti. */
-const VERSIONE = 'Boony Beta 1.0';
+const VERSIONE = 'Boony Beta 1.1';
 const DATI = 11; /* versione del formato dei dati: aumenta solo se cambia la struttura */
 const CHIAVE = 'boony',
   COPIA = 'boony-copia',
@@ -20,8 +20,12 @@ const inizioS = () => ({
   diet: 'tutto',
   all: [],
   no: [],
-  time: 20,
+  time: 30,
   batch: true,
+  prep: false /* meal prep intenso: più avanzi e ripetizioni */,
+  pri: '' /* che cosa conta di più quando gli obiettivi non stanno insieme: 'prot' o 'costo' */,
+  lib: [] /* da evitare, scritti a mano */,
+  lno: [] /* non graditi, scritti a mano */,
   home: ['olio'],
   price: {},
   ev: [],
@@ -79,6 +83,9 @@ const ricette = a =>
     .filter(ricettaOk)
     .map(m => ({ t: m.t, ids: m.ids, g: m.g, k: MEAL[m.k] ? m.k : 'p' }));
 
+/* parole scritte a mano: solo lettere, numeri, spazi e apostrofi */
+const libera = x => testoBreve(x, 30).replace(/[^\p{L}\p{N}’' -]/gu, '').replace(/\s+/g, ' ').trim();
+const libere = a => [...new Set(lista(a).map(libera).filter(x => piano(x).length > 1))].slice(0, 30);
 function pulisciS(o) {
   const b = inizioS();
   if (!oggetto(o)) return b;
@@ -92,12 +99,16 @@ function pulisciS(o) {
       return oggetto(x) ? Object.fromEntries(['c', 'p', 'd', 's'].map(k => [k, Math.round(numero(x[k], 0, 2, 0))])) : g;
     }),
     kcal: numero(o.kcal, 1200, 4500, b.kcal),
-    mac: mac.length == 3 && mac.every((x, j) => numero(x, MAC[j][3], MAC[j][4]) != null) && sum(mac) == 100 ? [...mac] : b.mac,
+    mac: mac.length == 3 && mac.every((x, j) => numero(x, MAC[j][3], MAC[j][4]) != null) && Math.abs(sum(mac) - 100) < 0.05 ? [...mac] : b.mac,
     diet: DIET.some(d => d[0] == o.diet) ? o.diet : b.diet,
     all: ALL.map(a => a[0]).filter(x => lista(o.all).includes(x)),
     no: noti(o.no),
     time: numero(o.time, 5, 120, b.time),
     batch: si(o.batch, true),
+    prep: si(o.prep, false),
+    pri: ['prot', 'costo'].includes(o.pri) ? o.pri : '',
+    lib: libere(o.lib),
+    lno: libere(o.lno),
     home: Array.isArray(o.home) ? noti(o.home) : b.home,
     price: perIngrediente(o.price, x => numero(x, 0.01, 1000)),
     ev: noti(o.ev),
@@ -224,7 +235,7 @@ function pulisciStorico(w) {
       }))
   };
 }
-const STORICO_S = ['budget', 'people', 'diet', 'all', 'ev', 'no', 'time', 'nut', 'kcal', 'por', 'batch'];
+const STORICO_S = ['budget', 'people', 'diet', 'all', 'ev', 'no', 'time', 'nut', 'kcal', 'por', 'batch', 'lib', 'lno'];
 
 /* controlla tutto e porta i dati delle versioni precedenti nel formato attuale. Errore: 'futuro' o 'struttura' */
 function pulisci(o) {

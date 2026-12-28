@@ -150,6 +150,7 @@ async function build(o = {}) {
   if (v) ricorda(o.l || 'Menù aggiornato', prima);
   edit = false;
   back = null;
+  RM.problemi = RM.costo = null;
   pers = false;
   pag = null;
   aperti.clear();
@@ -240,9 +241,13 @@ function setMac(j, x) {
     lo = k => MAC[k][3],
     hi = k => MAC[k][4];
   x = cl(x, Math.max(lo(j), 100 - hi(a) - hi(b)), Math.min(hi(j), 100 - lo(a) - lo(b)));
-  const r = 100 - x,
-    y = cl(Math.round((r * S.mac[a]) / (S.mac[a] + S.mac[b])), Math.max(lo(a), r - hi(b)), Math.min(hi(a), r - lo(b)));
-  S.mac = [0, 0, 0].map((_, k) => (k == j ? x : k == a ? y : r - y));
+  /* un decimale basta per scrivere i grammi esatti */
+  const d = z => Math.round(z * 10) / 10;
+  x = d(x);
+  const r = d(100 - x),
+    y = d(cl((r * S.mac[a]) / (S.mac[a] + S.mac[b]), Math.max(lo(a), r - hi(b)), Math.min(hi(a), r - lo(b))));
+  S.mac = [0, 0, 0].map((_, k) => (k == j ? x : k == a ? y : d(r - y)));
+  S.pri = '';
 }
 const tog = (a, x) => (a.includes(x) ? a.filter(y => y != x) : [...a, x]),
   vuoto = () => ({ c: 0, p: 0, d: 0, s: 0 }),
@@ -271,9 +276,30 @@ const DO = {
     cercato.no = '';
   },
   nono: v => (S.no = S.no.filter(x => x != v)),
-  goal: v => (S.mac = [...PRE[v][1]]),
+  goal: v => {
+    S.mac = [...PRE[v][1]];
+    S.pri = '';
+  },
   time: v => (S.time = +v),
   batch: () => (S.batch = !S.batch),
+  prep: () => (S.prep = !S.prep),
+  fam: v => {
+    S.all = tog(S.all, v);
+    cercato.ev = '';
+  },
+  libera: k => {
+    const x = libera(cercato[k]);
+    if (/^(sale|acqua)$/.test(piano(x))) return toast('È in quasi tutte le ricette e la dose è a piacere: saltalo tu');
+    S[LIBERE[k]] = libere([...S[LIBERE[k]], x.toLowerCase()]);
+    cercato[k] = '';
+    const R = [parola(x)],
+      n = T.filter((r, t) => nomina({ t, ids: r.i.map(i => i.a[0][0]) }, R)).length;
+    toast(n ? `Escluso: scarto ${uno(n, 'tipo di ricetta', 'tipi di ricetta')} su ${T.length}` : 'Escluso. Oggi nessuna ricetta lo nomina: controllo anche quelle future');
+  },
+  libno: v => {
+    const [k, i] = v.split(',');
+    S[LIBERE[k]] = S[LIBERE[k]].filter((_, j) => j != i);
+  },
   por: v => (S.por = v),
   nut: () => (S.nut = !S.nut),
   gset: v => {
@@ -386,7 +412,7 @@ document.addEventListener('click', e => {
     if (v == 4 && !libero(S)) aperti.add('x-nut');
     if (v == 3) {
       if (evitati(S).length) aperti.add('x-ev');
-      if (S.no.length) aperti.add('x-no');
+      if (sgraditi(S).length) aperti.add('x-no');
     }
     return draw(1);
   }
@@ -533,9 +559,20 @@ const AZ = {
       ]);
     altre(+v);
   },
+  veloce: async v => {
+    await altre(+v);
+    if (AL?.O) altre(+v, 'veloce');
+  },
+  cercaRim: () => {
+    $('rim-problemi').innerHTML = rimediHtml('');
+    cercaRimedi('problemi');
+  },
+  applicaRim: v => applicaRimedio(v),
+  riduci: () => riduciCosto(),
   filtro: v => {
     altre(AL.i, v);
     $('filtro-' + v)?.focus({ preventScroll: true });
+    $('filtro-' + v)?.scrollIntoView({ block: 'nearest', inline: 'center' });
   },
   scegli: v => {
     const x = AL?.L[v],
@@ -859,13 +896,21 @@ document.addEventListener('input', e => {
   } else if (i == 'budr') {
     S.budget = +t.value;
     S.bt = true;
+    S.pri = '';
     $('bud').value = num(S.budget);
   } else if (i == 'bud') {
     const x = leggi(t.value);
     if (!(x >= 5 && x <= 2000)) return;
     S.budget = Math.round(x * 100) / 100;
     S.bt = true;
-  } else if (/^mac\d/.test(i)) setMac(+i[3], +t.value);
+    S.pri = '';
+  } else if (/^mg\d/.test(i)) {
+    const x = intero(t.value),
+      j = +i[2],
+      p = (x * MAC[j][1] * 100) / S.kcal;
+    if (!(p >= MAC[j][3] && p <= MAC[j][4])) return;
+    setMac(j, p);
+  } else if (/^mac\d/.test(i)) setMac(+i[3], Math.round(+t.value));
   else return;
   live();
   salvaDopo();
@@ -947,7 +992,7 @@ document.addEventListener('change', e => {
   if (k || t.dataset.c || t.dataset.b || t.dataset.x) {
     const f = k || t.dataset.c || t.dataset.b;
     let ok = true;
-    if (k) ok = fai(cap(bare(k)) + ' nel carrello', () => prendi(k), null);
+    if (k) ok = fai(cap(bare(k)) + ' nel carrello', () => prendi(k, +t.dataset.q || undefined), null);
     else if (t.dataset.c)
       fai(
         cap(bare(f)) + ' tolto dal carrello',
@@ -974,7 +1019,15 @@ document.addEventListener('change', e => {
       yay('Spesa fatta', 'Hai preso tutto. Ora mettila in dispensa.');
     return;
   }
-  if (t.id == 'kcal') {
+  if (/^mg\d/.test(t.id)) {
+    const j = +t.id[2],
+      x = intero(t.value);
+    if (x > 0) setMac(j, (x * MAC[j][1] * 100) / S.kcal);
+    t.value = int((S.kcal * S.mac[j]) / 100 / MAC[j][1]);
+    if (x > 0 && Math.abs(intero(t.value) - x) > 1) toast(`Con ${int(S.kcal)} kcal arrivo a ${t.value} g`);
+    live();
+    save();
+  } else if (t.id == 'kcal') {
     S.kcal = cl(intero(t.value) || S.kcal, 1200, 4500);
     t.value = S.kcal;
     live();

@@ -1321,6 +1321,109 @@ const T = [
       x[1] == 'farro' ? 'Unisci {a0} e cuoci altri 5 minuti.' : 'Unisci {a0} e {a1} e cuoci finché la pasta è pronta.',
       'Servi con {a8}.'
     ]
+  },
+  /* --- veloci e proteiche: pronte in un quarto d'ora anche senza glutine e senza lattosio --- */
+  {
+    m: 'pd',
+    k: 'secondo',
+    o: 'pan',
+    t: 15,
+    n: 'Straccetti di {0} con {1} e {2}',
+    i: [
+      ['pollo/tacch/maiale', 150, 'P'],
+      ['rucola:25/insal', 50, 'V'],
+      ['pomo/cetr/caro:120', 150, 'V'],
+      ['pane', 80, 'C'],
+      ['olio', 15, 'F']
+    ],
+    q: 'limone, sale',
+    s: x => [
+      'Taglia {a0} a striscioline sottili.',
+      'Scalda metà {d4} in una padella larga e cuoci la carne a fiamma vivace per 7–8 minuti, girandola spesso, finché è cotta al cuore.',
+      `Servi con {a1}, {a2} ${x[2] == 'pomo' ? 'a metà' : 'a fettine sottili'} e {a3}. Condisci con il resto {d4}, limone e sale.`
+    ]
+  },
+  {
+    m: 'pd',
+    k: 'insalata',
+    o: 'insalata',
+    t: 15,
+    n: '{0} e {1} in insalata con {2}',
+    i: [
+      ['pollo/tacch', 100, 'P'],
+      ['ceci/cann/lent', 160, 'P'],
+      ['pomo/finoc:125/caro:80', 100, 'V'],
+      ['insal', 50, 'V'],
+      ['olio', 15, 'F']
+    ],
+    q: 'limone, sale',
+    s: x => [
+      'Taglia {a0} a striscioline e cuoci con metà {d4} per 7–8 minuti, girando spesso, finché è cotta al cuore.',
+      'Sciacqua e scola bene {a1}, poi scalda un minuto nella stessa padella.',
+      `Unisci {a3} e {a2} ${x[2] == 'pomo' ? 'a metà' : 'a fettine sottili'} e condisci con il resto {d4}, limone e sale.`
+    ]
+  },
+  {
+    m: 'pd',
+    k: 'secondo',
+    o: 'pan',
+    t: 15,
+    n: 'Hamburger di {0} con {1} e {2}',
+    i: [
+      ['manzo', 150, 'P'],
+      ['insal/rucola:25', 50, 'V'],
+      ['pomo/cetr', 150, 'V'],
+      ['pane', 80, 'C'],
+      ['olio', 10, 'F']
+    ],
+    q: 'rosmarino, sale',
+    s: [
+      'Impasta {a0} con sale e rosmarino tritato e forma hamburger alti un dito.',
+      'Cuoci in padella con metà {d4} per 5 minuti per lato, finché l’interno non è più rosa.',
+      'Servi con {a1}, {a2} a pezzi e {a3} e condisci con il resto {d4}.'
+    ]
+  },
+  {
+    m: 'd',
+    k: 'unico',
+    o: 'pot',
+    t: 15,
+    n: 'Polenta veloce con {1} al pomodoro',
+    i: [
+      ['mais', 60, 'C'],
+      ['manzo:100/lent/bor', 160, 'P'],
+      ['pass', 150, 'V'],
+      ['olio', 10, 'F'],
+      ['parm', 10, 'P']
+    ],
+    q: 'rosmarino, sale',
+    s: x => [
+      x[1] == 'manzo'
+        ? 'Rosola {a1} con {a3} per 4 minuti, sgranando bene.'
+        : 'Sciacqua e scola {a1} e fai insaporire con {a3} e rosmarino per 2 minuti.',
+      `Versa {a2}, aggiungi ${x[1] == 'manzo' ? 'rosmarino e ' : ''}sale e cuoci ${x[1] == 'manzo' ? '9 minuti, finché la carne non è più rosa' : '8 minuti'}.`,
+      'Intanto versa {a0} a pioggia in acqua bollente salata, circa quattro volte il suo peso, e mescola per il tempo scritto sulla confezione.',
+      'Servi la polenta con il sugo e {a4}.'
+    ]
+  },
+  {
+    m: 'c',
+    k: 'col',
+    o: 'pan',
+    t: 10,
+    n: 'Uova strapazzate con {1} e {2}',
+    i: [
+      ['uova', 110, 'P'],
+      ['pane', 60, 'C'],
+      ['pomo/spin/avoc:75', 100, 'V'],
+      ['olio', 5, 'F']
+    ],
+    q: 'sale',
+    s: x => [
+      x[2] == 'spin' ? 'Fai appassire {a2} in padella con {a3} per 2 minuti.' : 'Scalda {a3} in una padella.',
+      'Versa {a0} sbattute con un pizzico di sale e mescola piano per 3–4 minuti, finché sono rapprese.',
+      x[2] == 'spin' ? 'Servi con {a1} tostato.' : 'Servi con {a1} tostato e {a2} a pezzi.'
+    ]
   }
 ];
 /* prepara le alternative: [[id, grammi base]], ruolo e se può essere sostituita */

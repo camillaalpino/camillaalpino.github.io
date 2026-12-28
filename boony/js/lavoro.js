@@ -1,6 +1,6 @@
 /* Web Worker: calcola menù e alternative senza bloccare la pagina. Riceve e restituisce solo dati. */
 let S = { fmt: {} };
-importScripts('ingredienti.js', 'ricette.js', 'motore.js');
+importScripts('ingredienti.js', 'ricette.js', 'motore.js', 'testi.js');
 onmessage = ({ data: { n, tipo, q } }) => {
   try {
     S = { fmt: q.s.fmt || {} };

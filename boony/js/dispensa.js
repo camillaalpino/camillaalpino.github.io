@@ -52,6 +52,7 @@ function conti() {
           if (!g) break;
         }
       x.miss += g;
+      if (g > 1e-6) (x.q ??= []).push([d, g]);
     });
   });
   for (const id in R) {
@@ -62,6 +63,33 @@ function conti() {
     x.res = x.casa ? 0 : x.n * cf(id) - x.miss + (lo[id] || []).reduce((a, l) => a + l.r, 0);
   }
   return { R, cov, lo };
+}
+/* ---------- Due giri di spesa ----------
+   I freschi che non durano fino al giorno in cui servono si comprano a metà settimana. Il numero di confezioni non cambia. */
+const META = 3; /* quarto giorno del periodo */
+function giri(x) {
+  const L = VITA[x.id],
+    og = Math.max(0, giorni(plan.s.start, oggi()));
+  if (!L || !x.n || og >= META) return [x.n, 0];
+  const prima = x.q.reduce((a, [d, g]) => a + (d <= og + L || d < META ? g : 0), 0),
+    n = Math.min(x.n, packs(x.id, prima));
+  return [n, x.n - n];
+}
+/* consiglio di conservazione, con i giorni che superano la durata; giro 1: comprato a metà settimana */
+function conservaFresco(x, giro) {
+  const og = Math.max(0, giorni(plan.s.start, oggi())),
+    da = giro ? META : og,
+    due = giri(x)[1] > 0,
+    G = [...new Set((x.q || []).filter(([d]) => (giro ? d >= META && d > og + VITA[x.id] : !due || d <= og + VITA[x.id] || d < META)).map(q => q[0]))],
+    tardi = VITA[x.id] ? G.filter(d => d > da + VITA[x.id]).map(d => nome(d).toLowerCase()) : [],
+    o = [CONSERVA[x.id]];
+  if (tardi.length)
+    o.push(
+      CRUDI.has(x.id)
+        ? `Congela subito la parte per ${tardi.join(' e ')}`
+        : `Deve durare fino a ${tardi.at(-1)}: ${x.id == 'pane' ? 'congela a fette quello che non usi subito' : 'sceglilo più fresco possibile'}`
+    );
+  return o.filter(Boolean).join('. ');
 }
 /* totali: menù (riposto + nel carrello + da comprare), extra, già presi, mancanti */
 function totali(c) {
@@ -74,11 +102,12 @@ function totali(c) {
   return { menu: pre + man, extra: xt, tot: pre + man + xt, presi: pre + xp, mancanti: man + xt - xp };
 }
 /* mette nel carrello ciò che manca di un ingrediente; due tocchi non raddoppiano perché il mancante diventa zero */
-function prendi(id) {
+function prendi(id, max = Infinity) {
   const x = conti().R[id];
   if (!x || !x.n || x.casa) return false;
   const c = plan.cart[id] || { n: 0, g: 0, e: 0 };
-  plan.cart[id] = { n: c.n + x.n, g: c.g + x.n * cf(id), e: c.e + x.e };
+  const n = Math.min(x.n, max);
+  plan.cart[id] = { n: c.n + n, g: c.g + n * cf(id), e: c.e + n * price(id, S) };
   return true;
 }
 /* dal carrello alla dispensa: ogni voce una volta sola */
@@ -263,7 +292,7 @@ const richiesta = i => ({
 });
 /* un pasto del menù che ora usa ingredienti esclusi, per esempio dopo un aggiornamento del database */
 function fuoriRegola(m) {
-  return !m.ok && m.ids.some(id => !okIng(id, bans(plan.s), nope(plan.s)));
+  return !m.ok && (m.ids.some(id => !okIng(id, bans(plan.s), nope(plan.s))) || nomina(m, parole(plan.s)));
 }
 /* applica la scelta. Cena con avanzo: cambia anche il pranzo collegato. Pranzo da avanzo: diventa un piatto a sé e la cena torna a una sola porzione */
 function applica(i, b) {
