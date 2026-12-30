@@ -257,7 +257,7 @@ footer h4{font-family:var(--tit);font-size:22px;margin-bottom:14px;letter-spacin
 footer p{opacity:.68;margin-bottom:8px}
 footer .legale{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.16);padding-top:26px;font-size:13px;opacity:.55;line-height:1.7}
 
-.fisso{position:fixed;left:0;right:0;bottom:0;z-index:85;display:none;grid-template-columns:auto 1fr;gap:10px;padding:10px 12px;background:rgba(6,26,51,.94);backdrop-filter:blur(12px);transform:translateY(110%);transition:transform .5s}
+.fisso{position:fixed;left:0;right:0;bottom:0;z-index:85;display:none;grid-template-columns:1fr;gap:10px;padding:10px 12px;background:rgba(6,26,51,.94);backdrop-filter:blur(12px);transform:translateY(110%);transition:transform .5s}
 .fisso.su-vista{transform:none}
 .fisso a.tel{width:54px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;color:#fff;font-size:20px}
 .fisso .btn{padding:16px;font-size:16px}
@@ -327,7 +327,7 @@ h1 i,h2 i,.ruota{font-style:normal;color:inherit!important;background:url("data:
 /* chi sono */
 .chi-sez{background:var(--menta)}
 .chi-sez .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:90px;align-items:center}
-.chi-sez .foto{height:680px;border-radius:14px;overflow:hidden;background:#fff}
+.chi-sez .foto{aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:#fff}
 .chi-sez .dida{font-size:13px;color:var(--grigio);margin-top:10px}
 .chi-sez h2{font-size:clamp(34px,4vw,60px);margin-bottom:30px}
 .chi-sez p.l{font-size:20px;line-height:1.65;margin-bottom:20px;max-width:640px}
@@ -336,7 +336,7 @@ h1 i,h2 i,.ruota{font-style:normal;color:inherit!important;background:url("data:
 @media(max-width:1050px){
   .cfr-riga{grid-template-columns:1fr 1fr}.cfr-riga>:first-child{grid-column:1/-1;padding:18px 0 0}.cfr-riga>*{padding:14px 14px 18px}.cfr-riga .no{padding-left:0}
   .cfr-riga.capo>:first-child{display:none}.cfr-riga.capo>*{font-size:17px}
-  .chi-sez .wrap{grid-template-columns:1fr;gap:40px}.chi-sez .foto{height:420px}.chi-sez p.l{font-size:18px}
+  .chi-sez .wrap{grid-template-columns:1fr;gap:40px}.chi-sez p.l{font-size:18px}
 }
 .nw{white-space:nowrap}@media(max-width:1050px){.nw{white-space:normal}}
 </style>
@@ -352,9 +352,9 @@ h1 i,h2 i,.ruota{font-style:normal;color:inherit!important;background:url("data:
 <!-- HERO -->
 <div class="hero" id="inizio">
   <div class="sfondo" id="sfondo">
-    <img class="on" src="https://images.unsplash.com/photo-1758523671826-d7f8217ffac3?auto=format&fit=crop&w=2000&q=75" onerror="this.onerror=null;this.src='https://unsplash.com/photos/QpRjfYmGtbk/download?w=2000'" alt="Coppia nella nuova casa">
-    <img src="https://images.unsplash.com/photo-1758523671285-9ff3f4e0ff38?auto=format&fit=crop&w=2000&q=75" onerror="this.onerror=null;this.src='https://unsplash.com/photos/x8l4lN6-xd0/download?w=2000'" alt="Coppia che realizza un progetto">
-    <img src="https://images.unsplash.com/photo-1758691031402-5cfbeebc6162?auto=format&fit=crop&w=2000&q=75" onerror="this.onerror=null;this.src='https://unsplash.com/photos/wiibVZwx0oQ/download?w=2000'" alt="Coppia serena a casa">
+    <img class="on" src="https://images.unsplash.com/photo-1606932250069-62f395a08602?auto=format&fit=crop&w=2000&q=75" alt="Una coppia con il cane nella nuova casa ancora vuota">
+    <img src="https://images.unsplash.com/photo-1595814432314-90095f342694?auto=format&fit=crop&w=2000&q=75" alt="Una coppia che imbianca una stanza di casa">
+    <img src="https://images.unsplash.com/photo-1780945784583-e36bd8442628?auto=format&fit=crop&w=2000&q=75" alt="Una donna sorridente sul divano di casa">
   </div>
   <div class="wrap">
     <div>
@@ -371,7 +371,7 @@ h1 i,h2 i,.ruota{font-style:normal;color:inherit!important;background:url("data:
 
     <!-- QUIZ -->
     <div class="quiz" id="quiz">
-      <div class="chi-r"><div class="av">MC</div><div><b>Mariapia Ciccimarra</b><span>Ti ricontatto personalmente entro 24 ore.</span></div></div>
+      <div class="chi-r"><div class="av" style="background:url('https://media.licdn.com/dms/image/v2/D4D03AQG0eme5B-qeag/profile-displayphoto-scale_200_200/B4DZfGfdb7HAAc-/0/1751381826208?e=1800489600&v=beta&t=LL7eoryJNq-AAN-YFI0sQIHYw9xZe35BDBwlXNZTf3c') center/cover" role="img" aria-label="Mariapia Ciccimarra"></div><div><b>Mariapia Ciccimarra</b><span>Ti ricontatto personalmente entro 24 ore.</span></div></div>
       <div class="cima"><span>Valutazione gratuita</span><b id="q-conta">1 di 4</b></div>
       <div class="barra"><i id="q-barra"></i></div>
 
@@ -447,7 +447,7 @@ h1 i,h2 i,.ruota{font-style:normal;color:inherit!important;background:url("data:
 <!-- CONFRONTO -->
 <section class="cfr"><div class="wrap">
   <span class="tag su">Il valore della consulenza</span>
-  <h2 class="su">Perché affidarti <i>a Mariapia?</i></h2>
+  <h2 class="su">Perché affidarti <i style="white-space:nowrap">a Mariapia?</i></h2>
   <p class="su" style="max-width:660px;color:var(--grigio);margin:-34px 0 50px">Confrontare più soluzioni richiede tempo, competenze e attenzione ai dettagli. Ti aiuto a farlo con maggiore consapevolezza.</p>
   <div class="cfr-t su">
     <div class="cfr-riga capo"><div></div><div class="no">In autonomia</div><div class="si">Con Mariapia</div></div>
@@ -489,7 +489,7 @@ h1 i,h2 i,.ruota{font-style:normal;color:inherit!important;background:url("data:
   </div>
 
   <div class="scheda on">
-    <div class="foto"><img src="https://images.unsplash.com/photo-1722487631997-cf1e0f92c2c4?auto=format&fit=crop&w=1600&q=75" onerror="this.onerror=null;this.src='https://unsplash.com/photos/Ebj87ehFNNU/download?w=1600'" alt="Chiavi di una casa nuova"><span class="bollo">Più istituti a confronto</span></div>
+    <div class="foto"><img src="https://images.unsplash.com/photo-1580709430621-697349bd4bb9?auto=format&fit=crop&w=1600&q=75" alt="Una coppia che si abbraccia all'ingresso della nuova casa"><span class="bollo">Più istituti a confronto</span></div>
     <div class="testo">
       <h3>La casa che desideri, con una rata adatta a te.</h3>
       <p>Che tu stia acquistando la tua prima casa, ristrutturando un immobile o cercando condizioni migliori per il tuo mutuo attuale, ti aiuto a confrontare le proposte di più istituti.</p>
@@ -499,7 +499,7 @@ h1 i,h2 i,.ruota{font-style:normal;color:inherit!important;background:url("data:
     </div>
   </div>
   <div class="scheda">
-    <div class="foto"><img src="https://images.unsplash.com/photo-1758523671285-9ff3f4e0ff38?auto=format&fit=crop&w=1600&q=75" onerror="this.onerror=null;this.src='https://unsplash.com/photos/x8l4lN6-xd0/download?w=1600'" alt="Coppia che realizza un progetto"><span class="bollo">Importi, durata e costi a confronto</span></div>
+    <div class="foto"><img src="https://images.unsplash.com/photo-1586637282507-55cee25ff6cd?auto=format&fit=crop&w=1600&q=75" alt="Una coppia che sceglie i colori per la casa"><span class="bollo">Importi, durata e costi a confronto</span></div>
     <div class="testo">
       <h3>La liquidità che ti serve per i tuoi progetti.</h3>
       <p>Un'auto nuova, una spesa imprevista o un progetto che rimandi da tempo. Ti aiuto a individuare un finanziamento compatibile con le tue entrate e i tuoi impegni mensili.</p>
@@ -509,7 +509,7 @@ h1 i,h2 i,.ruota{font-style:normal;color:inherit!important;background:url("data:
     </div>
   </div>
   <div class="scheda">
-    <div class="foto"><img src="https://images.unsplash.com/photo-1758686254545-2e8a33d39adb?auto=format&fit=crop&w=1600&q=75" onerror="this.onerror=null;this.src='https://unsplash.com/photos/3wqip2ZaPpI/download?w=1600'" alt="Coppia di pensionati al computer"><span class="bollo">Trattenuta su stipendio o pensione</span></div>
+    <div class="foto"><img src="https://images.unsplash.com/photo-1780946240815-083825bc0e63?auto=format&fit=crop&w=1600&q=75" alt="Una coppia sul divano di casa"><span class="bollo">Trattenuta su stipendio o pensione</span></div>
     <div class="testo">
       <h3>Una rata fissa, trattenuta direttamente dallo stipendio o dalla pensione.</h3>
       <p>Se sei un dipendente pubblico, privato o un pensionato, possiamo verificare insieme le possibilità di accesso alla cessione del quinto.</p>
@@ -522,8 +522,8 @@ h1 i,h2 i,.ruota{font-style:normal;color:inherit!important;background:url("data:
 <!-- CHI SONO -->
 <section class="chi-sez"><div class="wrap">
   <div class="su">
-    <div class="foto"><img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1400&q=75" onerror="this.onerror=null;this.src='https://unsplash.com/photos/JaoVGh5aJ3E/download?w=1400'" alt="Consulente a colloquio con una cliente"></div>
-    <p class="dida">Foto indicativa: qui va il ritratto di Mariapia.</p>
+    <div class="foto"><img src="https://media.licdn.com/dms/image/v2/D4D03AQG0eme5B-qeag/profile-displayphoto-crop_800_800/B4DZfGfdb7HAAM-/0/1751381826117?e=1800489600&v=beta&t=ODBxCZBCycdIuveMi-G8twRKpyDJMyKxFCcE7wk-6FM" alt="Mariapia Ciccimarra nel suo ufficio"></div>
+    
   </div>
   <div class="su r1">
     <span class="tag">Chi ti segue</span>
@@ -577,7 +577,7 @@ h1 i,h2 i,.ruota{font-style:normal;color:inherit!important;background:url("data:
 
 <!-- CTA FINALE -->
 <section class="finale scuro">
-  <img class="bg" src="https://images.unsplash.com/photo-1758691031402-5cfbeebc6162?auto=format&fit=crop&w=2000&q=70" onerror="this.onerror=null;this.src='https://unsplash.com/photos/wiibVZwx0oQ/download?w=2000'" alt="">
+  <img class="bg" src="https://images.unsplash.com/photo-1558783527-1311a4b1de6f?auto=format&fit=crop&w=2000&q=75" alt="">
   <div class="wrap">
     <div class="su">
       <span class="tag">Contatto</span>
@@ -605,7 +605,7 @@ h1 i,h2 i,.ruota{font-style:normal;color:inherit!important;background:url("data:
 </div></footer>
 
 <a href="#quiz" class="galleggia vai-quiz" id="galleggia">Valutazione gratuita <span>→</span></a>
-<div class="fisso" id="fisso"><a class="tel" href="tel:" aria-label="Chiama">✆</a><a href="#quiz" class="btn vai-quiz">Valutazione gratuita</a></div>
+<div class="fisso" id="fisso"><a href="#quiz" class="btn vai-quiz">Valutazione gratuita</a></div>
 
 <script>
 // Numero WhatsApp di Mariapia in formato internazionale, senza + né spazi (es. 393331234567)
