@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: BoonyDigital, gioco della bozza
- * Description: Quattro risposte e il visitatore vede comparire il suo sito. Si inserisce con [boony_gioco] in un modulo Codice di Divi; la scelta arriva già scritta nel modulo della pagina Contatti.
- * Version: 1.0.0
+ * Plugin Name: BoonyDigital, prova dal vivo
+ * Description: Il visitatore completa una frase e vede il sito della sua attività a tutto schermo. Si inserisce con [boony_gioco] in un modulo Codice di Divi; la scelta arriva già scritta nel modulo della pagina Contatti.
+ * Version: 2.0.0
  * Requires PHP: 7.4
  */
 defined( 'ABSPATH' ) || exit;
@@ -17,25 +17,19 @@ add_shortcode( 'boony_gioco', function () {
 	wp_enqueue_script( 'boony-gioco', $js, array(), $w, true );
 	ob_start();
 	?>
-<div class="bz" id="bozza">
-<p class="bz-et">Provalo adesso</p>
-<div class="bz-due">
+<div class="bz" id="bozza" data-foto="<?php echo esc_url( plugins_url( 'foto/', __FILE__ ) ); ?>">
+<div class="bz-scena" aria-hidden="true">
+<div class="bz-fondo"></div>
+<div class="bz-su"><span></span><nav><span>Chi siamo</span><span>Servizi e prezzi</span><span>Contatti</span></nav></div>
+<div class="bz-due"></div>
+<div class="bz-giu"><div class="bz-nome"></div><div class="bz-riga"><span></span><span></span></div></div>
+</div>
+<div class="bz-parla">
 <div>
-<h2>Quattro risposte.<br><em>Il tuo sito compare.</em></h2>
-<p class="bz-intro">Rispondi e guarda il telefono: ogni risposta cambia il sito, con il nome della tua attività.</p>
-<div class="bz-barra" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<div class="bz-passi">
-<div class="bz-p" role="group" aria-labelledby="bz-d1"><p class="bz-dom" id="bz-d1" tabindex="-1">Cosa fai?</p><div class="bz-scelte" data-k="tipo"></div></div>
-<form class="bz-p" hidden><label class="bz-dom" for="bz-nome">Come si chiama la tua attività?</label><input type="text" id="bz-nome" maxlength="26" autocomplete="organization" placeholder="Scrivi il nome"><button class="bz-ok" type="submit">Avanti</button></form>
-<div class="bz-p" role="group" aria-labelledby="bz-d3" hidden><p class="bz-dom" id="bz-d3" tabindex="-1">Di che colore è la tua insegna?</p><div class="bz-scelte bz-colori" data-k="colore"></div></div>
-<div class="bz-p" role="group" aria-labelledby="bz-d4" hidden><p class="bz-dom" id="bz-d4" tabindex="-1">Che carattere ha?</p><div class="bz-scelte bz-stili" data-k="stile"></div></div>
-<div class="bz-p bz-fine" hidden><p class="bz-dom" id="bz-d5" tabindex="-1"></p><p>Questo è solo un assaggio. La bozza vera la preparo io, gratis, con i tuoi prezzi e i tuoi orari.</p><div class="bz-riga"><a class="bz-ok" id="bz-manda" href="<?php echo esc_url( home_url( '/contatti/' ) ); ?>">Voglio la bozza vera</a><button class="bz-testo" type="button" id="bz-caso">Mescola colore e carattere</button></div></div>
-<div class="bz-riga"><button class="bz-testo" type="button" id="bz-indietro" hidden>Torna indietro</button></div>
+<h2>Prova con la tua attività</h2>
+<p class="bz-frase">Ho <span class="bz-c bz-tipo"><b aria-hidden="true">un salone</b><select id="bz-tipo" aria-label="Che attività hai"></select></span>, si chiama <span class="bz-c"><b aria-hidden="true"></b><input id="bz-nome" type="text" maxlength="24" placeholder="il tuo nome" aria-label="Nome dell’attività" autocomplete="organization" spellcheck="false"></span> ed è a <span class="bz-c"><b aria-hidden="true"></b><input id="bz-citta" type="text" maxlength="24" placeholder="paese" aria-label="Paese o città" autocomplete="address-level2" spellcheck="false"></span></p>
 </div>
-</div>
-<div class="bz-tel"><svg class="bz-ast" viewBox="-50 -50 100 100" aria-hidden="true"><g fill="currentColor"><path id="bz-r" d="M-7-48H7V48H-7z"/><use href="#bz-r" transform="rotate(45)"/><use href="#bz-r" transform="rotate(90)"/><use href="#bz-r" transform="rotate(135)"/></g></svg>
-<div class="bz-corpo" aria-hidden="true"><div class="bz-url"></div><div class="bz-s"><div class="bz-su"><b></b><strong></strong><div class="bz-dis"></div></div><div class="bz-lis"></div><div class="bz-az"></div></div></div>
-<p class="bz-nota">Esempio: prezzi, orari e indirizzo sono inventati</p></div>
+<a class="bz-ok" href="<?php echo esc_url( home_url( '/contatti/' ) ); ?>">Voglio la bozza gratuita</a>
 </div>
 </div>
 	<?php

@@ -1,46 +1,60 @@
 (function(){
 var R=document.getElementById('bozza');if(!R||R.dataset.ok)return;R.dataset.ok=1;
-var q=function(s){return R.querySelector(s)},qq=function(s){return Array.prototype.slice.call(R.querySelectorAll(s))};
-var fermo=matchMedia('(prefers-reduced-motion:reduce)').matches;
-var F='fill="currentColor"',L='fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"';
+var q=function(s){return R.querySelector(s)},base=R.dataset.foto;
+var calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* tipo: articolo, esempio, paese, frase, invito, carattere (famiglia, stile, maiuscole, spaziatura, altezza massima) */
 var T={
-ristorante:{n:'Ristorante',t:'Il tavolo è già pronto.',l:'Tagliatelle al ragù|12 €|Menù del giorno|14 €',o:'Aperto fino alle 23',a:'Prenota un tavolo',d:'<circle cx="50" cy="50" r="33" '+L+'/><circle cx="50" cy="50" r="17" '+F+' opacity=".45"/><path d="M6 20v18q0 7 5 7t5-7V20M11 45v38M91 83V20q-9 8-7 34h7" '+L+' stroke-width="5"/>'},
-bar:{n:'Bar o pasticceria',t:'Il cornetto è ancora caldo.',l:'Cappuccino e cornetto|2,80 €|Torta su ordinazione|28 €',o:'Aperto dalle 6.30',a:'Ordina una torta',d:'<path d="M18 42h52v20q0 20-20 20H38q-20 0-20-20z" '+F+'/><path d="M70 48h8q10 0 10 10t-10 10h-9M32 30q-6-7 0-13t0-12M50 30q-6-7 0-13t0-12" '+L+'/>'},
-salone:{n:'Salone',t:'Esci e ti guardano tutti.',l:'Taglio e piega|35 €|Colore|45 €',o:'Primo posto: giovedì 15.30',a:'Prenota un orario',d:'<circle cx="26" cy="74" r="14" '+L+'/><circle cx="74" cy="74" r="14" '+L+'/><path d="M34 62 70 10M66 62 30 10" '+L+'/>'},
-estetica:{n:'Centro estetico',t:'Un’ora solo per te.',l:'Pulizia viso|50 €|Manicure|22 €',o:'Aperto fino alle 19.30',a:'Prenota un orario',d:'<path d="M50 84Q18 62 50 14q32 48 0 70z" '+F+'/><path d="M50 84Q8 86 8 42q26 2 36 26M50 84q42 2 42-42-26 2-36 26" '+L+'/>'},
-negozio:{n:'Negozio',t:'Entra, ti aiuto a scegliere.',l:'Nuovi arrivi|da 19 €|Buoni regalo|da 25 €',o:'Aperto fino alle 19.30',a:'Chiedi se c’è',d:'<path d="M18 34h64l6 54H12z" '+F+'/><path d="M34 44V28q0-16 16-16t16 16v16" '+L+'/>'},
-palestra:{n:'Palestra',t:'Comincia da una prova.',l:'Lezione di prova|gratis|Mensile|45 €',o:'Aperto dalle 7 alle 22',a:'Prenota la prova',d:'<path d="M22 24h12v52H22zM66 24h12v52H66z" '+F+'/><path d="M12 38v24M88 38v24M34 50h32" '+L+'/>'},
-officina:{n:'Officina',t:'La lasci al mattino, la riprendi la sera.',l:'Tagliando|da 120 €|Cambio gomme|40 €',o:'Aperto fino alle 18.30',a:'Chiama l’officina',d:'<path d="M84 26 70 40 60 30 74 16A22 22 0 0 0 46 44L14 76q-4 5 1 10t10 0l32-31a22 22 0 0 0 27-29z" '+F+'/>'},
-artigiano:{n:'Artigiano',t:'Fatto a mano, su misura.',l:'Sopralluogo|gratis|Preventivo|in 2 giorni',o:'Rispondo entro sera',a:'Chiedi un preventivo',d:'<path d="M20 16h46q14 0 18 18H66v-4H20z" '+F+'/><path d="M43 34v54" '+L+' stroke-width="12"/>'},
-studio:{n:'Studio',t:'Spiegato bene, senza paroloni.',l:'Primo incontro|gratis|Consulenza|60 €',o:'Ricevo anche online',a:'Fissa un incontro',d:'<path d="M12 16h76v48H46L28 82V64H12z" '+F+'/><path d="M30 34h40M30 47h24" fill="none" stroke="var(--m)" stroke-width="6" stroke-linecap="round"/>'}};
-var C={rosso:'#b3261e',arancione:'#ff8a3d',giallo:'#ffc933',verde:'#1f6b43',blu:'#1f4fc4',viola:'#6b3a8f',nero:'#17181c'},CH={arancione:1,giallo:1};
-var S={el:'Elegante',de:'Deciso',ac:'Accogliente'};
-var d={tipo:'ristorante',nome:'',colore:'rosso',stile:'de'},passo=0,P=qq('.bz-p');
-function metti(e,t){e.textContent=t}
-function disegna(salta){
-var t=T[d.tipo],s=q('.bz-s'),n=d.nome||'La tua attività',v=t.l.split('|');
-s.className='bz-s '+d.stile;s.style.setProperty('--m',C[d.colore]);s.style.setProperty('--su',CH[d.colore]?'#17181c':'#fff');s.style.setProperty('--t',CH[d.colore]?'#17181c':C[d.colore]);
-metti(q('.bz-su b'),n);metti(q('.bz-su strong'),t.t);metti(q('.bz-az'),t.a);
-metti(q('.bz-url'),(n.normalize('NFD').replace(/[^a-zA-Z0-9]/g,'').toLowerCase()||'latuaattivita')+'.it');
-q('.bz-dis').innerHTML='<svg viewBox="0 0 100 100">'+t.d+'</svg>';
-var l=q('.bz-lis');l.textContent='';
-for(var i=0;i<6;i+=2){var r=document.createElement('div'),a=document.createElement('span'),b=document.createElement('span');metti(a,i<4?v.at(i):t.o);metti(b,i<4?v.at(i+1):'●');if(i==4)r.className='bz-ora';r.appendChild(a);r.appendChild(b);l.appendChild(r)}
-qq('.bz-scelte button').forEach(function(b){var k=b.parentNode.dataset.k;b.setAttribute('aria-pressed',b.dataset.v==d[k]&&(passo>{tipo:0,colore:2,stile:3}[k]))});
-var testo='SITO. Ho provato la bozza sul sito: '+t.n.toLowerCase()+', colore '+d.colore+', carattere '+S[d.stile].toLowerCase()+'.';
-q('#bz-manda').href=q('#bz-manda').getAttribute('href').split('#').shift()+'#bozza='+encodeURIComponent(JSON.stringify({a:d.nome,m:testo}));
-if(salta&&!fermo){var c=q('.bz-corpo');c.classList.add('bz-salta');setTimeout(function(){c.classList.remove('bz-salta')},180)}
-}
-function festa(){if(fermo)return;var z=q('.bz-tel');for(var i=0;i<22;i++){var e=q('.bz-ast').cloneNode(true);e.setAttribute('class','bz-pezzo');z.appendChild(e);var a=Math.random()*6.28,r=170+Math.random()*210;e.animate([{transform:'translate(-50%,-50%) scale(.2)'},{transform:'translate('+Math.cos(a)*r+'px,'+Math.sin(a)*r+'px) rotate(300deg) scale(1.3)',opacity:1,offset:.6},{transform:'translate('+Math.cos(a)*r*1.1+'px,'+(Math.sin(a)*r+150)+'px) rotate(560deg) scale(.5)',opacity:0}],{duration:1500+Math.random()*700,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=function(){this.remove()}.bind(e)}}
-function vai(n,muovi){n=Math.max(0,Math.min(4,n));passo=n;P.forEach(function(p,i){p.hidden=i!=n});qq('.bz-barra i').forEach(function(b,i){b.classList.toggle('si',i<n)});q('#bz-indietro').hidden=!n;
-if(n==4){metti(q('#bz-d5'),(d.nome?'Ecco '+d.nome+', online.':'Ecco il tuo sito.'));if(muovi)festa()}
-disegna();if(muovi){var f=n==1?q('#bz-nome'):P.at(n).querySelector('.bz-dom');f.focus({preventScroll:true})}}
-function crea(k,o,et,col){var z=q('[data-k='+k+']');Object.keys(o).forEach(function(v){var b=document.createElement('button');b.type='button';b.dataset.v=v;if(col){b.style.setProperty('--c',o[v]);b.setAttribute('aria-label',v)}else metti(b,et?o[v].n:o[v]);
-b.addEventListener('click',function(){d[k]=v;b.setAttribute('aria-pressed','true');disegna(true);b.setAttribute('aria-pressed','true');var qui=passo;setTimeout(function(){if(passo==qui)vai(qui+1,true)},fermo?0:620)});z.appendChild(b)})}
-crea('tipo',T,1);crea('colore',C,0,1);crea('stile',S);
-q('#bz-nome').addEventListener('input',function(){d.nome=this.value.trim();disegna()});
-P.at(1).addEventListener('submit',function(e){e.preventDefault();vai(2,true)});
-q('#bz-indietro').addEventListener('click',function(){vai(passo-1,true)});
-q('#bz-caso').addEventListener('click',function(){var s=function(o,x){var k=Object.keys(o).filter(function(y){return y!=x});return k.at(Math.floor(Math.random()*k.length))};d.colore=s(C,d.colore);d.stile=s(S,d.stile);disegna(true)});
-var c=q('.bz-corpo');if(!fermo&&matchMedia('(hover:hover)').matches)R.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left-r.width/2)/innerWidth*22).toFixed(1)+'deg');c.style.setProperty('--rx',(-(e.clientY-r.top-r.height/2)/innerHeight*12).toFixed(1)+'deg')});
-vai(0);
+salone:{n:'un salone',e:'Luce',c:'Lodi',t:'Taglio, colore e piega su appuntamento',a:'Prenota un orario',f:'BZ Italiana',l:'0'},
+ristorante:{n:'un ristorante',e:'Da Rina',c:'Crema',t:'Cucina di casa, a pranzo e a cena',a:'Prenota un tavolo',f:'BZ Cormorant',l:'-.04em'},
+bar:{n:'un bar',e:'Centrale',c:'Pavia',t:'Colazioni dalle 6.30, torte su ordinazione',a:'Ordina una torta',f:'BZ DM Serif',s:'italic',l:'-.025em'},
+estetica:{n:'un centro estetico',e:'Alba',c:'Monza',t:'Viso, corpo e mani, un’ora solo per te',a:'Prenota un trattamento',f:'BZ Cormorant',s:'italic',l:'-.035em'},
+boutique:{n:'una boutique',e:'Nora',c:'Como',t:'Capi scelti uno per uno',a:'Scopri i nuovi arrivi',f:'BZ Bodoni',l:'-.045em'},
+palestra:{n:'una palestra',e:'Spinta',c:'Lecco',t:'Sala pesi e corsi, dalle 7 alle 22',a:'Prova una lezione',f:'BZ Anton',u:1,l:'-.01em'},
+studio:{n:'uno studio',e:'Ferri',c:'Varese',t:'Consulenze chiare, senza paroloni',a:'Fissa un incontro',f:'BZ Garamond',l:'-.04em'},
+bb:{n:'un B&B',e:'Il Glicine',c:'Bellagio',t:'Poche camere, colazione vista valle',a:'Guarda le camere',f:'BZ Gilda',l:'-.035em'}};
+var S=q('#bz-tipo'),N=q('#bz-nome'),C=q('#bz-citta'),big=q('.bz-nome'),tipo='salone',prima='',pronte={};
+Object.keys(T).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=T[k].n;S.appendChild(o)});
+function carica(k,n){var u=base+k+'-'+n+'.webp';if(!pronte[u]){var i=new Image();i.src=u;pronte[u]=i.decode().then(function(){return u},function(){return u})}return pronte[u]}
+function foto(z,k,n,ritardo){return carica(k,n).then(function(u){
+if(k!==tipo)return;var w=document.createElement('div'),i=document.createElement('img');w.className='bz-foto';i.src=u;i.alt='';w.appendChild(i);z.appendChild(w);
+var via=function(){while(z.firstElementChild!==w)z.firstElementChild.remove()};
+if(calmo||z.children.length<2){via();return}
+i.animate([{transform:'scale(1.22)'},{transform:'scale(1)'}],{duration:2200,delay:ritardo,easing:'cubic-bezier(.16,.8,.2,1)',fill:'backwards'});
+w.animate([{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:1150,delay:ritardo,easing:'cubic-bezier(.7,0,.15,1)',fill:'backwards'}).onfinish=via})}
+function misura(){
+big.style.transition='none';var g=big.style.fontSize;big.style.fontSize='100px';var w=big.offsetWidth,h=big.offsetHeight,W=q('.bz-giu').clientWidth,H=q('.bz-scena').clientHeight;
+var largo=innerWidth>980,limite=largo&&H>420?W-q('.bz-due').offsetWidth-40:W,mis=Math.min(limite/w,H*(largo?.44:.46)/h)*100;
+big.style.fontSize=g||mis+'px';big.offsetWidth;big.style.transition='';big.style.fontSize=mis.toFixed(1)+'px'}
+function nome(tutto){
+var n=N.value.trim()||T[tipo].e,riga=n.split(' ');
+/* i nomi lunghi vanno su due righe equilibrate */
+if(n.length>11&&riga.length>1){var m=1,b=99;for(var i=1;i<riga.length;i++){var d=Math.abs(riga.slice(0,i).join(' ').length-riga.slice(i).join(' ').length);if(d<b){b=d;m=i}}riga=Array.of(riga.slice(0,m).join(' '),riga.slice(m).join(' '))}else riga=Array.of(n);
+var chiave=riga.join('\n');if(chiave===prima&&!tutto)return;
+var uguali=0;if(!tutto)while(uguali<chiave.length&&chiave.charAt(uguali)===prima.charAt(uguali))uguali++;
+big.textContent='';var k=0;riga.forEach(function(r){var s=document.createElement('span');Array.from(r).forEach(function(x){var i=document.createElement('i');i.textContent=x;if(k<uguali)i.style.animation='none';else i.style.animationDelay=(tutto?250+(k*45):0)+'ms';s.appendChild(i);k++});k++;big.appendChild(s)});
+prima=chiave;var t=T[tipo];big.style.fontFamily='"'+t.f+'",Georgia,serif';big.style.fontStyle=t.s||'normal';big.style.textTransform=t.u?'uppercase':'none';big.style.letterSpacing=t.l;
+q('.bz-su span').textContent=n;misura();
+var att=chiave;if(document.fonts)document.fonts.load((t.s||'normal')+' 100px "'+t.f+'"').then(function(){if(prima===att)misura()})}
+function testi(){
+var t=T[tipo],c=C.value.trim();S.value=tipo;q('.bz-tipo b').textContent=t.n;
+N.previousElementSibling.textContent=N.value||N.placeholder;C.previousElementSibling.textContent=C.value||C.placeholder;
+q('.bz-riga span').textContent=t.t+(c?', '+c:'');q('.bz-riga span+span').textContent=t.a;
+var a=q('.bz-ok');a.href=a.getAttribute('href').split('#').shift()+'#bozza='+encodeURIComponent(JSON.stringify({a:demo?'':N.value.trim(),m:'SITO. Ho '+t.n+(c&&!demo?' a '+c:'')+'. Ho provato la foto e il nome sul sito, vorrei vedere la bozza vera.'}))}
+function cambia(k){tipo=k;foto(q('.bz-fondo'),k,1,0);foto(q('.bz-due'),k,2,220);nome(true);testi()}
+/* finché nessuno tocca, la frase si compila da sola con qualche esempio; poi si ferma */
+var demo=!calmo,vista=false,giro=0,timer=0;
+function scrivi(k){var t=T[k];N.value='';C.value=t.c;cambia(k);var i=0;(function l(){if(!demo)return;N.value=t.e.slice(0,++i);testi();if(i<t.e.length)timer=setTimeout(l,85)})()}
+function avanti(){if(!demo)return;var ks=Object.keys(T);if(vista&&!document.hidden){if(++giro>5)return;scrivi(ks[giro%ks.length])}timer=setTimeout(avanti,4300)}
+function basta(){if(!demo)return;demo=false;clearTimeout(timer);N.value='';C.value='';nome(false);testi()}
+R.addEventListener('pointerdown',function(e){if(e.target.closest('.bz-c'))basta()});
+R.addEventListener('focusin',function(e){if(e.target.closest('.bz-c'))basta()});
+S.addEventListener('change',function(){var v=S.value;basta();cambia(v)});
+N.addEventListener('input',function(){nome(false);testi()});C.addEventListener('input',testi);
+Array.of(N,C).forEach(function(i){i.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();i===N?C.focus():C.blur()}})});
+function largo(){R.style.setProperty('--vw',document.documentElement.clientWidth+'px');misura()}
+largo();addEventListener('resize',largo);
+if(demo)C.value=T[tipo].c;nome(true);testi();
+new IntersectionObserver(function(v,o){if(v.some(function(e){return e.isIntersecting})){o.disconnect();foto(q('.bz-fondo'),tipo,1,0);foto(q('.bz-due'),tipo,2,0)}},{rootMargin:'600px'}).observe(R);
+new IntersectionObserver(function(v){v.forEach(function(e){vista=e.isIntersecting});if(vista){if(!giro&&demo&&!timer)timer=setTimeout(avanti,3200);if(!R.dataset.pre){R.dataset.pre=1;Object.keys(T).reduce(function(p,k){return p.then(function(){return carica(k,1)}).then(function(){return carica(k,2)})},Promise.resolve())}}},{threshold:.35}).observe(R);
+if(!calmo&&matchMedia('(hover:hover)').matches){var z=q('.bz-due');R.addEventListener('pointermove',function(e){z.style.setProperty('--dx',((.5-e.clientX/innerWidth)*26).toFixed(1)+'px');z.style.setProperty('--dy',((.5-e.clientY/innerHeight)*26).toFixed(1)+'px')})}
 })();
