@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mariapia Ciccimarra | Mutui, prestiti e cessione del quinto</title>
+<meta name="description" content="Scopri in 24 ore se puoi ottenere mutuo, prestito o cessione del quinto. Valutazione gratuita e senza impegno.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --notte:#061a33; --notte2:#0b2a52; --smeraldo:#1273e6; --vivo:#3aa8ff; --lime:#45e0c9;
+  --menta:#e9f3fe; --bianco:#fff; --testo:#071a30; --grigio:#55657a; --linea:rgba(7,26,48,.12);
+  --tit:"Bricolage Grotesque",system-ui,sans-serif; --txt:"DM Sans",system-ui,sans-serif;
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--txt);color:var(--testo);background:var(--bianco);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1440px;margin:0 auto;padding:0 48px}
+h1,h2,h3{font-family:var(--tit);font-weight:700;line-height:1.02;letter-spacing:-.035em}
+h2{font-size:clamp(36px,5vw,76px)}
+h2 i,h1 i{font-style:normal;color:var(--smeraldo)}
+.scuro h2 i,.hero h1 i{color:var(--lime)}
+.tag{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--smeraldo);margin-bottom:24px}
+.tag::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--vivo);box-shadow:0 0 0 0 rgba(58,168,255,.6);animation:pulsa 2.2s infinite}
+.scuro .tag{color:var(--lime)}
+@keyframes pulsa{70%{box-shadow:0 0 0 12px rgba(58,168,255,0)}100%{box-shadow:0 0 0 0 rgba(58,168,255,0)}}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--lime);color:var(--notte);font-weight:700;font-size:17px;padding:19px 32px;border-radius:999px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:luce 4.5s infinite}
+@keyframes luce{0%,60%{left:-80%}100%{left:140%}}
+.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 16px 40px rgba(69,224,201,.35)}
+.btn .fr{display:inline-block;transition:transform .35s}
+.btn:hover .fr{transform:translateX(6px)}
+.btn.verde{background:var(--smeraldo);color:#fff}
+.btn.verde:hover{box-shadow:0 16px 40px rgba(18,115,230,.35)}
+.scuro{background:var(--notte);color:#fff}
+section{padding:130px 0}
+.su{opacity:0;transform:translateY(46px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.su.ok{opacity:1;transform:none}
+.su.r1{transition-delay:.12s}.su.r2{transition-delay:.24s}.su.r3{transition-delay:.36s}
+
+/* avanzamento + barra */
+#avanza{position:fixed;top:0;left:0;height:3px;width:0;background:var(--lime);z-index:90}
+.top{position:fixed;inset:0 0 auto 0;z-index:80;padding:22px 0;color:#fff;transition:.45s}
+.top.giu{background:rgba(6,26,51,.9);backdrop-filter:blur(14px);padding:12px 0}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.marchio{font-family:var(--tit);font-weight:700;font-size:22px;letter-spacing:-.03em;display:flex;align-items:center;gap:12px}
+.marchio b{width:38px;height:38px;border-radius:12px;background:var(--lime);color:var(--notte);display:grid;place-items:center;font-size:17px}
+.top .dx{display:flex;align-items:center;gap:26px;font-weight:600;font-size:15px}
+.top .btn{padding:12px 22px;font-size:15px}
+
+/* hero */
+.hero{position:relative;min-height:100vh;color:#fff;background:var(--notte);display:flex;align-items:center;padding:130px 0 110px;overflow:hidden}
+.sfondo{position:absolute;inset:0}
+.sfondo img{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease;transform:scale(1.04)}
+.sfondo img.on{opacity:1;animation:zoom 8s ease-out forwards}
+@keyframes zoom{to{transform:scale(1.14)}}
+.sfondo::after{content:"";position:absolute;inset:0;background:linear-gradient(95deg,rgba(6,26,51,.94) 0%,rgba(6,26,51,.78) 42%,rgba(6,26,51,.35) 100%)}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr 500px;gap:80px;align-items:center;width:100%}
+.hero h1{font-size:clamp(44px,4.7vw,70px);margin-bottom:28px}
+.ruota{display:inline-block;position:relative;color:var(--lime);min-width:4.6em}
+.ruota span{display:inline-block;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .55s}
+.ruota span.via{transform:translateY(-40%);opacity:0}
+.ruota span.entra{transform:translateY(40%);opacity:0;transition:none}
+.hero p.sub{font-size:clamp(18px,1.45vw,22px);max-width:600px;opacity:.9;margin-bottom:30px}
+.spunte{list-style:none;display:grid;gap:13px;margin-bottom:34px;font-weight:500}
+.spunte li{display:flex;gap:13px;align-items:center}
+.spunte li::before{content:"";flex:0 0 24px;height:24px;border-radius:50%;background:var(--vivo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23061a33' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/15px no-repeat}
+.fiducia{font-size:14px;opacity:.7;border-top:1px solid rgba(255,255,255,.2);padding-top:20px;max-width:560px}
+.punti{position:absolute;left:48px;bottom:38px;z-index:3;display:flex;gap:10px}
+.punti button{width:46px;height:4px;border-radius:4px;background:rgba(255,255,255,.3);overflow:hidden;position:relative}
+.punti button.on::after{content:"";position:absolute;inset:0;background:var(--lime);transform-origin:left;animation:carica 6s linear}
+@keyframes carica{from{transform:scaleX(0)}}
+
+/* quiz */
+.quiz{background:#fff;color:var(--testo);border-radius:28px;padding:34px 34px 30px;box-shadow:0 40px 100px rgba(0,0,0,.45);position:relative}
+.quiz .cima{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--grigio);margin-bottom:12px}
+.quiz .cima b{color:var(--smeraldo)}
+.barra{height:6px;border-radius:6px;background:var(--menta);overflow:hidden;margin-bottom:26px}
+.barra i{display:block;height:100%;width:25%;background:linear-gradient(90deg,var(--smeraldo),var(--vivo));border-radius:6px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.passo-q{display:none;animation:dentro .5s cubic-bezier(.2,.8,.2,1)}
+.passo-q.on{display:block}
+@keyframes dentro{from{opacity:0;transform:translateX(30px)}}
+.quiz h3{font-size:30px;margin-bottom:8px}
+.quiz .aiuto{color:var(--grigio);font-size:15px;margin-bottom:20px}
+.opz{display:grid;gap:10px}
+.opz button{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:17px 20px;border-radius:16px;border:1.5px solid var(--linea);font-weight:600;font-size:17px;transition:.25s}
+.opz button small{display:block;font-weight:400;font-size:14px;color:var(--grigio)}
+.opz button::after{content:"→";font-size:20px;color:var(--smeraldo);opacity:0;transform:translateX(-8px);transition:.25s}
+.opz button:hover{border-color:var(--smeraldo);background:var(--menta);transform:translateX(4px)}
+.opz button:hover::after{opacity:1;transform:none}
+.cifra{font-family:var(--tit);font-weight:800;font-size:58px;letter-spacing:-.04em;color:var(--smeraldo);line-height:1;margin:6px 0 18px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--smeraldo) var(--p,30%),#d6e4f5 var(--p,30%));outline:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:7px solid var(--smeraldo);box-shadow:0 6px 16px rgba(18,115,230,.35);cursor:grab;transition:transform .2s}
+input[type=range]::-webkit-slider-thumb:active{transform:scale(1.2)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:7px solid var(--smeraldo);cursor:grab}
+.estremi{display:flex;justify-content:space-between;font-size:13px;color:var(--grigio);margin:10px 0 24px}
+.quiz .btn{width:100%}
+.campo{margin-bottom:14px}
+.campo input,.campo select{width:100%;padding:17px 20px;border-radius:16px;border:1.5px solid var(--linea);font-family:var(--txt);font-size:17px;outline:0;transition:.25s;background:#fff;color:var(--testo)}
+.campo input:focus,.campo select:focus{border-color:var(--smeraldo);box-shadow:0 0 0 4px rgba(58,168,255,.18)}
+.indietro{display:block;margin:16px auto 0;font-size:14px;color:var(--grigio);font-weight:600}
+.indietro:hover{color:var(--smeraldo)}
+.micro{font-size:13px;color:var(--grigio);text-align:center;margin-top:14px}
+.err{display:none;color:#c2410c;font-size:14px;margin-bottom:10px;font-weight:600}
+
+/* nastro */
+.nastro{background:var(--smeraldo);color:#fff;overflow:hidden;white-space:nowrap;padding:18px 0;font-family:var(--tit);font-weight:700;font-size:20px;letter-spacing:-.02em}
+.nastro div{display:inline-block;animation:scorri 40s linear infinite}
+.nastro:hover div{animation-play-state:paused}
+.nastro span{margin:0 22px}.nastro span::after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--lime);margin-left:44px;vertical-align:middle}
+@keyframes scorri{to{transform:translateX(-50%)}}
+
+/* garanzie */
+.gar{background:#fff;border-bottom:1.5px solid var(--linea)}
+.gar .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.gar div{padding:30px 28px;border-left:1.5px solid var(--linea)}
+.gar div:first-child{border-left:0;padding-left:0}
+.gar b{display:block;font-family:var(--tit);font-size:22px;letter-spacing:-.025em}
+.gar span{font-size:15px;color:var(--grigio)}
+.prova{position:fixed;left:24px;bottom:24px;z-index:86;background:#fff;color:var(--testo);border-radius:999px;padding:8px 8px 8px 16px;font-size:13px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.22);display:flex;align-items:center;gap:6px}
+.prova button{padding:7px 13px;border-radius:999px;background:var(--menta);font-size:13px;font-weight:700;transition:.25s}
+.prova button.on,.prova button:hover{background:var(--smeraldo);color:#fff}
+.fatto{text-align:center;padding:10px 0}
+.fatto .ok-c{width:74px;height:74px;border-radius:50%;background:var(--smeraldo);color:#fff;display:grid;place-items:center;font-size:34px;margin:0 auto 20px;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(0)}}
+.fatto ol{text-align:left;margin:20px 0 22px 20px;color:var(--grigio);font-size:16px}
+.fatto ol li{margin-bottom:8px}
+/* problema */
+.problema .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:100px;align-items:start}
+.problema .fermo{position:sticky;top:120px}
+.problema .fermo p{color:var(--grigio);margin:28px 0 34px;max-width:520px}
+.dubbio{border-top:1.5px solid var(--linea);transition:.4s}
+.dubbio:last-child{border-bottom:1.5px solid var(--linea)}
+.dubbio>button{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:30px 0;font-family:var(--tit);font-weight:600;font-size:clamp(22px,2.3vw,36px);letter-spacing:-.03em;line-height:1.15;color:rgba(7,26,48,.42);transition:color .4s}
+.dubbio>button:hover,.dubbio.on>button{color:var(--testo)}
+.dubbio>button em{flex:0 0 46px;height:46px;border-radius:50%;border:1.5px solid var(--linea);display:grid;place-items:center;font-style:normal;font-size:24px;font-family:var(--txt);font-weight:400;transition:.4s}
+.dubbio.on>button em{background:var(--smeraldo);border-color:var(--smeraldo);color:#fff;transform:rotate(45deg)}
+.risposta{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}
+.dubbio.on .risposta{grid-template-rows:1fr}
+.risposta>div{overflow:hidden}
+.risposta p{padding:0 70px 30px 0;color:var(--grigio)}
+.risposta p b{color:var(--smeraldo)}
+
+/* simulatore */
+.simula{position:relative;overflow:hidden}
+.simula::before{content:"";position:absolute;width:900px;height:900px;border-radius:50%;right:-300px;top:-300px;background:radial-gradient(circle,rgba(58,168,255,.28),transparent 65%);animation:fluttua 14s ease-in-out infinite alternate}
+@keyframes fluttua{to{transform:translate(-160px,140px) scale(1.15)}}
+.simula .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.simula p.intro{opacity:.8;margin:26px 0 44px;max-width:540px}
+.regola{margin-bottom:34px}
+.regola .riga{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;font-weight:600}
+.regola .riga b{font-family:var(--tit);font-size:30px;color:var(--lime);letter-spacing:-.03em}
+.simula input[type=range]{background:linear-gradient(90deg,var(--vivo) var(--p,30%),rgba(255,255,255,.18) var(--p,30%))}
+.simula input[type=range]::-webkit-slider-thumb{border-color:var(--vivo);background:var(--notte)}
+.esito{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:32px;padding:46px}
+.esito .et{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.esito .grande{font-family:var(--tit);font-weight:800;font-size:clamp(64px,7.4vw,118px);letter-spacing:-.05em;line-height:1;color:var(--lime);margin:8px 0 4px}
+.esito .grande small{font-size:.32em;letter-spacing:-.02em;opacity:.8;margin-left:8px}
+.misura{height:12px;border-radius:12px;background:rgba(255,255,255,.14);margin:26px 0 12px;overflow:hidden}
+.misura i{display:block;height:100%;border-radius:12px;background:linear-gradient(90deg,var(--vivo),var(--lime));width:0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.esito .sotto{display:flex;justify-content:space-between;gap:20px;padding:22px 0;border-top:1px solid rgba(255,255,255,.14);margin-top:22px}
+.esito .sotto b{font-family:var(--tit);font-size:28px;color:#fff}
+.esito .btn{width:100%;margin-top:8px}
+.esito .nota{font-size:13px;opacity:.6;margin-top:16px;line-height:1.5}
+
+/* passi */
+.come{background:var(--menta)}
+.come .testa{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-bottom:80px}
+.come .testa p{max-width:440px;color:var(--grigio)}
+.linea-t{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:60px}
+.linea-t::before{content:"";position:absolute;top:35px;left:0;right:0;height:2px;background:rgba(7,26,48,.14)}
+.linea-t::after{content:"";position:absolute;top:35px;left:0;height:2px;width:var(--t,0%);background:var(--smeraldo);transition:width .3s linear}
+.tappa{position:relative;z-index:1}
+.tappa .num{width:72px;height:72px;border-radius:50%;background:#fff;border:2px solid rgba(7,26,48,.14);display:grid;place-items:center;font-family:var(--tit);font-weight:800;font-size:28px;margin-bottom:34px;transition:.5s}
+.tappa.ok .num{background:var(--smeraldo);border-color:var(--smeraldo);color:#fff;transform:scale(1.1);box-shadow:0 14px 34px rgba(18,115,230,.35)}
+.tappa h3{font-size:clamp(26px,2.4vw,36px);margin-bottom:14px}
+.tappa p{color:var(--grigio)}
+.tappa .tempo{display:inline-block;margin-top:18px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--smeraldo);background:#fff;padding:7px 14px;border-radius:999px}
+
+/* servizi a schede */
+.servizi .testa{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-bottom:50px}
+.linguette{display:inline-flex;background:var(--menta);border-radius:999px;padding:6px;position:relative}
+.linguette button{position:relative;z-index:1;padding:15px 28px;border-radius:999px;font-weight:700;font-size:16px;transition:color .35s}
+.linguette button.on{color:#fff}
+.linguette .cursore{position:absolute;top:6px;bottom:6px;left:6px;border-radius:999px;background:var(--notte);transition:all .5s cubic-bezier(.2,.8,.2,1)}
+.scheda{display:none;grid-template-columns:1.1fr .9fr;gap:80px;align-items:center}
+.scheda.on{display:grid}
+.scheda .foto{height:640px;border-radius:32px;overflow:hidden;background:var(--menta);position:relative}
+.scheda.on .foto{animation:apri 1s cubic-bezier(.2,.8,.2,1)}
+@keyframes apri{from{clip-path:inset(0 100% 0 0 round 32px)}to{clip-path:inset(0 round 32px)}}
+.scheda .foto img{transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.scheda .foto:hover img{transform:scale(1.07)}
+.scheda .bollo{position:absolute;left:24px;bottom:24px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-radius:18px;padding:14px 20px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:10px}
+.scheda .bollo::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--vivo)}
+.scheda.on .testo>*{animation:sali .7s cubic-bezier(.2,.8,.2,1) backwards}
+.scheda.on .testo>*:nth-child(2){animation-delay:.08s}.scheda.on .testo>*:nth-child(3){animation-delay:.16s}.scheda.on .testo>*:nth-child(4){animation-delay:.24s}.scheda.on .testo>*:nth-child(5){animation-delay:.32s}
+@keyframes sali{from{opacity:0;transform:translateY(26px)}}
+.scheda h3{font-size:clamp(32px,3.6vw,56px);margin-bottom:22px}
+.scheda p{color:var(--grigio);margin-bottom:22px}
+.voci{list-style:none;margin-bottom:34px}
+.voci li{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1.5px solid var(--linea);font-weight:600;transition:.3s}
+.voci li::after{content:"↗";color:var(--smeraldo);opacity:0;transition:.3s}
+.voci li:hover{padding-left:12px;color:var(--smeraldo)}.voci li:hover::after{opacity:1}
+
+/* perché */
+.perche{position:relative;overflow:hidden}
+.perche .bg{position:absolute;inset:0;opacity:.2}
+.perche .wrap{position:relative}
+.perche h2{max-width:1000px;margin-bottom:70px}
+.contatori{display:grid;grid-template-columns:repeat(3,1fr);gap:50px;border-top:1px solid rgba(255,255,255,.18);padding-top:54px;margin-bottom:80px}
+.contatori b{font-family:var(--tit);font-weight:800;font-size:clamp(64px,8vw,132px);line-height:.9;letter-spacing:-.05em;color:var(--lime);display:block}
+.contatori>div>span{display:block;margin-top:14px;opacity:.82;max-width:300px}
+.motivi{display:grid;grid-template-columns:1fr 1fr;column-gap:90px}
+.motivo{padding:34px 0;border-top:1px solid rgba(255,255,255,.18);display:grid;grid-template-columns:54px 1fr;gap:20px;transition:.4s}
+.motivo:hover{padding-left:14px}
+.motivo .n{font-family:var(--tit);font-weight:700;color:var(--lime);font-size:18px;padding-top:6px}
+.motivo h3{font-size:26px;margin-bottom:8px;letter-spacing:-.025em}
+.motivo p{opacity:.78;font-size:17px}
+
+/* recensioni */
+.rec-sez{background:var(--menta);overflow:hidden}
+.rec-sez .testa{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:60px}
+.frecce{display:flex;gap:12px}
+.frecce button{width:60px;height:60px;border-radius:50%;border:1.5px solid var(--testo);font-size:22px;transition:.3s}
+.frecce button:hover{background:var(--testo);color:#fff;transform:scale(1.08)}
+.pista{position:relative;display:flex;gap:30px;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.rec{flex:0 0 min(760px,84vw);background:#fff;border-radius:32px;padding:50px;opacity:.45;transform:scale(.96);transition:.8s}
+.rec.on{opacity:1;transform:none}
+.rec .da{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--notte);color:var(--lime);padding:7px 13px;border-radius:999px;margin-bottom:22px}
+.rec p{font-family:var(--tit);font-weight:500;font-size:clamp(22px,2.1vw,32px);line-height:1.25;letter-spacing:-.025em;margin-bottom:28px}
+.rec .chi{display:flex;align-items:center;gap:14px;font-size:15px;color:var(--grigio)}
+.rec .chi i{width:48px;height:48px;border-radius:50%;background:var(--menta);display:block}
+.rec .chi b{display:block;color:var(--testo);font-size:17px}
+
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:100px}
+.faq .fermo{position:sticky;top:120px;align-self:start}
+.faq .fermo p{color:var(--grigio);margin:24px 0 30px;max-width:420px}
+
+/* cta finale */
+.finale{position:relative;overflow:hidden;padding:150px 0}
+.finale .bg{position:absolute;inset:0;opacity:.25}
+.finale .wrap{position:relative;display:grid;grid-template-columns:1.1fr 480px;gap:80px;align-items:center}
+.finale h2{margin-bottom:26px}
+.finale p.grande{font-size:21px;opacity:.88;max-width:600px;margin-bottom:30px}
+
+footer{background:#041224;color:#fff;padding:70px 0 120px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:60px}
+footer h4{font-family:var(--tit);font-size:22px;margin-bottom:14px;letter-spacing:-.02em}
+footer p{opacity:.68;margin-bottom:8px}
+footer .legale{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.16);padding-top:26px;font-size:13px;opacity:.55;line-height:1.7}
+
+.fisso{position:fixed;left:0;right:0;bottom:0;z-index:85;display:none;grid-template-columns:auto 1fr;gap:10px;padding:10px 12px;background:rgba(6,26,51,.94);backdrop-filter:blur(12px);transform:translateY(110%);transition:transform .5s}
+.fisso.su-vista{transform:none}
+.fisso a.tel{width:54px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;color:#fff;font-size:20px}
+.fisso .btn{padding:16px;font-size:16px}
+.galleggia{position:fixed;right:28px;bottom:28px;z-index:85;display:flex;align-items:center;gap:12px;background:var(--lime);color:var(--notte);font-weight:700;padding:16px 24px;border-radius:999px;box-shadow:0 18px 44px rgba(0,0,0,.3);transform:translateY(140%);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.galleggia.su-vista{transform:none}
+.galleggia:hover{transform:translateY(-4px)}
+
+@media(max-width:1050px){
+  body{font-size:17px}.wrap{padding:0 20px}section{padding:84px 0}
+  .top .dx a.num{display:none}.top .btn{display:none}
+  .hero{padding:100px 0 70px;min-height:0}
+  .hero .wrap,.problema .wrap,.simula .wrap,.scheda,.scheda.on,.faq .wrap,.finale .wrap{grid-template-columns:1fr;gap:44px}
+  .hero h1{font-size:clamp(28px,8vw,60px)}
+  .hero .spunte,.hero .fiducia{display:none}
+  .hero p.sub{margin-bottom:0}
+  .punti{left:20px;bottom:26px}
+  .quiz{padding:26px 22px}.quiz h3{font-size:26px}.cifra{font-size:46px}
+  .problema .fermo,.faq .fermo{position:static}
+  .risposta p{padding-right:0}
+  .esito{padding:28px 24px}
+  .linea-t{grid-template-columns:1fr;gap:44px}.linea-t::before,.linea-t::after{display:none}
+  .linguette{display:flex;width:100%}.linguette button{flex:1;padding:14px 6px;font-size:14px}
+  .scheda .foto{height:380px}
+  .contatori{grid-template-columns:1fr;gap:34px}.motivi{grid-template-columns:1fr}
+  .rec{padding:30px 26px}
+  .finale{padding:90px 0}
+  footer .wrap{grid-template-columns:1fr;gap:30px}
+  .galleggia{display:none}.fisso{display:grid}
+  .gar .wrap{grid-template-columns:1fr 1fr;padding:0}
+  .gar div,.gar div:first-child{padding:20px;border-left:0;border-top:1.5px solid var(--linea)}
+  .gar div:nth-child(even){border-left:1.5px solid var(--linea)}
+  .gar b{font-size:18px}.gar span{font-size:14px}
+  .prova{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.su{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="avanza"></div>
+
+<header class="top" id="top"><div class="wrap">
+  <a href="#" class="marchio"><b>MC</b>Mariapia Ciccimarra</a>
+  <div class="dx"><a href="#quiz" class="btn vai-quiz">Valutazione gratuita</a></div>
+</div></header>
+
+<!-- HERO -->
+<div class="hero" id="inizio">
+  <div class="sfondo" id="sfondo">
+    <img class="on" src="https://images.unsplash.com/photo-1758523671826-d7f8217ffac3?auto=format&fit=crop&w=2000&q=75" onerror="this.onerror=null;this.src='https://unsplash.com/photos/QpRjfYmGtbk/download?w=2000'" alt="Coppia nella nuova casa">
+    <img src="https://images.unsplash.com/photo-1758523671285-9ff3f4e0ff38?auto=format&fit=crop&w=2000&q=75" onerror="this.onerror=null;this.src='https://unsplash.com/photos/x8l4lN6-xd0/download?w=2000'" alt="Coppia che realizza un progetto">
+    <img src="https://images.unsplash.com/photo-1758691031402-5cfbeebc6162?auto=format&fit=crop&w=2000&q=75" onerror="this.onerror=null;this.src='https://unsplash.com/photos/wiibVZwx0oQ/download?w=2000'" alt="Coppia serena a casa">
+  </div>
+  <div class="wrap">
+    <div>
+      <span class="tag" style="color:var(--lime)" id="h-tag">Valutazione gratuita in 24 ore</span>
+      <h1 id="h-tit">In 24 ore sai se puoi<br>avere il tuo <span class="ruota"><span id="parola">mutuo.</span></span></h1>
+      <p class="sub" id="h-sub">Confronto più banche per te e ti dico subito quanto puoi chiedere e con quale rata. Senza settimane perse allo sportello.</p>
+      <ul class="spunte">
+        <li>Più banche a confronto, una sola persona che ti segue</li>
+        <li>Gratis e senza impegno: decidi tu se proseguire</li>
+        <li>Nessuna richiesta alle banche senza il tuo consenso</li>
+      </ul>
+      <p class="fiducia">Mariapia Ciccimarra · Mediazione creditizia · Iscrizione OAM n. [da inserire]</p>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="quiz" id="quiz">
+      <div class="cima"><span>Valutazione gratuita</span><b id="q-conta">1 di 4</b></div>
+      <div class="barra"><i id="q-barra"></i></div>
+
+      <div class="passo-q on" data-p="1">
+        <h3>Di cosa hai bisogno?</h3><p class="aiuto">Rispondi a 3 domande: bastano 30 secondi.</p>
+        <div class="opz" data-campo="servizio">
+          <button data-v="Mutuo casa"><span>Mutuo casa<small>Acquisto, surroga, ristrutturazione</small></span></button>
+          <button data-v="Prestito personale"><span>Prestito personale<small>Liquidità, auto, progetti</small></span></button>
+          <button data-v="Cessione del quinto"><span>Cessione del quinto<small>Dipendenti e pensionati</small></span></button>
+          <button data-v="Da valutare insieme"><span>Non lo so, consigliami tu</span></button>
+        </div>
+      </div>
+
+      <div class="passo-q" data-p="2">
+        <h3>Che importo ti serve?</h3><p class="aiuto">Anche indicativo: lo affiniamo insieme.</p>
+        <div class="cifra" id="q-cifra">150.000 €</div>
+        <input type="range" id="q-range" min="50000" max="500000" step="5000" value="150000">
+        <div class="estremi"><span id="q-min">50.000 €</span><span id="q-max">500.000 €</span></div>
+        <button class="btn verde" id="q-avanti">Continua <span class="fr">→</span></button>
+        <button class="indietro">← Indietro</button>
+      </div>
+
+      <div class="passo-q" data-p="3">
+        <h3>Qual è la tua situazione?</h3><p class="aiuto">Mi serve per capire quali soluzioni sono adatte a te.</p>
+        <div class="opz" data-campo="lavoro">
+          <button data-v="Dipendente privato"><span>Dipendente privato</span></button>
+          <button data-v="Dipendente pubblico"><span>Dipendente pubblico</span></button>
+          <button data-v="Pensionato"><span>Pensionato</span></button>
+          <button data-v="Autonomo o partita IVA"><span>Autonomo o partita IVA</span></button>
+        </div>
+        <button class="indietro">← Indietro</button>
+      </div>
+
+      <div class="passo-q" data-p="4">
+        <h3>Dove ti rispondo?</h3><p class="aiuto">Ti ricontatto io, personalmente, entro 24 ore.</p>
+        <div class="campo"><input id="q-nome" placeholder="Nome e cognome" autocomplete="name"></div>
+        <div class="campo"><input id="q-tel" type="tel" placeholder="Numero di telefono" autocomplete="tel"></div>
+        <p class="err" id="q-err">Inserisci nome e un numero di telefono valido.</p>
+        <button class="btn verde" id="q-invia">Ricevi la valutazione su WhatsApp <span class="fr">→</span></button>
+        <p class="micro">Gratis · Senza impegno · Dati riservati</p>
+        <button class="indietro">← Indietro</button>
+      </div>
+
+      <div class="passo-q fatto" data-p="5">
+        <div class="ok-c">✓</div>
+        <h3>Richiesta pronta</h3>
+        <p class="aiuto">Si è aperto WhatsApp con il messaggio già scritto: premi invio per mandarmelo.</p>
+        <ol><li>Ricevo la tua richiesta</li><li>Ti ricontatto io entro 24 ore</li><li>Ti dico se è fattibile e per quale cifra</li></ol>
+        <button class="btn verde" id="q-riapri">Riapri WhatsApp <span class="fr">→</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="punti" id="punti"><button class="on" aria-label="Foto 1"></button><button aria-label="Foto 2"></button><button aria-label="Foto 3"></button></div>
+</div>
+
+<div class="nastro"><div>
+  <span>Gratis e senza impegno</span><span>Risposta in 24 ore</span><span>Più banche a confronto</span><span>Una sola persona che ti segue</span><span>Nessuna richiesta senza il tuo consenso</span><span>Iscritta all'albo OAM</span>
+  <span>Gratis e senza impegno</span><span>Risposta in 24 ore</span><span>Più banche a confronto</span><span>Una sola persona che ti segue</span><span>Nessuna richiesta senza il tuo consenso</span><span>Iscritta all'albo OAM</span>
+</div></div>
+
+<!-- COME FUNZIONA -->
+<section class="come"><div class="wrap">
+  <div class="testa su"><div><span class="tag">Come funziona</span><h2>Cosa succede <i>dopo che rispondi.</i></h2></div><p>Tre passaggi, zero sportelli. Dal primo messaggio all'erogazione parli sempre con la stessa persona.</p></div>
+  <div class="linea-t" id="tappe">
+    <div class="tappa su"><div class="num">1</div><h3>Rispondi a 3 domande</h3><p>Cosa ti serve, che importo, che lavoro fai. Lo fai dal telefono, senza preparare nessun documento e senza impegnarti a nulla.</p><span class="tempo">30 secondi</span></div>
+    <div class="tappa su r1"><div class="num">2</div><h3>Ti ricontatto con la risposta</h3><p>Analizzo la tua situazione, confronto più istituti e ti dico se si può fare, per quale cifra e con quale rata indicativa. Se è un no, ti spiego come arrivarci.</p><span class="tempo">Entro 24 ore</span></div>
+    <div class="tappa su r2"><div class="num">3</div><h3>Ti seguo fino alla firma</h3><p>Preparo con te i documenti, presento la pratica e parlo io con la banca. Arrivi alla firma sapendo esattamente cosa firmi.</p><span class="tempo">Fino all'erogazione</span></div>
+  </div>
+</div></section>
+
+<!-- SIMULATORE -->
+<section class="simula scuro"><div class="wrap">
+  <div class="su">
+    <span class="tag">Prova subito</span>
+    <h2>Quanta rata può <i>reggere il tuo mese?</i></h2>
+    <p class="intro">Muovi i cursori e scopri in tempo reale un ordine di grandezza. Poi lo trasformiamo insieme in una cifra precisa, banca per banca.</p>
+    <div class="regola"><div class="riga"><span>Reddito netto mensile del nucleo</span><b id="s-red-v">1.800 €</b></div><input type="range" id="s-red" min="800" max="6000" step="50" value="1800"></div>
+    <div class="regola"><div class="riga"><span>Rate che stai già pagando</span><b id="s-rat-v">0 €</b></div><input type="range" id="s-rat" min="0" max="1500" step="25" value="0"></div>
+  </div>
+  <div class="esito su r1">
+    <div class="et">Rata mensile sostenibile, stima</div>
+    <div class="grande"><span id="s-esito">594</span><small>€ / mese</small></div>
+    <div class="misura"><i id="s-misura"></i></div>
+    <div class="et" id="s-frase">Impegno pari a circa un terzo del reddito</div>
+    <div class="sotto"><span>Quota massima con cessione del quinto</span><b><span id="s-quinto">360</span> €</b></div>
+    <a href="#quiz" class="btn vai-quiz">Scopri la cifra reale in 24 ore <span class="fr">→</span></a>
+    <p class="nota">Stima puramente indicativa, basata sul criterio per cui l'impegno mensile complessivo si mantiene di norma entro circa un terzo del reddito netto. Non costituisce offerta né proposta di finanziamento.</p>
+  </div>
+</div></section>
+
+<!-- SERVIZI -->
+<section class="servizi" id="servizi"><div class="wrap">
+  <div class="testa su">
+    <div><span class="tag">Le soluzioni</span><h2>Scegli la tua <i>strada.</i></h2></div>
+    <div class="linguette" id="linguette"><span class="cursore"></span><button class="on" data-s="0">Mutui</button><button data-s="1">Prestiti</button><button data-s="2">Cessione del quinto</button></div>
+  </div>
+
+  <div class="scheda on">
+    <div class="foto"><img src="https://images.unsplash.com/photo-1722487631997-cf1e0f92c2c4?auto=format&fit=crop&w=1600&q=75" onerror="this.onerror=null;this.src='https://unsplash.com/photos/Ebj87ehFNNU/download?w=1600'" alt="Chiavi di una casa nuova"><span class="bollo">Più banche a confronto</span></div>
+    <div class="testo">
+      <h3>La casa che vuoi, con una rata che ti lascia vivere</h3>
+      <p>Tasso fisso o variabile, durata, percentuale finanziabile: scelte che ti accompagnano per vent'anni. Le prendiamo insieme, numeri alla mano, invece di accettare la prima proposta che capita.</p>
+      <p>Hai già un mutuo? Verifico se con una surroga puoi alleggerire la rata, senza costi di trasferimento.</p>
+      <ul class="voci"><li>Acquisto prima e seconda casa</li><li>Surroga e sostituzione</li><li>Ristrutturazione e liquidità</li><li>Consolidamento debiti</li></ul>
+      <a href="#quiz" class="btn verde vai-quiz" data-servizio="Mutuo casa">Valuta il tuo mutuo <span class="fr">→</span></a>
+    </div>
+  </div>
+  <div class="scheda">
+    <div class="foto"><img src="https://images.unsplash.com/photo-1758523671285-9ff3f4e0ff38?auto=format&fit=crop&w=1600&q=75" onerror="this.onerror=null;this.src='https://unsplash.com/photos/x8l4lN6-xd0/download?w=1600'" alt="Coppia che realizza un progetto"><span class="bollo">Costi chiari, voce per voce</span></div>
+    <div class="testo">
+      <h3>La cifra che ti serve, senza clausole da decifrare</h3>
+      <p>Un'auto, i lavori in casa, una spesa imprevista, un progetto rimandato da troppo tempo. Ti propongo un prestito costruito sul tuo reddito reale, con una rata pensata per non metterti in difficoltà.</p>
+      <p>Prima di firmare vedi tutto scritto in chiaro: importo, rata, durata, costo complessivo. Niente prodotti aggiunti che non hai chiesto.</p>
+      <ul class="voci"><li>Prestiti personali</li><li>Liquidità per spese e progetti</li><li>Più rate unite in una sola</li></ul>
+      <a href="#quiz" class="btn verde vai-quiz" data-servizio="Prestito personale">Valuta il tuo prestito <span class="fr">→</span></a>
+    </div>
+  </div>
+  <div class="scheda">
+    <div class="foto"><img src="https://images.unsplash.com/photo-1758686254545-2e8a33d39adb?auto=format&fit=crop&w=1600&q=75" onerror="this.onerror=null;this.src='https://unsplash.com/photos/3wqip2ZaPpI/download?w=1600'" alt="Coppia di pensionati al computer"><span class="bollo">Rata fissa in busta paga</span></div>
+    <div class="testo">
+      <h3>Il prestito più semplice per dipendenti e pensionati</h3>
+      <p>La rata è trattenuta direttamente da stipendio o pensione: nessuna scadenza da ricordare, nessun rischio di ritardi. Resta fissa dall'inizio alla fine e non supera mai un quinto del netto.</p>
+      <p>È spesso accessibile anche a chi ha altri finanziamenti in corso o ha avuto difficoltà in passato.</p>
+      <ul class="voci"><li>Dipendenti pubblici e statali</li><li>Dipendenti di aziende private</li><li>Pensionati</li><li>Rinnovo di una cessione in corso</li></ul>
+      <a href="#quiz" class="btn verde vai-quiz" data-servizio="Cessione del quinto">Verifica i requisiti <span class="fr">→</span></a>
+    </div>
+  </div>
+</div></section>
+
+<!-- PERCHÉ -->
+<section class="perche scuro">
+  <img class="bg" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=2000&q=70" onerror="this.onerror=null;this.src='https://unsplash.com/photos/JaoVGh5aJ3E/download?w=2000'" alt="">
+  <div class="wrap">
+    <span class="tag su">Perché affidarti a me</span>
+    <h2 class="su">La banca lavora per la banca. <i>Io lavoro per te.</i></h2>
+    <div class="contatori">
+      <div class="su"><b><span data-conta="24">0</span>h</b><span>per sapere se la tua richiesta è fattibile</span></div>
+      <div class="su r1"><b><span data-conta="0">0</span>€</b><span>per la prima valutazione, senza alcun impegno</span></div>
+      <div class="su r2"><b><span data-conta="1">0</span></b><span>sola persona di riferimento, dal primo contatto alla firma</span></div>
+    </div>
+    <div class="motivi">
+      <div class="motivo su"><span class="n">01</span><div><h3>Una persona, non uno sportello</h3><p>Hai il mio numero diretto. Mi scrivi su WhatsApp e ti rispondo io, non un call center.</p></div></div>
+      <div class="motivo su r1"><span class="n">02</span><div><h3>Più banche a confronto</h3><p>Ti mostro le differenze tra le proposte: rata, durata, costo complessivo. Scegli tu.</p></div></div>
+      <div class="motivo su"><span class="n">03</span><div><h3>La verità, anche quando è un no</h3><p>Meglio un no onesto oggi che una pratica respinta domani. E costruiamo insieme il percorso per arrivarci.</p></div></div>
+      <div class="motivo su r1"><span class="n">04</span><div><h3>Pratica giusta alla prima</h3><p>Molti rifiuti nascono da documenti incompleti. Controllo tutto prima dell'invio alla banca.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RECENSIONI -->
+<section class="rec-sez"><div class="wrap">
+  <div class="testa su"><div><span class="tag">Chi ci è già passato</span><h2>Le parole di chi <i>ha già firmato.</i></h2></div><div class="frecce"><button id="r-prima" aria-label="Precedente">←</button><button id="r-dopo" aria-label="Successiva">→</button></div></div>
+  <div class="pista" id="pista">
+    <div class="rec on"><span class="da">Da inserire: recensione vera</span><p>Qui la recensione di chi ha ottenuto il mutuo per la prima casa: cosa temeva, com'è andata, in quanto tempo.</p><div class="chi"><i></i><span><b>Nome e cognome</b>Mutuo prima casa · Città</span></div></div>
+    <div class="rec"><span class="da">Da inserire: recensione vera</span><p>Qui la recensione di chi aveva ricevuto un rifiuto in banca e ha poi ottenuto il finanziamento.</p><div class="chi"><i></i><span><b>Nome e cognome</b>Prestito personale · Città</span></div></div>
+    <div class="rec"><span class="da">Da inserire: recensione vera</span><p>Qui la recensione di un dipendente o pensionato che ha scelto la cessione del quinto.</p><div class="chi"><i></i><span><b>Nome e cognome</b>Cessione del quinto · Città</span></div></div>
+  </div>
+</div></section>
+
+<!-- DUBBI -->
+<section class="problema"><div class="wrap">
+  <div class="fermo su">
+    <span class="tag">Prima di decidere</span>
+    <h2>I dubbi che ti frenano, <i>risolti.</i></h2>
+    <p>Tocca la domanda che ti somiglia. Se la tua non c'è, scrivimela: ti rispondo io, di persona.</p>
+    <a href="#quiz" class="btn verde vai-quiz">Fammi la tua domanda <span class="fr">→</span></a>
+  </div>
+  <div class="su r1" id="dubbi">
+    <div class="dubbio on"><button>Quanto mi costa?<em>+</em></button><div class="risposta"><div><p>La valutazione di fattibilità è <b>gratuita e non ti impegna</b>. L'eventuale compenso di mediazione ti viene comunicato per iscritto, in modo trasparente, prima di qualsiasi firma.</p></div></div></div>
+    <div class="dubbio"><button>«La banca mi ha già detto no.»<em>+</em></button><div class="risposta"><div><p>Un no non è una sentenza. Ogni istituto ha criteri diversi e spesso il problema è come è stata presentata la richiesta. <b>Analizzo il motivo del rifiuto</b> e ti dico se e dove ha senso riproporla.</p></div></div></div>
+    <div class="dubbio"><button>«Ho già un prestito: posso averne un altro?»<em>+</em></button><div class="risposta"><div><p>Spesso sì. E a volte conviene <b>unire tutte le rate in una sola</b>, più leggera. Guardiamo insieme i numeri e scegliamo la strada che pesa meno sul tuo mese.</p></div></div></div>
+    <div class="dubbio"><button>«Sono stato segnalato come cattivo pagatore.»<em>+</em></button><div class="risposta"><div><p>Non è un no automatico. Esistono soluzioni, come la cessione del quinto, accessibili anche a chi ha avuto difficoltà in passato. Ne parliamo in modo riservato.</p></div></div></div>
+    <div class="dubbio"><button>Che documenti devo preparare?<em>+</em></button><div class="risposta"><div><p>Per la prima valutazione <b>nessuno</b>: bastano poche informazioni su lavoro, reddito e importo. I documenti li prepariamo insieme solo se decidi di procedere.</p></div></div></div>
+    <div class="dubbio"><button>Quanto tempo ci vuole?<em>+</em></button><div class="risposta"><div><p>La risposta sulla fattibilità arriva <b>entro 24 ore</b>. I tempi di erogazione dipendono dal prodotto: più brevi per prestiti e cessioni, più lunghi per un mutuo.</p></div></div></div>
+    <div class="dubbio"><button>Devo venire in ufficio?<em>+</em></button><div class="risposta"><div><p>No. Possiamo fare tutto per telefono, WhatsApp e videochiamata, oppure incontrarci di persona su appuntamento.</p></div></div></div>
+  </div>
+</div></section>
+
+<!-- CTA FINALE -->
+<section class="finale scuro">
+  <img class="bg" src="https://images.unsplash.com/photo-1758691031402-5cfbeebc6162?auto=format&fit=crop&w=2000&q=70" onerror="this.onerror=null;this.src='https://unsplash.com/photos/wiibVZwx0oQ/download?w=2000'" alt="">
+  <div class="wrap">
+    <div class="su">
+      <span class="tag">Ultimo passo</span>
+      <h2>Chiedere è gratis. <i>Restare nel dubbio no.</i></h2>
+      <p class="grande">Ogni settimana di attesa è una casa che sfuma, un progetto fermo, una rata che potresti pagare meno. Lasciami il tuo numero: entro 24 ore sai cosa puoi ottenere.</p>
+      <ul class="spunte"><li>Gratuita e senza impegno</li><li>Risposta personale entro 24 ore</li><li>Dati trattati con riservatezza</li></ul>
+    </div>
+    <div class="quiz su r1">
+      <h3>Richiedi la valutazione</h3><p class="aiuto">Ti ricontatto io, personalmente.</p>
+      <div class="campo"><input id="f-nome" placeholder="Nome e cognome" autocomplete="name"></div>
+      <div class="campo"><input id="f-tel" type="tel" placeholder="Numero di telefono" autocomplete="tel"></div>
+      <div class="campo"><select id="f-serv"><option>Mutuo casa</option><option>Prestito personale</option><option>Cessione del quinto</option><option>Da valutare insieme</option></select></div>
+      <p class="err" id="f-err">Inserisci nome e un numero di telefono valido.</p>
+      <button class="btn verde" id="f-invia">Invia su WhatsApp <span class="fr">→</span></button>
+      <p class="micro">Nessun costo · Nessun impegno</p>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <div><h4>Mariapia Ciccimarra</h4><p>Mutui, finanziamenti e cessione del quinto.</p><p>[Qualifica e società di mediazione creditizia per cui opera]</p><p>Iscrizione OAM n. [da inserire]</p></div>
+  <div><h4>Contatti</h4><p>Telefono e WhatsApp: [da inserire]</p><p>Email: [da inserire]</p><p>Riceve su appuntamento a [città] e in videochiamata.</p></div>
+  <div><h4>Orari</h4><p>[Giorni e orari da confermare]</p><p>Su WhatsApp puoi scrivere in qualsiasi momento.</p></div>
+  <p class="legale">Messaggio pubblicitario con finalità promozionale. Per le condizioni contrattuali ed economiche fare riferimento alle Informazioni Europee di Base sul Credito ai Consumatori (SECCI) e ai fogli informativi disponibili su richiesta. La concessione del finanziamento è soggetta alla valutazione e approvazione dell'istituto erogante. [P. IVA · Privacy policy · Trasparenza]<br>Bozza dimostrativa – foto e testi indicativi.</p>
+</div></footer>
+
+<a href="#quiz" class="galleggia vai-quiz" id="galleggia">Valutazione gratuita <span>→</span></a>
+<div class="fisso" id="fisso"><a class="tel" href="tel:" aria-label="Chiama">✆</a><a href="#quiz" class="btn vai-quiz">Valutazione gratuita in 24 ore</a></div>
+
+<script>
+// Numero WhatsApp di Mariapia in formato internazionale, senza + né spazi (es. 393331234567)
+var NUMERO_WA="39XXXXXXXXXX";
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+var num=function(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')},euro=function(n){return num(n)+' €'};
+function riempi(r){r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%')}
+function whatsapp(t){window.open('https://wa.me/'+NUMERO_WA+'?text='+encodeURIComponent(t),'_blank')}
+
+/* scroll: barra, avanzamento, CTA fisse, linea passaggi */
+var tappe=$('#tappe');
+function suScroll(){
+  var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  $('#avanza').style.width=(y/h*100)+'%';
+  $('#top').classList.toggle('giu',y>60);
+  var vicinoFine=y>h-500,mostra=y>innerHeight*.7&&!vicinoFine;
+  $('#galleggia').classList.toggle('su-vista',mostra);$('#fisso').classList.toggle('su-vista',mostra);
+  var r=tappe.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.75-r.top)/(r.height+100)));
+  tappe.style.setProperty('--t',(p*100)+'%');
+  $$('.tappa',tappe).forEach(function(t,i){t.classList.toggle('ok',p>i/3+.05)});
+}
+addEventListener('scroll',suScroll,{passive:true});suScroll();
+
+/* comparsa + contatori */
+var oss=new IntersectionObserver(function(v){v.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('ok');
+  $$('[data-conta]',e.target).forEach(function(c){var a=+c.dataset.conta,i=0,t=setInterval(function(){i++;c.textContent=Math.round(a*i/30);if(i>=30){c.textContent=a;clearInterval(t)}},35)});
+  oss.unobserve(e.target)})},{threshold:.15});
+$$('.su').forEach(function(el){oss.observe(el)});
+
+/* hero: foto + parola che ruota */
+var foto=$$('#sfondo img'),punti=$$('#punti button'),parole=['mutuo.','prestito.','quinto.'],hi=0,ht,fisso=false;
+function hero(i){foto[hi].classList.remove('on');punti[hi].classList.remove('on');hi=i;foto[hi].classList.add('on');void punti[hi].offsetWidth;punti[hi].classList.add('on');
+  var p=$('#parola');if(p&&!fisso){p.classList.add('via');setTimeout(function(){p.textContent=parole[hi];p.classList.remove('via');p.classList.add('entra');void p.offsetWidth;p.classList.remove('entra')},450)}
+  clearInterval(ht);if(!fisso)ht=setInterval(function(){hero((hi+1)%3)},6000)}
+punti.forEach(function(b,i){b.onclick=function(){hero(i)}});ht=setInterval(function(){hero((hi+1)%3)},6000);
+
+/* quiz */
+var dati={servizio:'',lavoro:''},passo=1,quiz=$('#quiz'),rq=$('#q-range');
+var scale={'Mutuo casa':[50000,500000,5000,150000],'Prestito personale':[3000,75000,1000,15000],'Cessione del quinto':[5000,75000,1000,20000],'Da valutare insieme':[5000,300000,5000,50000]};
+function vaiPasso(n){passo=n;$$('.passo-q',quiz).forEach(function(p){p.classList.toggle('on',+p.dataset.p===n)});$('#q-conta').textContent=n>4?'Completato':n+' di 4';$('#q-barra').style.width=Math.min(100,n*25)+'%'}
+/* conversione: qui scatta l'evento per le campagne (Meta Pixel / Google Ads) quando i codici vengono installati */
+function tracciaLead(){try{if(window.fbq)fbq('track','Lead');if(window.gtag)gtag('event','generate_lead')}catch(e){}}
+function scala(s){var k=scale[s]||scale['Mutuo casa'];rq.min=k[0];rq.max=k[1];rq.step=k[2];rq.value=k[3];$('#q-min').textContent=euro(k[0]);$('#q-max').textContent=euro(k[1]);$('#q-cifra').textContent=euro(k[3]);riempi(rq)}
+$$('.opz button',quiz).forEach(function(b){b.onclick=function(){var c=b.parentNode.dataset.campo;dati[c]=b.dataset.v;if(c==='servizio'){scala(dati.servizio);vaiPasso(2)}else vaiPasso(4)}});
+rq.oninput=function(){$('#q-cifra').textContent=euro(rq.value);riempi(rq)};riempi(rq);
+$('#q-avanti').onclick=function(){vaiPasso(3)};
+$$('.indietro',quiz).forEach(function(b){b.onclick=function(){vaiPasso(passo-1)}});
+function valido(n,t){return n.length>1&&t.replace(/\D/g,'').length>=8}
+$('#q-invia').onclick=function(){var n=$('#q-nome').value.trim(),t=$('#q-tel').value.trim();
+  if(!valido(n,t)){$('#q-err').style.display='block';return}$('#q-err').style.display='none';
+  ultimo='Ciao Mariapia, sono '+n+'. Vorrei una valutazione gratuita. Richiesta: '+dati.servizio+'. Importo indicativo: '+euro(rq.value)+'. Situazione: '+dati.lavoro+'. – Tel: '+t;
+  tracciaLead();whatsapp(ultimo);vaiPasso(5)};
+var ultimo='';$('#q-riapri').onclick=function(){whatsapp(ultimo)};
+$$('.vai-quiz').forEach(function(a){a.addEventListener('click',function(){var s=a.dataset.servizio;if(s){dati.servizio=s;scala(s);vaiPasso(2)}})});
+$('#f-invia').onclick=function(){var n=$('#f-nome').value.trim(),t=$('#f-tel').value.trim();
+  if(!valido(n,t)){$('#f-err').style.display='block';return}$('#f-err').style.display='none';
+  tracciaLead();whatsapp('Ciao Mariapia, sono '+n+'. Vorrei una valutazione gratuita per: '+$('#f-serv').value+'. – Tel: '+t)};
+
+/* dubbi e faq */
+$$('.dubbio>button').forEach(function(b){b.onclick=function(){var d=b.parentNode,era=d.classList.contains('on');$$('.dubbio',d.parentNode).forEach(function(x){x.classList.remove('on')});if(!era)d.classList.add('on')}});
+
+/* simulatore */
+var sr=$('#s-red'),st=$('#s-rat'),attuale=594;
+function anima(el,da,a){var i=0,t=setInterval(function(){i++;el.textContent=num(da+(a-da)*i/12);if(i>=12)clearInterval(t)},18)}
+function simula(){var red=+sr.value,rat=+st.value,max=red/3,ris=Math.max(0,Math.round(max-rat));
+  $('#s-red-v').textContent=euro(red);$('#s-rat-v').textContent=euro(rat);riempi(sr);riempi(st);
+  anima($('#s-esito'),attuale,ris);attuale=ris;$('#s-quinto').textContent=num(red/5);
+  $('#s-misura').style.width=Math.max(4,ris/max*100)+'%';
+  $('#s-frase').textContent=ris===0?'Le rate attuali occupano già lo spazio disponibile: valutiamo un consolidamento':(rat>0?'Spazio che resta dopo le rate già in corso':'Impegno pari a circa un terzo del reddito')}
+sr.oninput=st.oninput=simula;simula();
+
+/* schede servizi */
+var ling=$$('#linguette button'),schede=$$('.scheda'),cur=$('#linguette .cursore');
+function scheda(i){ling.forEach(function(b,k){b.classList.toggle('on',k===i)});schede.forEach(function(s,k){s.classList.toggle('on',k===i)});cur.style.left=ling[i].offsetLeft+'px';cur.style.width=ling[i].offsetWidth+'px'}
+ling.forEach(function(b,i){b.onclick=function(){scheda(i)}});
+addEventListener('load',function(){scheda(0)});addEventListener('resize',function(){scheda(ling.findIndex(function(b){return b.classList.contains('on')}))});scheda(0);
+
+/* recensioni */
+var rec=$$('.rec'),ri=0,pista=$('#pista');
+function recensione(i){ri=(i+rec.length)%rec.length;rec.forEach(function(r,k){r.classList.toggle('on',k===ri)});pista.style.transform='translateX(-'+rec[ri].offsetLeft+'px)'}
+/* coerenza con l'annuncio: la pagina si adatta al parametro ?s=mutuo | prestito | quinto messo nel link della sponsorizzata */
+var titGenerico=$('#h-tit').innerHTML,subGenerico=$('#h-sub').textContent;
+var annunci={
+  mutuo:{serv:'Mutuo casa',i:0,tag:'Mutuo casa · risposta in 24 ore',tit:'In 24 ore sai se puoi<br>avere il tuo <i>mutuo.</i>',sub:'Hai visto una casa o vuoi abbassare la rata? Confronto più banche e ti dico quanto puoi ottenere, prima che tu firmi qualcosa.'},
+  prestito:{serv:'Prestito personale',i:1,tag:'Prestito personale · risposta in 24 ore',tit:'In 24 ore sai se puoi<br>avere il tuo <i>prestito.</i>',sub:'Ti serve liquidità per un progetto o una spesa? Ti dico subito che cifra puoi chiedere e con quale rata, senza giri in banca.'},
+  quinto:{serv:'Cessione del quinto',i:2,tag:'Dipendenti e pensionati · risposta in 24 ore',tit:'Cessione del quinto:<br><i>risposta in 24 ore.</i>',sub:'Sei dipendente o pensionato? Ti dico subito quanto puoi ottenere, con una rata fissa trattenuta da stipendio o pensione.'}
+};
+function annuncio(k){var a=annunci[k];
+  $$('#prova button').forEach(function(b){b.classList.toggle('on',b.dataset.k===(a?k:''))});
+  if(!a){fisso=false;$('#h-tit').innerHTML=titGenerico;$('#h-sub').textContent=subGenerico;$('#h-tag').textContent='Valutazione gratuita in 24 ore';$('#punti').style.display='';vaiPasso(1);hero(0);return}
+  fisso=true;hero(a.i);$('#punti').style.display='none';
+  $('#h-tit').innerHTML=a.tit;$('#h-sub').textContent=a.sub;$('#h-tag').textContent=a.tag;
+  dati.servizio=a.serv;scala(a.serv);vaiPasso(2);scheda(a.i);$('#f-serv').value=a.serv}
+$$('#prova button').forEach(function(b){b.onclick=function(){annuncio(b.dataset.k);scrollTo({top:0,behavior:'smooth'})}});
+var daLink=(new URLSearchParams(location.search).get('s')||'').toLowerCase();if(annunci[daLink])annuncio(daLink);
+$('#r-dopo').onclick=function(){recensione(ri+1)};$('#r-prima').onclick=function(){recensione(ri-1)};
+</script>
+</body>
+</html>
